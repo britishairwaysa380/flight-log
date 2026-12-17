@@ -767,7 +767,7 @@ tr:last-child td{border-bottom:none}
   .heatmap{gap:3px}
   .heat-cell{font-size:0.48rem;padding:4px 1px}
 }
-.airport-suggestion-row:hover{background:rgba(255,107,107,0.06)}
+.airport-suggestion-row:hover{background:color-mix(in srgb,var(--coral) 6%,transparent)}
 body.dark-mode #af-dep-suggestions,body.dark-mode #af-arr-suggestions,body.dark-mode #f-dep-suggestions,body.dark-mode #f-arr-suggestions,body.dark-mode #sf-dep-suggestions,body.dark-mode #sf-arr-suggestions{background:rgba(20,12,32,0.97);border-color:rgba(255,255,255,0.12)}
 body.dark-mode .airport-suggestion-row{border-bottom-color:rgba(255,255,255,0.06)}
 body.dark-mode .airport-suggestion-row span:last-child{color:var(--ink-light)}
@@ -1583,6 +1583,21 @@ body.fd .leaflet-control-attribution a{color:var(--fd-dim)!important;text-decora
 body.fd .leaflet-container{background:var(--fd-fill)!important;-webkit-tap-highlight-color:transparent}
 body.fd .leaflet-tile{will-change:opacity}
 body.fd .leaflet-bar a{background:var(--fd-card)!important;color:var(--fd-ink)!important;border-color:var(--fd-line)!important}
+
+/* round 2 */
+body.fd[data-theme]{--accent-glow:color-mix(in srgb,var(--coral) 15%,transparent);--accent-sep:color-mix(in srgb,var(--coral) 10%,transparent);--accent-tint:color-mix(in srgb,var(--coral) 6%,transparent);--accent-line:color-mix(in srgb,var(--coral) 40%,transparent)}
+body.fd .leaflet-container{z-index:0;isolation:isolate}
+body.fd .fd-settings,body.fd .fd-settings button{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
+body.fd .fd-set-l{font:400 15.5px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;letter-spacing:-0.01em}
+body.fd .fd-set-s{font:400 12.5px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;letter-spacing:0}
+body.fd .fd-set-h{font:500 12.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;letter-spacing:0.01em}
+body.fd .fd-set-foot{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
+.fd-stand{border-top:none!important}
+.fd-stand-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.fd-stand-dot.ok{background:#30a46c;box-shadow:0 0 0 4px color-mix(in srgb,#30a46c 18%,transparent)}
+.fd-stand-dot.warn{background:#f5a524;box-shadow:0 0 0 4px color-mix(in srgb,#f5a524 18%,transparent)}
+.fd-add-photo{border:1.5px dashed color-mix(in srgb,var(--coral) 45%,transparent);border-radius:16px;padding:13px;text-align:center;cursor:pointer;font:500 14px 'Inter',sans-serif;color:var(--coral);background:color-mix(in srgb,var(--coral) 6%,transparent)}
+.fd-add-photo:active{background:color-mix(in srgb,var(--coral) 12%,transparent)}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1615,7 +1630,7 @@ body.fd .leaflet-bar a{background:var(--fd-card)!important;color:var(--fd-ink)!i
 .fd-search-clear{display:none;border:none;background:none;padding:2px;color:var(--fd-dim);cursor:pointer;opacity:.7}
 .fd-search-field:has(input:not(:placeholder-shown)) .fd-search-clear{display:grid}
 .fd-search-field:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent)}
-.fd-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.fd-chips{display:flex;flex-wrap:wrap;gap:8px}
 .fd-chips::-webkit-scrollbar{display:none}
 body.fd .fd-chips .date-chip{flex:none;height:34px;padding:0 14px!important;font:500 14px 'Inter',sans-serif!important;letter-spacing:0!important;border-radius:999px!important;cursor:pointer}
 .fd-custom-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:14px;padding:10px 12px}
@@ -1965,7 +1980,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div id="af-step1-summary" style="display:none;margin-top:16px"></div>
 
     <div id="af-step2-photo-option" style="display:none;margin:16px 0 0">
-      <div id="af-step2-add-photo" onclick="showAddFlightStep1()" style="border:2px dashed rgba(255,107,107,0.3);border-radius:var(--r-md);padding:12px;text-align:center;cursor:pointer;font-family:var(--font-mono);font-size:0.68rem;color:var(--coral)">📷 Add a photo (optional)</div>
+      <div id="af-step2-add-photo" onclick="showAddFlightStep1()" class="fd-add-photo">📷 Add a photo (optional)</div>
     </div>
 
     <!-- Success banner -->
@@ -2084,7 +2099,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
   </div>
   <div class="comments-list" id="commentsList"></div>
   <div class="comment-input-row">
-    <div id="feedReplyLabel" style="display:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--coral);padding:3px 8px;background:rgba(255,107,107,0.1);border-radius:var(--r-pill);margin-bottom:6px;align-self:flex-start"></div>
+    <div id="feedReplyLabel" style="display:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--coral);padding:3px 8px;background:color-mix(in srgb,var(--coral) 10%,transparent);border-radius:var(--r-pill);margin-bottom:6px;align-self:flex-start"></div>
     <div id="mentionDropdown" class="mention-dropdown"></div>
     <input type="text" class="comment-input" id="commentInput" placeholder="Add a comment...">
     <button class="comment-send-btn" onclick="submitComment()">
@@ -5028,7 +5043,7 @@ async function openComments(flightId){
           '<button onclick="feedSetReply(\''+c.id+'\',\''+(p.username||'user')+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0;margin-top:2px">Reply</button>'+
         '</div></div>'+
         (cReplies.length?
-          '<div style="margin-left:38px;border-left:2px solid rgba(255,107,107,0.15);padding-left:10px;margin-top:4px">'+
+          '<div style="margin-left:38px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:4px">'+
           cReplies.map(function(r){
             var rp=cmPm[r.user_id]||{};
             return '<div style="display:flex;gap:8px;align-items:flex-start;padding:5px 0">'+
@@ -5617,13 +5632,14 @@ function fdGlobeSetup(land,flights,coords,opts){
   }
   function draw(){
     R=Math.min(W,H)*0.40*G.zoom;cx=W/2;cy=H/2;
-    proj.scale(R).translate([cx,cy]).rotate(G.rot);
+    proj.scale(R).translate([cx,cy]).rotate(G.rot).clipExtent(G.zoom>1.2?[[-8,-8],[W+8,H+8]]:null);
     var sp=path({type:'Sphere'});
     document.getElementById('fdgSphere').setAttribute('d',sp);
     document.getElementById('fdgShadeP').setAttribute('d',sp);
     var glow=document.getElementById('fdgGlow');glow.setAttribute('cx',cx);glow.setAttribute('cy',cy);glow.setAttribute('r',R+2);
     document.getElementById('fdgGrat').setAttribute('d',path(grat)||'');
-    document.getElementById('fdgLand').setAttribute('d',path(land)||'');
+    if(G.zoom>2.2&&!window._fdLand50&&!window._fdLand50p){window._fdLand50p=fetch(FD_GLOBE_LAND.replace('110m','50m')).then(function(r){return r.json();}).then(function(t){window._fdLand50=topojson.feature(t,t.objects.land);G.dirty=true;}).catch(function(){window._fdLand50p=null;});}
+    document.getElementById('fdgLand').setAttribute('d',path(G.zoom>2.2&&window._fdLand50?window._fdLand50:land)||'');
     routes.forEach(function(r){
       var d='',pen=false;
       r._pts.forEach(function(pt){var p=project3(pt.ll,pt.h,G.rot);if(p.vis){d+=(pen?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1);pen=true;}else pen=false;});
@@ -5653,7 +5669,7 @@ function fdGlobeSetup(land,flights,coords,opts){
     if(!ptrs[e.pointerId])return;
     ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
     var ids=Object.keys(ptrs);
-    if(ids.length===2&&pinch){var a=ptrs[ids[0]],b=ptrs[ids[1]];G.zoom=Math.max(0.7,Math.min(4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));G.dirty=true;return;}
+    if(ids.length===2&&pinch){var a=ptrs[ids[0]],b=ptrs[ids[1]];G.zoom=Math.max(0.7,Math.min(12,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));G.dirty=true;return;}
     if(ids.length!==1||!startPt)return;
     var dx=e.clientX-startPt.x,dy=e.clientY-startPt.y;
     if(!G.dragged&&Math.hypot(dx,dy)>6){G.dragged=true;try{svg.setPointerCapture(e.pointerId);}catch(_){}}
@@ -5673,7 +5689,7 @@ function fdGlobeSetup(land,flights,coords,opts){
     setTimeout(function(){if(!Object.keys(ptrs).length)G.dragged=false;},0);
   }
   svg.onpointerup=up;svg.onpointercancel=up;
-  svg.onwheel=function(e){e.preventDefault();G.touched=true;G.zoom=Math.max(0.7,Math.min(4,G.zoom*Math.exp(-e.deltaY*0.0015)));G.dirty=true;};
+  svg.onwheel=function(e){e.preventDefault();G.touched=true;G.zoom=Math.max(0.7,Math.min(12,G.zoom*Math.exp(-e.deltaY*0.0015)));G.dirty=true;};
   svg.onclick=function(e){if(!G.dragged&&e.target===svg||e.target.id==='fdgSphere'||e.target.id==='fdgLand'||e.target.id==='fdgShadeP'){if(!G.dragged&&G.sel){fdGlobeDeselect();}}};
   if(!window._fdGlobeResize){window.addEventListener('resize',function(){if(_fdG&&fdGlobeOpen())_fdG.size();});window._fdGlobeResize=true;}
   function loop(){
@@ -6112,9 +6128,9 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     '</div>'+
     '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 6px">'+
     '<div style="display:flex;align-items:center;width:100%">'+
-    '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(255,107,107,0.4) 0,rgba(255,107,107,0.4) 4px,transparent 4px,transparent 9px)"></div>'+
+    '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--coral) 40%,transparent) 0,color-mix(in srgb,var(--coral) 40%,transparent) 4px,transparent 4px,transparent 9px)"></div>'+
     '<span style="font-size:0.9rem;color:var(--coral);padding:0 4px;flex-shrink:0">✈</span>'+
-    '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(255,107,107,0.4) 0,rgba(255,107,107,0.4) 4px,transparent 4px,transparent 9px)"></div>'+
+    '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--coral) 40%,transparent) 0,color-mix(in srgb,var(--coral) 40%,transparent) 4px,transparent 4px,transparent 9px)"></div>'+
     '</div>'+
     (statsLine.length?'<div style="font-family:var(--font-mono);font-size:0.52rem;color:var(--ink-light);text-align:center">'+statsLine.join(' · ')+'</div>':'')+
     '</div>'+
@@ -6149,11 +6165,11 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     '<div class="story-panel" style="background:'+panelBg+';'+
     'padding:10px 20px 16px;'+
     'display:flex;align-items:center;gap:16px;'+
-    'border-top:1px solid rgba(255,107,107,0.08)">'+
+    'border-top:1px solid color-mix(in srgb,var(--coral) 8%,transparent)">'+
     '<button id="storyLikeBtn" onclick="toggleStoryLike('+flightId+',this)" '+
     'class="'+(userLiked?'story-liked':'')+'" '+
     'data-likes-flight="'+flightId+'" '+
-    'style="display:flex;align-items:center;gap:5px;background:'+(userLiked?'rgba(255,107,107,0.1)':'transparent')+';border:none;'+
+    'style="display:flex;align-items:center;gap:5px;background:'+(userLiked?'color-mix(in srgb,var(--coral) 10%,transparent)':'transparent')+';border:none;'+
     'cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;'+
     'color:'+(userLiked?'var(--coral)':'var(--ink-light)')+';'+
     'padding:6px 10px;border-radius:var(--r-pill);'+
@@ -6176,7 +6192,7 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     '</div>'+
     '<div id="storyOverlayContent" style="flex:1;overflow-y:auto"></div>'+
     '<div id="storyOverlayFooter" style="display:none;border-top:1px solid var(--accent-sep);padding:10px 14px 12px;flex-shrink:0;position:relative">'+
-    '<div id="storyReplyLabel" style="display:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--coral);padding:3px 8px;background:rgba(255,107,107,0.1);border-radius:var(--r-pill);margin-bottom:6px"></div>'+
+    '<div id="storyReplyLabel" style="display:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--coral);padding:3px 8px;background:color-mix(in srgb,var(--coral) 10%,transparent);border-radius:var(--r-pill);margin-bottom:6px"></div>'+
     '<div id="storyMentionDropdown" class="mention-dropdown"></div>'+
     '<div style="display:flex;gap:8px">'+
     '<input id="storyCommentInputOverlay" type="text" placeholder="Add a comment..." '+
@@ -6272,7 +6288,7 @@ async function toggleStoryLike(flightId,btn){
   var emojiEl=btn.querySelector('span');
   if(emojiEl) emojiEl.innerHTML=fdIcon('heart',18,!liked);
   btn.style.color=liked?'var(--ink-light)':'var(--coral)';
-  btn.style.background=liked?'transparent':'rgba(255,107,107,0.1)';
+  btn.style.background=liked?'transparent':'color-mix(in srgb,var(--coral) 10%,transparent)';
   var countEl=document.getElementById('storyLikeCount');
   var count=parseInt(countEl?countEl.textContent:0)||0;
   if(countEl) countEl.textContent=liked?Math.max(0,count-1):count+1;
@@ -6350,7 +6366,7 @@ async function renderStoryComments(flightId){
       '<span style="font-size:0.82rem;color:var(--ink);margin-left:6px;line-height:1.4">'+formatCommentText(c.content||'')+'</span>'+
       '<div><button onclick="storySetReply(\''+c.id+'\',\''+(p.username||'user')+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0">Reply</button></div>'+
       '</div></div>'+
-      (cReplies.length?'<div style="margin-left:34px;border-left:2px solid rgba(255,107,107,0.15);padding-left:10px;margin-top:2px">'+
+      (cReplies.length?'<div style="margin-left:34px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:2px">'+
       cReplies.map(function(r){
         var rp=pm[r.user_id]||{};
         return '<div style="display:flex;gap:6px;align-items:flex-start;padding:5px 0">'+
@@ -6959,7 +6975,7 @@ async function searchAirports(query, suggestionsEl, targetInput){
       .limit(8);
     if(!res.data||!res.data.length){suggestionsEl.style.display='none';return;}
     suggestionsEl.innerHTML=res.data.map(function(ap){
-      return '<div class="airport-suggestion-row" data-iata="'+ap.iata+'" style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,107,107,0.07);font-family:var(--font-mono)">'+
+      return '<div class="airport-suggestion-row" data-iata="'+ap.iata+'" style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--coral) 7%,transparent);font-family:var(--font-mono)">'+
         '<span style="font-size:0.85rem;font-weight:700;color:var(--coral);min-width:36px">'+ap.iata+'</span>'+
         '<span style="font-size:0.7rem;color:var(--ink-mid)">'+(ap.city||ap.name)+', '+ap.country+'</span>'+
       '</div>';
@@ -7915,20 +7931,10 @@ async function renderCommunityStanding(container){
   var status=(res.data&&res.data.account_status)||'active';
   var statusHtml;
   if(strikes===0){
-    statusHtml='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
-      '<span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Status:</span>'+
-      '<span style="color:var(--green)">● Good Standing</span>'+
-    '</div>'+
-    '<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light)">Strikes: 0 / 3</div>'+
-    '<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light);margin-top:4px">No violations on your account.</div>';
+    statusHtml='<div class="fd-set-row fd-stand"><div class="fd-set-txt"><div class="fd-set-l">Good standing</div><div class="fd-set-s">0 of 3 strikes · No violations on your account</div></div><span class="fd-stand-dot ok" aria-hidden="true"></span></div>';
   } else {
     var lastDate=strikeDates.length?new Date(strikeDates[strikeDates.length-1]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
-    statusHtml='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
-      '<span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Status:</span>'+
-      '<span style="color:var(--amber)">⚠ Warning</span>'+
-    '</div>'+
-    '<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber)">Strikes: '+strikes+' / 3</div>'+
-    (lastDate?'<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light);margin-top:4px">You received a strike on '+lastDate+'.</div>':'');
+    statusHtml='<div class="fd-set-row fd-stand"><div class="fd-set-txt"><div class="fd-set-l">Warning</div><div class="fd-set-s">'+strikes+' of 3 strikes'+(lastDate?' · Last one on '+lastDate:'')+'</div></div><span class="fd-stand-dot warn" aria-hidden="true"></span></div>';
   }
   container.innerHTML=statusHtml;
 }
@@ -7958,7 +7964,7 @@ function buildSettingsFooter(){
   var more=document.createElement('div');more.id='moreSettingsSection';
   more.innerHTML=
     '<div class="fd-set-h">Community standing</div>'+
-    '<div class="fd-set-group"><div id="communityStandingBody" class="fd-set-pad"></div></div>'+
+    '<div class="fd-set-group"><div id="communityStandingBody"></div></div>'+
     '<div class="fd-set-h">About</div>'+
     '<div class="fd-set-group">'+
       '<button type="button" class="fd-set-row fd-set-btn" onclick="openHelp()"><span class="fd-set-l">How to use FlightDeck</span>'+CHEV+'</button>'+
