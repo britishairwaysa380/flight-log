@@ -1382,7 +1382,6 @@ body.fd .af-link{margin-top:8px;height:44px;border:none;background:none;color:va
 body.fd #af-dep-suggestions,body.fd #af-arr-suggestions{min-width:240px;border-radius:14px!important;background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;margin-top:4px}
 body.fd #af-arr-suggestions{left:auto!important;right:0!important}
 body.fd .photo-upload-btn{border-radius:18px!important;border:1.5px dashed color-mix(in srgb,var(--fd-dim) 40%,transparent)!important;background:color-mix(in srgb,var(--fd-card) 60%,transparent)!important;color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important;font-size:15px!important;text-transform:none!important;letter-spacing:0!important}
-/* ══ END FROSTED UI ══ */
 /* route-first inputs: beat the global filled-input rule */
 body.fd #addFlightStep1 :is(input.af-code,.af-field input),
 body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
@@ -1467,327 +1466,180 @@ body.fd :is(.admin-user-name,.admin-report-reason){color:var(--fd-ink)!important
 body.fd :is(.admin-user-meta,.admin-report-meta,.admin-activity-row){font-family:'Inter',sans-serif!important;color:var(--fd-dim)!important}
 body.fd .admin-search{background:var(--fd-fill-2)!important;border:none!important;color:var(--fd-ink)!important;font-family:'Inter',sans-serif!important}
 body.fd #screenChangeName p{font-family:'Inter',sans-serif!important;color:var(--fd-ink-2)!important;font-size:15px!important}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
-/* ── 3D globe ── */
-body.fd.dark-mode input{color-scheme:dark}
-.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
-.fd-globe-btn svg{color:var(--coral)}
-.fd-globe-btn:active{transform:scale(0.96)}
-.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-body.fd-globe-lock{overflow:hidden}
-.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
-  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
-body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
-.fd-globe.open{opacity:1}
-.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
-.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
-.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
-.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.fd-globe-stage{position:relative;flex:1;min-height:0}
-.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.fd-globe-stage svg:active{cursor:grabbing}
-.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
-.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
-.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
-body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fdg-o2{stop-color:#131118}
-.fdg-shade{stop-opacity:0.10}
-body.dark-mode .fdg-shade{stop-opacity:0.35}
-.fdg-sphere{fill:url(#fdgOcean)}
-.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
-.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
-.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
-body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
-.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
-body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
-.fdg-r1{stop-color:var(--coral)}
-.fdg-r2{stop-color:var(--violet)}
-.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
-.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
-.fdg-rh:focus{outline:none}
-.fdg-route.dim .fdg-rv{opacity:0.18}
-.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
-.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
-.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
-body.dark-mode .fdg-ap{stroke:#1b1920}
-.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
-body.fd-globe-lock .sync-status{display:none!important}
-.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
-.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
-.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
-body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
-body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
-/* sub-page polish */
-body.fd .privacy-popup-body h3{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;color:var(--fd-ink)!important;margin:18px 0 4px!important}
-body.fd .privacy-popup-body :is(p,li){color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important}
-body.fd #likesListOverlay{background:rgba(15,8,20,0.34)!important}
-body.fd #likesListOverlay>div{background:var(--fd-card)!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
-body.fd #likesListOverlay [style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--fd-ink)!important}
-body.fd #likesListOverlay [style*="border-bottom"]{border-bottom:0.5px solid var(--fd-line)!important}
-body.fd .modal-footer{gap:8px!important;flex-wrap:nowrap}
-body.fd .modal-footer .btn{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;white-space:nowrap;font-size:15px!important}
-body.fd .modal-footer .btn svg{flex:none}
-body.fd .modal-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
-/* ── 3D globe ── */
-body.fd.dark-mode input{color-scheme:dark}
-.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
-.fd-globe-btn svg{color:var(--coral)}
-.fd-globe-btn:active{transform:scale(0.96)}
-.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-body.fd-globe-lock{overflow:hidden}
-.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
-  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
-body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
-.fd-globe.open{opacity:1}
-.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
-.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
-.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
-.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.fd-globe-stage{position:relative;flex:1;min-height:0}
-.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.fd-globe-stage svg:active{cursor:grabbing}
-.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
-.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
-.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
-body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fdg-o2{stop-color:#131118}
-.fdg-shade{stop-opacity:0.10}
-body.dark-mode .fdg-shade{stop-opacity:0.35}
-.fdg-sphere{fill:url(#fdgOcean)}
-.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
-.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
-.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
-body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
-.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
-body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
-.fdg-r1{stop-color:var(--coral)}
-.fdg-r2{stop-color:var(--violet)}
-.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
-.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
-.fdg-rh:focus{outline:none}
-.fdg-route.dim .fdg-rv{opacity:0.18}
-.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
-.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
-.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
-body.dark-mode .fdg-ap{stroke:#1b1920}
-.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
-body.fd-globe-lock .sync-status{display:none!important}
-.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
-.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
-.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
-body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
-body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
-/* sub-page polish */
-body.fd .privacy-popup-body h3{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;color:var(--fd-ink)!important;margin:18px 0 4px!important}
-body.fd .privacy-popup-body :is(p,li){color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important}
-body.fd #likesListOverlay{background:rgba(15,8,20,0.34)!important}
-body.fd #likesListOverlay>div{background:var(--fd-card)!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
-body.fd #likesListOverlay [style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--fd-ink)!important}
-body.fd #likesListOverlay [style*="border-bottom"]{border-bottom:0.5px solid var(--fd-line)!important}
-body.fd .modal-footer{gap:8px!important;flex-wrap:nowrap}
-body.fd .modal-footer .btn{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;white-space:nowrap;font-size:15px!important}
-body.fd .modal-footer .btn svg{flex:none}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
-/* ── 3D globe ── */
-body.fd.dark-mode input{color-scheme:dark}
-.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
-.fd-globe-btn svg{color:var(--coral)}
-.fd-globe-btn:active{transform:scale(0.96)}
-.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-body.fd-globe-lock{overflow:hidden}
-.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
-  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
-body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
-.fd-globe.open{opacity:1}
-.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
-.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
-.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
-.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.fd-globe-stage{position:relative;flex:1;min-height:0}
-.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.fd-globe-stage svg:active{cursor:grabbing}
-.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
-.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
-.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
-body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fdg-o2{stop-color:#131118}
-.fdg-shade{stop-opacity:0.10}
-body.dark-mode .fdg-shade{stop-opacity:0.35}
-.fdg-sphere{fill:url(#fdgOcean)}
-.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
-.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
-.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
-body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
-.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
-body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
-.fdg-r1{stop-color:var(--coral)}
-.fdg-r2{stop-color:var(--violet)}
-.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
-.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
-.fdg-rh:focus{outline:none}
-.fdg-route.dim .fdg-rv{opacity:0.18}
-.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
-.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
-.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
-body.dark-mode .fdg-ap{stroke:#1b1920}
-.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
-body.fd-globe-lock .sync-status{display:none!important}
-.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
-.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
-.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
-body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
-body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
-/* ── 3D globe ── */
-body.fd.dark-mode input{color-scheme:dark}
-.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
-.fd-globe-btn svg{color:var(--coral)}
-.fd-globe-btn:active{transform:scale(0.96)}
-.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-body.fd-globe-lock{overflow:hidden}
-.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
-  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
-body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
-.fd-globe.open{opacity:1}
-.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
-.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
-.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
-.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.fd-globe-stage{position:relative;flex:1;min-height:0}
-.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.fd-globe-stage svg:active{cursor:grabbing}
-.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
-.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
-.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
-body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fdg-o2{stop-color:#131118}
-.fdg-shade{stop-opacity:0.10}
-body.dark-mode .fdg-shade{stop-opacity:0.35}
-.fdg-sphere{fill:url(#fdgOcean)}
-.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
-.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
-.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
-body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
-.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
-body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
-.fdg-r1{stop-color:var(--coral)}
-.fdg-r2{stop-color:var(--violet)}
-.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
-.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
-.fdg-rh:focus{outline:none}
-.fdg-route.dim .fdg-rv{opacity:0.18}
-.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
-.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
-.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
-body.dark-mode .fdg-ap{stroke:#1b1920}
-.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
-body.fd-globe-lock .sync-status{display:none!important}
-.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
-.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
-.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
-body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
-body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
-/* ── 3D globe ── */
-body.fd.dark-mode input{color-scheme:dark}
-.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
-.fd-globe-btn svg{color:var(--coral)}
-.fd-globe-btn:active{transform:scale(0.96)}
-.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-body.fd-globe-lock{overflow:hidden}
-.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
-  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
-body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
-.fd-globe.open{opacity:1}
-.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
-.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
-.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
-.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.fd-globe-stage{position:relative;flex:1;min-height:0}
-.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.fd-globe-stage svg:active{cursor:grabbing}
-.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
-.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
-.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
-.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
-body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
-body.dark-mode .fdg-o2{stop-color:#131118}
-.fdg-shade{stop-opacity:0.10}
-body.dark-mode .fdg-shade{stop-opacity:0.35}
-.fdg-sphere{fill:url(#fdgOcean)}
-.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
-.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
-.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
-body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
-.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
-body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
-.fdg-r1{stop-color:var(--coral)}
-.fdg-r2{stop-color:var(--violet)}
-.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
-.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
-.fdg-rh:focus{outline:none}
-.fdg-route.dim .fdg-rv{opacity:0.18}
-.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
-.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
-.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
-body.dark-mode .fdg-ap{stroke:#1b1920}
-.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
-/* route-first inputs: beat the global filled-input rule */
-body.fd #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
-body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
-body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
-body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
-body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ══ v2: dashboard tiles ══ */
+body.fd #statsGrid{display:block!important;grid-template-columns:none!important}
+body.fd #panelDashboard .airline-section{display:none!important}
+.fd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd-tile,.fd-mini{text-align:left;background:var(--fd-card);border-radius:18px;padding:14px 16px;border:0.5px solid var(--fd-line);box-shadow:var(--fd-shadow);color:var(--fd-ink);display:flex;flex-direction:column;cursor:pointer;font-family:'Inter',sans-serif;min-width:0;transition:transform .15s}
+.fd-tile:active,.fd-mini:active,.fd-more:active{transform:scale(0.98)}
+.fd-tile:focus-visible,.fd-mini:focus-visible,.fd-more:focus-visible,.fd-hbar:focus-visible,.fd-mbar:focus-visible,.fd-fl:focus-visible,.fd-set-btn:focus-visible,.fd-swatch:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-tile-l,.fd-mini-l{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--fd-dim)}
+.fd-chev{color:var(--fd-dim);opacity:.6;flex:none}
+.fd-tile-v{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-top:2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-tile-s,.fd-mini-s{font-size:12px;color:var(--fd-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-more{width:100%;margin-top:12px;height:48px;border-radius:14px;border:0.5px solid var(--fd-line);background:color-mix(in srgb,var(--fd-card) 70%,transparent);color:var(--coral);font:600 15px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.fd-more svg{transition:transform .25s}
+.fd-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fd-insights{display:flex;flex-direction:column;gap:12px;margin-top:12px;animation:fdIns .3s ease}
+.fd-insights[hidden]{display:none}
+@keyframes fdIns{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fd-ins{padding:16px!important;margin:0!important}
+.fd-ins-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.fd-ins-h h3{margin:0;font:700 17px 'Space Grotesk',sans-serif;color:var(--fd-ink)}
+.fd-ins-h span{font-size:13px;color:var(--fd-dim)}
+.fd-ins-foot{margin-top:10px;font-size:13px;color:var(--fd-dim)}
+.fd-ins-foot b{color:var(--fd-ink);font-weight:600}
+.fd-mbars{display:flex;align-items:flex-end;gap:5px;height:128px}
+.fd-mbar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;background:none;border:none;padding:0;cursor:pointer;color:var(--fd-ink)}
+.fd-mbar:disabled{cursor:default}
+.fd-mbar-f{width:100%;border-radius:5px;background:linear-gradient(180deg,var(--violet),var(--coral));opacity:.55}
+.fd-mbar.cur .fd-mbar-f{opacity:1}
+.fd-mbar:disabled .fd-mbar-f{background:var(--fd-fill);opacity:1}
+.fd-mbar-v{font-size:11px;font-weight:600;color:var(--fd-ink-2);min-height:13px}
+.fd-mbar-l{font-size:11px;color:var(--fd-dim)}
+.fd-hbar{display:block;width:100%;background:none;border:none;padding:7px 0;text-align:left;cursor:pointer;color:var(--fd-ink);font-family:'Inter',sans-serif}
+.fd-hbar-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;margin-bottom:6px}
+.fd-hbar-top>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-hbar-n{color:var(--fd-dim);font-weight:400;font-size:13px;flex:none}
+.fd-hbar-dim{color:var(--fd-dim);font-weight:400;font-size:13px}
+.fd-hbar-t{display:block;height:6px;border-radius:3px;background:var(--fd-fill-2);overflow:hidden}
+.fd-hbar-t>span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--violet))}
+.fd-minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd-mini-v{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-empty{padding:28px 20px;text-align:center;color:var(--fd-dim);font:400 15px/1.5 'Inter',sans-serif;background:var(--fd-card);border-radius:18px;border:0.5px solid var(--fd-line)}
+.fd-empty b{color:var(--fd-ink)}
+/* ══ v2: flight list ══ */
+body.fd #panelFlights .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+@media (max-width:899px){body.fd #panelFlights .table-wrap{display:none!important}}
+@media (min-width:900px){body.fd .fd-flist,body.fd .fd-sort{display:none!important}}
+body.fd #panelFlights .section-title{display:none}
+.fd-sort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:2px;border-radius:10px;background:var(--fd-fill);margin:4px 0 14px}
+.fd-sort button{height:32px;border:none;border-radius:8px;background:none;font:500 13px 'Inter',sans-serif;color:var(--fd-ink);cursor:pointer}
+.fd-sort button.active{background:var(--fd-card);box-shadow:0 2px 6px rgba(0,0,0,0.08);font-weight:600}
+.fd-flist-y{font:700 20px 'Space Grotesk',sans-serif;color:var(--fd-ink);margin:18px 4px 8px}
+.fd-flist-y:first-child{margin-top:0}
+.fd-flist-g{padding:0!important;overflow:hidden;margin:0 0 6px!important}
+.fd-fl{position:relative;display:block;width:100%;text-align:left;background:none;border:none;padding:12px 34px 12px 16px;cursor:pointer;color:var(--fd-ink);font-family:'Inter',sans-serif;border-top:0.5px solid var(--fd-line)}
+.fd-fl:first-child{border-top:none}
+.fd-fl:active{background:var(--fd-fill-2)}
+.fd-fl>.fd-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.fd-fl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fd-fl-r{font:600 17px 'Space Grotesk',sans-serif;letter-spacing:0.01em}
+.fd-fl-a{color:var(--coral);margin:0 6px;font-weight:500}
+.fd-fl-d{font-size:13px;color:var(--fd-ink-2);flex:none}
+.fd-fl-s{display:block;font-size:13px;color:var(--fd-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ══ v2: trends ══ */
+body.fd #panelTrends{padding:0}
+.fd-trends{display:flex;flex-direction:column;gap:12px}
+.fd-yseg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.fd-yseg::-webkit-scrollbar{display:none}
+.fd-yseg button{flex:none;height:34px;padding:0 14px;border-radius:999px;border:0.5px solid var(--fd-line);background:var(--fd-card);color:var(--fd-ink);font:500 14px 'Inter',sans-serif;cursor:pointer}
+.fd-yseg button.active{background:var(--fd-ink);color:var(--fd-card);border-color:transparent}
+.fd-area{display:block;width:100%;height:120px}
+.fd-area-s1{stop-color:var(--violet);stop-opacity:.28}
+.fd-area-s2{stop-color:var(--violet);stop-opacity:0}
+.fd-area-line{stroke:var(--coral);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fd-area-x{display:flex;justify-content:space-between;font-size:12px;color:var(--fd-dim);margin-top:6px}
+.fd-trend-lists .fd-rows-title:first-child{margin-top:4px}
+/* ══ v2: settings ══ */
+.fd-settings{padding:8px 16px 40px;max-width:640px;margin:0 auto}
+.fd-set-h{font:600 13px 'Inter',sans-serif;color:var(--fd-dim);margin:22px 16px 7px}
+.fd-settings>.fd-set-h:first-child,#adminPanelBtnWrap>.fd-set-h:first-child{margin-top:8px}
+.fd-set-group{background:var(--fd-card);border-radius:16px;border:0.5px solid var(--fd-line);box-shadow:var(--fd-shadow);overflow:hidden}
+.fd-set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;border-top:0.5px solid var(--fd-line);width:100%;box-sizing:border-box}
+.fd-set-group>.fd-set-row:first-child{border-top:none}
+.fd-set-col{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
+.fd-set-txt{min-width:0}
+.fd-set-l{font:400 16px 'Inter',sans-serif;color:var(--fd-ink)}
+.fd-set-s{font:400 13px 'Inter',sans-serif;color:var(--fd-dim);margin-top:2px}
+.fd-set-dim{color:var(--fd-dim)}
+.fd-set-red{color:#e5484d!important}
+body.dark-mode .fd-set-red{color:#ff6369!important}
+.fd-set-btn{background:none;border:none;border-top:0.5px solid var(--fd-line);cursor:pointer;text-align:left}
+.fd-set-btn:active{background:var(--fd-fill-2)}
+.fd-set-pad{padding:14px 16px}
+.fd-set-foot{text-align:center;padding:24px 0 8px;font:400 12px/1.7 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-swatches{display:flex;flex-wrap:wrap;gap:12px}
+.fd-swatch{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;padding:0;box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)}
+.fd-swatch.active{box-shadow:0 0 0 2px var(--fd-card),0 0 0 4px var(--fd-ink)}
+/* ══ v2: globe header ══ */
+.fd-globe-bar{display:flex;align-items:center;justify-content:center;position:relative;padding:calc(env(safe-area-inset-top) + 12px) 72px 10px;background:color-mix(in srgb,var(--fd-card,#fff) 55%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid var(--fd-line,rgba(0,0,0,.08));z-index:2}
+.fd-globe-titles{text-align:center;min-width:0}
+.fd-globe .fd-globe-title{margin:0;font:600 17px/1.25 'Inter',sans-serif;letter-spacing:0;color:var(--fd-ink,#1a1020)}
+.fd-globe .fd-globe-sub{margin-top:1px;font:400 12px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-globe-done{position:absolute;right:12px;bottom:12px;height:32px;padding:0 14px;border-radius:999px;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);font:600 15px 'Inter',sans-serif;cursor:pointer}
+.fd-globe-done:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+/* ══ v2: plane loader, bigger and centred ══ */
+body.fd .plane-loader,body.fd .plane-loader-sm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 0;min-height:52vh;width:100%}
+body.fd .loading-screen .plane-loader{min-height:0;padding:0 0 8px}
+body.fd .plane-loader-label{font:500 14px 'Inter',sans-serif;color:var(--fd-dim);text-transform:none;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.plane-loader animateMotion{display:none}}
+.fd-swatches{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.fd-swatch{width:100%;max-width:34px;height:auto;aspect-ratio:1;justify-self:center}
+
+/* maps: subtle attribution, smooth tiles */
+body.fd .leaflet-control-attribution{background:color-mix(in srgb,var(--fd-card) 70%,transparent)!important;color:var(--fd-dim)!important;font:9.5px/1.4 'Inter',sans-serif!important;padding:1px 6px!important;border-radius:8px 0 0 0;backdrop-filter:blur(6px)}
+body.fd .leaflet-control-attribution a{color:var(--fd-dim)!important;text-decoration:none}
+body.fd .leaflet-container{background:var(--fd-fill)!important;-webkit-tap-highlight-color:transparent}
+body.fd .leaflet-tile{will-change:opacity}
+body.fd .leaflet-bar a{background:var(--fd-card)!important;color:var(--fd-ink)!important;border-color:var(--fd-line)!important}
+/* ══ END FROSTED UI ══ */
+/* ══ v2.1: richer trends widgets ══ */
+.fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fd-sum-c{min-width:0}
+.fd-sum-v{font:600 22px 'Space Grotesk',sans-serif;color:var(--fd-ink);letter-spacing:-0.02em;white-space:nowrap}
+.fd-sum-l{font-size:12px;color:var(--fd-dim)}
+.fd-delta{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:var(--fd-dim);white-space:nowrap}
+.fd-delta.up{color:#10a37f}
+.fd-delta.down{color:#e5484d}
+.fd-sum-card{background:linear-gradient(135deg,color-mix(in srgb,var(--coral) 9%,var(--fd-card)),color-mix(in srgb,var(--violet) 9%,var(--fd-card)))!important}
+.fd-mbars-grid{background:repeating-linear-gradient(to top,transparent 0,transparent 31px,var(--fd-line) 31px,var(--fd-line) 32px);background-position:0 -18px}
+.fd-area-grid{stroke:var(--fd-line);stroke-width:1;vector-effect:non-scaling-stroke}
+.fd-area-x{display:flex;justify-content:space-between}
+.fd-hbar-b{display:flex;align-items:center;gap:12px}
+.fd-hbar-body{flex:1;min-width:0;display:block}
+.fd-badge{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 12px 'Inter',sans-serif;letter-spacing:0.02em}
+.fd-ycols{display:flex;align-items:flex-end;gap:8px;height:150px}
+.fd-ycol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;background:none;border:none;padding:0;cursor:pointer;color:var(--fd-ink)}
+.fd-ycol .fd-mbar-f{width:70%;max-width:44px;opacity:.8}
+.fd-ycol-l{font-size:13px;font-weight:600;color:var(--fd-ink)}
+.fd-ycol-s{font-size:11px;color:var(--fd-dim)}
+.fd-ycol:focus-visible{outline:2px solid var(--coral);outline-offset:2px;border-radius:8px}
+.fd-rec-h{font:700 17px 'Space Grotesk',sans-serif;color:var(--fd-ink);margin:6px 4px -2px}
+.fd-mini-v{font-size:18px}
+/* search and filter */
+.fd-search{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.fd-search-field{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 12px;border-radius:12px;background:var(--fd-fill);color:var(--fd-dim)}
+.fd-search-field input,body.fd .fd-search-field input{flex:1;min-width:0;height:100%;border:none!important;background:transparent!important;padding:0!important;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;outline:none;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+.fd-search-field input::-webkit-search-cancel-button{display:none}
+.fd-search-clear{display:none;border:none;background:none;padding:2px;color:var(--fd-dim);cursor:pointer;opacity:.7}
+.fd-search-field:has(input:not(:placeholder-shown)) .fd-search-clear{display:grid}
+.fd-search-field:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent)}
+.fd-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.fd-chips::-webkit-scrollbar{display:none}
+body.fd .fd-chips .date-chip{flex:none;height:34px;padding:0 14px!important;font:500 14px 'Inter',sans-serif!important;letter-spacing:0!important;border-radius:999px!important;cursor:pointer}
+.fd-custom-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:14px;padding:10px 12px}
+.fd-custom-row[hidden]{display:none!important}
+.fd-custom-row label{display:flex;flex-direction:column;gap:4px;font:500 12px 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-custom-row input{width:100%;height:36px;font-size:15px!important}
+.fd-search-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+body.fd .fd-search-meta .search-count{font:400 13px 'Inter',sans-serif!important;color:var(--fd-dim)!important;text-transform:none!important;letter-spacing:0!important}
+body.fd .fd-search-meta #exportBtn{height:30px;padding:0 12px!important;font-size:13px!important}
+/* icons */
+.fd-ic{display:inline-flex;align-items:center}
+#storyLikeBtn.story-liked .fd-ic,.feed-action-btn.liked{color:var(--coral)}
+.fd-nic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;margin-right:6px;vertical-align:-3px}
+.fd-nic-heart{background:#ef4b6c}
+.fd-nic-comment{background:var(--violet)}
+.fd-nic-person,.fd-nic-at{background:var(--coral)}
+/* filter summary bar */
+body.fd #clearAllBtn{display:none!important}
+body.fd #activeFilterBanner,body.fd.dark-mode #activeFilterBanner{background:color-mix(in srgb,var(--fd-bg) 88%,transparent)!important;border:none!important;border-bottom:0.5px solid var(--fd-line)!important;padding:8px 16px!important}
+body.fd .filter-pill,body.fd.dark-mode .filter-pill{font:500 13px 'Inter',sans-serif!important;color:var(--fd-ink)!important;background:var(--fd-fill)!important;border:none!important;padding:4px 10px!important;letter-spacing:0!important}
+body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Inter',sans-serif!important;color:var(--coral)!important;background:none!important;border:none!important;padding:4px 0!important;letter-spacing:0!important}
+.fd-delta{font-size:10.5px}
+.fd-fl-a{color:var(--coral);margin:0 6px;vertical-align:1px}
+.fd-search-field{width:100%;box-sizing:border-box}
 </style>
 <body class="fd"><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');})();</script>
 
@@ -1989,83 +1841,56 @@ body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 
     <div class="screen-title">Set<span>tings</span></div>
     <div style="width:48px"></div>
   </div>
-  <div style="padding:20px 18px;display:flex;flex-direction:column;gap:20px" id="settingsContent">
+  <div class="fd-settings" id="settingsContent">
 
-    <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Appearance</div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Dark Mode</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">Switch between light and dark theme</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsDarkMode" onchange="toggleTheme()"><span class="share-toggle-slider"></span></label>
+    <div class="fd-set-h">Appearance</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Dark mode</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingsDarkMode" onchange="toggleTheme()" aria-label="Dark mode"><span class="share-toggle-slider"></span></label>
+      </div>
+      <div class="fd-set-row fd-set-col">
+        <div class="fd-set-l">Color theme <span class="fd-set-dim" id="themeCurrentName"></span></div>
+        <div id="themePickerGrid" class="fd-swatches" role="radiogroup" aria-label="Color theme"></div>
       </div>
     </div>
 
-    <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Color Theme</div>
-      <div onclick="toggleThemePicker()" style="padding:12px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none">
-        <div id="themeCurrentDisplay" style="display:flex;align-items:center;gap:8px;width:100%"></div>
+    <div class="fd-set-h">Privacy</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Private by default</div><div class="fd-set-s">New flights only show on your log</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingsDefaultPrivate" onchange="saveSettingDefaultPrivate(this.checked)" aria-label="Private by default"><span class="share-toggle-slider"></span></label>
       </div>
-      <div id="themePickerGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px;max-height:0;overflow:hidden;opacity:0;transition:max-height 0.3s ease,opacity 0.2s ease,padding-bottom 0.3s ease"></div>
-      <div id="themePickerGridPad" style="height:0;transition:height 0.3s ease"></div>
-    </div>
-
-    <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Privacy</div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Default to Private</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">New flights are private by default</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsDefaultPrivate" onchange="saveSettingDefaultPrivate(this.checked)"><span class="share-toggle-slider"></span></label>
-      </div>
-      <div style="border-top:1px solid var(--accent-tint);padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Public Account</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">Allow anyone to follow you without a request</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsIsPublic" onchange="onPublicAccountToggle(this.checked,this)"><span class="share-toggle-slider"></span></label>
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Public account</div><div class="fd-set-s">Anyone can follow you without a request</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingsIsPublic" onchange="onPublicAccountToggle(this.checked,this)" aria-label="Public account"><span class="share-toggle-slider"></span></label>
       </div>
     </div>
 
-    <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Notifications</div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent-tint)">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Likes &amp; Comments</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">When someone interacts with your flights</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifLikes" checked onchange="saveSetting('notif_likes',this.checked)"><span class="share-toggle-slider"></span></label>
+    <div class="fd-set-h">Notifications</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Likes and comments</div><div class="fd-set-s">When someone interacts with your flights</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifLikes" checked onchange="saveSetting('notif_likes',this.checked)" aria-label="Likes and comments"><span class="share-toggle-slider"></span></label>
       </div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent-tint)">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">New Followers</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">When someone follows you</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifFollows" checked onchange="saveSetting('notif_follows',this.checked)"><span class="share-toggle-slider"></span></label>
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">New followers</div><div class="fd-set-s">When someone follows you</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifFollows" checked onchange="saveSetting('notif_follows',this.checked)" aria-label="New followers"><span class="share-toggle-slider"></span></label>
       </div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent-tint)">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Friend Adds a Flight</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">When someone you follow logs a flight</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifFriendFlight" onchange="saveSetting('notif_friend_flight',this.checked)"><span class="share-toggle-slider"></span></label>
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Friend logs a flight</div><div class="fd-set-s">When someone you follow adds a flight</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifFriendFlight" onchange="saveSetting('notif_friend_flight',this.checked)" aria-label="Friend logs a flight"><span class="share-toggle-slider"></span></label>
       </div>
-      <div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink)">Monthly Flight Reminder</div>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-top:2px">Remind me to log my flights each month</div>
-        </div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifMonthly" onchange="saveSetting('notif_monthly',this.checked)"><span class="share-toggle-slider"></span></label>
+      <div class="fd-set-row">
+        <div class="fd-set-txt"><div class="fd-set-l">Monthly reminder</div><div class="fd-set-s">A nudge to log your flights each month</div></div>
+        <label class="share-toggle-switch"><input type="checkbox" id="settingNotifMonthly" onchange="saveSetting('notif_monthly',this.checked)" aria-label="Monthly reminder"><span class="share-toggle-slider"></span></label>
       </div>
     </div>
 
-    <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Account</div>
-      <div style="padding:14px 18px">
-        <button onclick="handleLogout()" style="width:100%;background:var(--accent-tint);border:1px solid var(--accent-glow);color:var(--coral);font-family:var(--font-mono);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;border-radius:var(--r-pill);padding:12px;cursor:pointer;transition:all 0.15s">Sign Out</button>
-      </div>
+    <div class="fd-set-h">Account</div>
+    <div class="fd-set-group" id="fdSetAccount">
+      <button type="button" class="fd-set-row fd-set-btn" onclick="openChangeName()"><span class="fd-set-l">Change display name</span><svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button type="button" class="fd-set-row fd-set-btn" onclick="handleLogout()"><span class="fd-set-l fd-set-red">Sign out</span></button>
     </div>
 
   </div>
@@ -2268,6 +2093,7 @@ body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 
   </div>
 </div>
 <div class="loading-screen" id="loadingScreen">
+  <div id="loadingPlane"></div>
   <div class="loading-title">Flight<span>Deck</span></div>
   <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
   <div class="loading-msg" id="loadingMsg">Connecting to database...</div>
@@ -2310,7 +2136,7 @@ body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 
   <div id="mapFull" style="width:100%;height:100%"></div>
   <button onclick="collapseMap()" style="position:absolute;top:max(20px,env(safe-area-inset-top));right:16px;z-index:9002;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.95);border-radius:var(--r-pill);padding:8px 16px;font-family:var(--font-mono);font-size:0.68rem;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,0.12)">
     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"/></svg>
-    Close Map
+    Done
   </button>
   <!-- Airport info card (only in fullscreen) -->
   <div id="mapAirportCard" style="position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:16px;right:16px;z-index:9001;background:rgba(255,255,255,0.9);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.95);border-radius:var(--r-xl);padding:18px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:none;transform:translateY(20px);transition:all 0.3s ease"></div>
@@ -2320,7 +2146,7 @@ body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 
 <div id="activeFilterBanner">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div id="activeFilterList" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-mid)"></div>
-    <button class="filter-clear-btn" onclick="clearAllFilters()">Clear All ×</button>
+    <button class="filter-clear-btn" onclick="clearAllFilters()">Clear all</button>
   </div>
 </div>
 
@@ -2386,38 +2212,31 @@ body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 
   <!-- ── FLIGHTS TAB ── -->
   <div class="tab-panel" id="panelFlights">
 
-    <!-- Search Options Toggle -->
-    <div id="searchOptionsToggle" onclick="toggleSearchOptions()">
-      <div style="display:flex;align-items:center;gap:8px">
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--coral)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <span style="font-family:var(--font-mono);font-size:0.7rem;font-weight:700;color:var(--coral);letter-spacing:0.08em;text-transform:uppercase">Search Options</span>
-        <span id="searchOptionsBadge" style="display:none;width:7px;height:7px;border-radius:50%;background:var(--coral);flex-shrink:0"></span>
+    <!-- Search and filter (Frosted) -->
+    <div class="fd-search">
+      <label class="fd-search-field">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4-4"/></svg>
+        <input type="search" id="searchInput" placeholder="Search routes, airlines, aircraft" aria-label="Search flights" enterkeyhint="search">
+        <button type="button" class="fd-search-clear" id="fdSearchClear" aria-label="Clear search" onclick="var i=document.getElementById('searchInput');i.value='';i.dispatchEvent(new Event('input'));i.focus();">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fd-card,#fff)" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </label>
+      <div class="fd-chips" role="group" aria-label="Date range">
+        <button class="date-chip active" id="chip-all" onclick="setDateChip('all',this)">All time</button>
+        <button class="date-chip" id="chip-year" onclick="setDateChip('year',this)">This year</button>
+        <button class="date-chip" id="chip-3month" onclick="setDateChip('3month',this)">Last 3 months</button>
+        <button class="date-chip" id="chip-month" onclick="setDateChip('month',this)">This month</button>
+        <button class="date-chip fd-chip-custom" id="fdCustomChip" aria-expanded="false" onclick="fdToggleCustomDates(this)">Custom dates</button>
       </div>
-      <span id="searchOptionsChevron" style="font-size:0.75rem;color:var(--coral);transition:transform 0.25s;display:inline-block">▾</span>
-    </div>
-
-    <!-- Collapsible Search Options Container -->
-    <div id="searchOptionsContainer">
-      <div class="search-bar">
-        <div class="search-wrap">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Search flights, airports, airlines, aircraft&#x2026;">
-        </div>
-        <div class="search-count">Showing <span id="countShown">0</span> / <span id="countTotal">0</span></div>
+      <div class="date-filter-row fd-custom-row" id="fdCustomRow" hidden>
+        <label><span>From</span><input type="date" id="dateFrom"></label>
+        <label><span>To</span><input type="date" id="dateTo"></label>
+      </div>
+      <div class="fd-search-meta"><span class="search-count"><span id="countShown">0</span> of <span id="countTotal">0</span> flights</span>
         <button class="btn btn-ghost admin-only" id="exportBtn" style="background:var(--muted);color:var(--text-dim)"><svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
       </div>
-      <div class="date-chips">
-        <button class="date-chip" id="chip-month" onclick="setDateChip('month',this)">This Month</button>
-        <button class="date-chip" id="chip-3month" onclick="setDateChip('3month',this)">Last 3 Months</button>
-        <button class="date-chip" id="chip-year" onclick="setDateChip('year',this)">This Year</button>
-        <button class="date-chip" id="chip-all" onclick="setDateChip('all',this)">All Time</button>
-      </div>
-      <div class="date-filter-row">
-        <input type="date" id="dateFrom" placeholder="From">
-        <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim)">to</span>
-        <input type="date" id="dateTo" placeholder="To">
-      </div>
     </div>
+    <div hidden aria-hidden="true"><div id="searchOptionsToggle"></div><span id="searchOptionsBadge"></span><span id="searchOptionsChevron"></span><div id="searchOptionsContainer"></div></div>
 
     <div>
       <div class="section-title">Complete flight log</div>
@@ -2701,26 +2520,27 @@ const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created
 
 
 // ── PLANE LOADER HELPER ───────────────────────────────────────────────
-function planeLoaderHTML(small){
-  var size=small?64:100, h=small?38:56;
-  var cx2=size-6, cy=h-6;
-  var path='M 6 '+(h-6)+' Q '+(size/2)+' -4 '+cx2+' '+(h-6);
-  var fs=small?12:18;
-  return '<div class="'+(small?'plane-loader-sm':'plane-loader')+'">'+
-    '<svg viewBox="0 0 '+size+' '+h+'" width="'+size+'" height="'+h+'" overflow="visible">'+
-      '<path id="plArc'+size+'" d="'+path+'" fill="none" stroke="var(--accent-glow)" stroke-width="1.5" stroke-dasharray="4 3"/>'+
-      '<circle cx="6" cy="'+cy+'" r="2.5" fill="var(--coral)" opacity="0.5"/>'+
-      '<circle cx="'+cx2+'" cy="'+cy+'" r="2.5" fill="var(--coral)" opacity="0.5"/>'+
-      '<text font-size="'+fs+'" text-anchor="middle" dominant-baseline="middle">'+
-        '✈<animateMotion dur="1.8s" repeatCount="indefinite" rotate="auto"><mpath href="#plArc'+size+'"/></animateMotion>'+
-      '</text>'+
+function planeLoaderHTML(small,label){
+  // Bigger, centred plane flying along a dashed arc
+  var W=small?150:220,H=small?80:112,uid='plArc'+Math.random().toString(36).slice(2,8);
+  var y0=H-10,path='M 10 '+y0+' Q '+(W/2)+' -10 '+(W-10)+' '+y0;
+  var sc=small?1.1:1.5;
+  return '<div class="'+(small?'plane-loader-sm':'plane-loader')+'" role="status" aria-label="'+(label||'Loading')+'">'+
+    '<svg viewBox="-4 -14 '+(W+8)+' '+(H+18)+'" width="'+W+'" height="'+(H+4)+'" overflow="visible" aria-hidden="true">'+
+      '<path id="'+uid+'" d="'+path+'" fill="none" stroke="color-mix(in srgb,var(--coral) 35%,transparent)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>'+
+      '<circle cx="10" cy="'+y0+'" r="4" fill="var(--coral)" opacity="0.55"/>'+
+      '<circle cx="'+(W-10)+'" cy="'+y0+'" r="4" fill="var(--violet)" opacity="0.55"/>'+
+      '<g><path transform="scale('+sc+')" fill="var(--coral)" d="M11 0L2-2L-3-9L-5.5-9L-2-2L-7-1.8L-9-4.5L-10.5-4.5L-9.5 0L-10.5 4.5L-9 4.5L-7 1.8L-2 2L-5.5 9L-3 9L2 2Z"/>'+
+        '<animateMotion dur="2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1"><mpath href="#'+uid+'"/></animateMotion></g>'+
     '</svg>'+
+    (label?'<div class="plane-loader-label">'+label+'</div>':'')+
   '</div>';
 }
 
 const AIRPORTS={ACT:{lat:31.6113,lon:-97.2265,name:"Waco Regional"},ATL:{lat:33.6407,lon:-84.4277,name:"Hartsfield-Jackson Atlanta"},AUS:{lat:30.1975,lon:-97.6664,name:"Austin-Bergstrom Intl"},BFL:{lat:35.4336,lon:-119.0568,name:"Bakersfield Meadows Field"},BWI:{lat:39.1754,lon:-76.6683,name:"Baltimore/Washington Intl"},BZN:{lat:45.7772,lon:-111.1531,name:"Bozeman Yellowstone Intl"},CLT:{lat:35.2141,lon:-80.9431,name:"Charlotte Douglas Intl"},DCA:{lat:38.8521,lon:-77.0377,name:"Ronald Reagan Washington"},DEN:{lat:39.8561,lon:-104.6737,name:"Denver Intl"},DFW:{lat:32.8998,lon:-97.0403,name:"Dallas/Fort Worth Intl"},DOH:{lat:25.2731,lon:51.608,name:"Hamad Intl (Doha)"},DTW:{lat:42.2124,lon:-83.3534,name:"Detroit Metropolitan"},DXB:{lat:25.2528,lon:55.3644,name:"Dubai Intl"},EWN:{lat:35.073,lon:-77.0429,name:"Coastal Carolina Regional"},EWR:{lat:40.6895,lon:-74.1745,name:"Newark Liberty Intl"},FAT:{lat:36.7762,lon:-119.7181,name:"Fresno Yosemite Intl"},FLL:{lat:26.0726,lon:-80.1527,name:"Fort Lauderdale-Hollywood"},JAX:{lat:30.4941,lon:-81.6879,name:"Jacksonville Intl"},LAX:{lat:33.9425,lon:-118.4081,name:"Los Angeles Intl"},LGA:{lat:40.7769,lon:-73.874,name:"LaGuardia"},MAA:{lat:12.9941,lon:80.1709,name:"Chennai Intl"},MKE:{lat:42.9472,lon:-87.8966,name:"Milwaukee Mitchell Intl"},MRY:{lat:36.587,lon:-121.843,name:"Monterey Regional"},MSN:{lat:43.1399,lon:-89.3375,name:"Dane County Regional (Madison)"},ORD:{lat:41.9742,lon:-87.9073,name:"Chicago O'Hare Intl"},ORF:{lat:36.8976,lon:-76.0121,name:"Norfolk Intl"},SFO:{lat:37.6213,lon:-122.379,name:"San Francisco Intl"},SJC:{lat:37.3639,lon:-121.9289,name:"San Jose Mineta Intl"},SMF:{lat:38.6954,lon:-121.5911,name:"Sacramento Intl"},SNA:{lat:33.6757,lon:-117.8682,name:"John Wayne (Orange County)"},TCR:{lat:10.7654,lon:79.8419,name:"Tuticorin Airport"},ABQ:{lat:35.0402,lon:-106.6090,name:"Albuquerque Sunport"},ANC:{lat:61.1743,lon:-149.9963,name:"Ted Stevens Anchorage Intl"},BDL:{lat:41.9389,lon:-72.6832,name:"Bradley Intl"},BNA:{lat:36.1245,lon:-86.6782,name:"Nashville Intl"},BOS:{lat:42.3656,lon:-71.0096,name:"Boston Logan Intl"},BUF:{lat:42.9405,lon:-78.7322,name:"Buffalo Niagara Intl"},BUR:{lat:34.2007,lon:-118.3585,name:"Hollywood Burbank"},CHS:{lat:32.8986,lon:-80.0405,name:"Charleston Intl"},CLE:{lat:41.4117,lon:-81.8498,name:"Cleveland Hopkins Intl"},CMH:{lat:39.9980,lon:-82.8919,name:"John Glenn Columbus Intl"},CVG:{lat:39.0488,lon:-84.6678,name:"Cincinnati/Northern Kentucky Intl"},DAL:{lat:32.8471,lon:-96.8517,name:"Dallas Love Field"},DAY:{lat:39.9024,lon:-84.2194,name:"Dayton Intl"},DSM:{lat:41.5340,lon:-93.6631,name:"Des Moines Intl"},ELP:{lat:31.8072,lon:-106.3779,name:"El Paso Intl"},FNT:{lat:42.9654,lon:-83.7436,name:"Flint Bishop Intl"},GEG:{lat:47.6199,lon:-117.5339,name:"Spokane Intl"},GRR:{lat:42.8808,lon:-85.5228,name:"Gerald R. Ford Intl"},GSO:{lat:36.0978,lon:-79.9373,name:"Piedmont Triad Intl"},GSP:{lat:34.8957,lon:-82.2189,name:"Greenville-Spartanburg Intl"},HNL:{lat:21.3187,lon:-157.9225,name:"Daniel K. Inouye Intl (Honolulu)"},HOU:{lat:29.6454,lon:-95.2789,name:"Houston Hobby"},HPN:{lat:41.0670,lon:-73.7076,name:"Westchester County"},HRL:{lat:26.2285,lon:-97.6544,name:"Valley Intl (Harlingen)"},IAD:{lat:38.9531,lon:-77.4565,name:"Washington Dulles Intl"},IAH:{lat:29.9902,lon:-95.3368,name:"George Bush Intercontinental"},ICT:{lat:37.6499,lon:-97.4331,name:"Wichita Dwight D. Eisenhower Natl"},IND:{lat:39.7173,lon:-86.2944,name:"Indianapolis Intl"},ISP:{lat:40.7952,lon:-73.1002,name:"Long Island MacArthur"},JAN:{lat:32.3112,lon:-90.0759,name:"Jackson-Medgar Wiley Evers Intl"},JFK:{lat:40.6413,lon:-73.7781,name:"John F. Kennedy Intl"},JNU:{lat:58.3550,lon:-134.5763,name:"Juneau Intl"},KOA:{lat:19.7388,lon:-156.0456,name:"Ellison Onizuka Kona Intl"},LAS:{lat:36.0840,lon:-115.1537,name:"Harry Reid Intl (Las Vegas)"},LEX:{lat:38.0365,lon:-84.6059,name:"Blue Grass Airport (Lexington)"},LGB:{lat:33.8177,lon:-118.1516,name:"Long Beach Airport"},LIH:{lat:21.9760,lon:-159.3388,name:"Lihue Airport (Kauai)"},LIT:{lat:34.7294,lon:-92.2243,name:"Bill & Hillary Clinton Natl"},LNK:{lat:40.8510,lon:-96.7592,name:"Lincoln Airport"},LRD:{lat:27.5438,lon:-99.4615,name:"Laredo Intl"},LSE:{lat:43.8790,lon:-91.2567,name:"La Crosse Regional"},MAF:{lat:31.9425,lon:-102.2019,name:"Midland Intl Air & Space Port"},MCI:{lat:39.2976,lon:-94.7139,name:"Kansas City Intl"},MCO:{lat:28.4312,lon:-81.3081,name:"Orlando Intl"},MDW:{lat:41.7868,lon:-87.7522,name:"Chicago Midway Intl"},MEM:{lat:35.0424,lon:-89.9767,name:"Memphis Intl"},MHT:{lat:42.9326,lon:-71.4357,name:"Manchester-Boston Regional"},MIA:{lat:25.7959,lon:-80.2870,name:"Miami Intl"},MLI:{lat:41.4485,lon:-90.5075,name:"Quad City Intl"},MOB:{lat:30.6913,lon:-88.2428,name:"Mobile Regional"},MSP:{lat:44.8848,lon:-93.2223,name:"Minneapolis-Saint Paul Intl"},MSY:{lat:29.9934,lon:-90.2580,name:"Louis Armstrong New Orleans Intl"},MTJ:{lat:38.5098,lon:-107.8938,name:"Montrose Regional"},MYR:{lat:33.6797,lon:-78.9283,name:"Myrtle Beach Intl"},OAK:{lat:37.7213,lon:-122.2208,name:"Oakland Intl"},OGG:{lat:20.8986,lon:-156.4305,name:"Kahului Airport (Maui)"},OKC:{lat:35.3931,lon:-97.6007,name:"Will Rogers World Airport"},OMA:{lat:41.3032,lon:-95.8941,name:"Eppley Airfield (Omaha)"},ONT:{lat:34.0560,lon:-117.6012,name:"Ontario Intl"},PBI:{lat:26.6832,lon:-80.0956,name:"Palm Beach Intl"},PDX:{lat:45.5898,lon:-122.5951,name:"Portland Intl"},PHL:{lat:39.8721,lon:-75.2411,name:"Philadelphia Intl"},PHX:{lat:33.4373,lon:-112.0078,name:"Phoenix Sky Harbor Intl"},PIT:{lat:40.4915,lon:-80.2329,name:"Pittsburgh Intl"},PNS:{lat:30.4734,lon:-87.1866,name:"Pensacola Intl"},PSP:{lat:33.8297,lon:-116.5067,name:"Palm Springs Intl"},PVD:{lat:41.7272,lon:-71.4282,name:"Providence T.F. Green Intl"},PWM:{lat:43.6462,lon:-70.3093,name:"Portland Intl Jetport (Maine)"},RDU:{lat:35.8801,lon:-78.7880,name:"Raleigh-Durham Intl"},RFD:{lat:42.1954,lon:-89.0972,name:"Chicago Rockford Intl"},RIC:{lat:37.5052,lon:-77.3197,name:"Richmond Intl"},RNO:{lat:39.4991,lon:-119.7681,name:"Reno-Tahoe Intl"},ROC:{lat:43.1189,lon:-77.6724,name:"Frederick Douglass Greater Rochester"},RSW:{lat:26.5362,lon:-81.7552,name:"Southwest Florida Intl"},SAF:{lat:35.6171,lon:-106.0882,name:"Santa Fe Regional"},SAN:{lat:32.7338,lon:-117.1933,name:"San Diego Intl"},SAT:{lat:29.5337,lon:-98.4698,name:"San Antonio Intl"},SAV:{lat:32.1276,lon:-81.2021,name:"Savannah/Hilton Head Intl"},SBN:{lat:41.7087,lon:-86.3173,name:"South Bend Intl"},SDF:{lat:38.1744,lon:-85.7360,name:"Louisville Muhammad Ali Intl"},SEA:{lat:47.4502,lon:-122.3088,name:"Seattle-Tacoma Intl"},SHV:{lat:32.4466,lon:-93.8256,name:"Shreveport Regional"},SJU:{lat:18.4394,lon:-66.0018,name:"Luis Munoz Marin Intl (San Juan)"},SLC:{lat:40.7884,lon:-111.9778,name:"Salt Lake City Intl"},SRQ:{lat:27.3954,lon:-82.5544,name:"Sarasota-Bradenton Intl"},STL:{lat:38.7487,lon:-90.3700,name:"St. Louis Lambert Intl"},SYR:{lat:43.1112,lon:-76.1063,name:"Syracuse Hancock Intl"},TLH:{lat:30.3965,lon:-84.3503,name:"Tallahassee Intl"},TPA:{lat:27.9755,lon:-82.5332,name:"Tampa Intl"},TUL:{lat:36.1984,lon:-95.8881,name:"Tulsa Intl"},TUS:{lat:32.1161,lon:-110.9410,name:"Tucson Intl"},TYS:{lat:35.8110,lon:-83.9940,name:"McGhee Tyson Airport (Knoxville)"},VPS:{lat:30.4832,lon:-86.5254,name:"Destin-Fort Walton Beach"},XNA:{lat:36.2819,lon:-94.3068,name:"Northwest Arkansas National"},ABE:{lat:40.6521,lon:-75.4408,name:"Lehigh Valley Intl"},ABI:{lat:32.4113,lon:-99.6819,name:"Abilene Regional"},AGS:{lat:33.3699,lon:-81.9645,name:"Augusta Regional"},ALB:{lat:42.7483,lon:-73.8017,name:"Albany Intl"},ALO:{lat:42.5571,lon:-92.4003,name:"Waterloo Regional"},AMA:{lat:35.2194,lon:-101.7059,name:"Rick Husband Amarillo Intl"},ASE:{lat:39.2232,lon:-106.8690,name:"Aspen/Pitkin County"},AVL:{lat:35.4362,lon:-82.5418,name:"Asheville Regional"},BHM:{lat:33.5629,lon:-86.7535,name:"Birmingham-Shuttlesworth Intl"},BIL:{lat:45.8077,lon:-108.5430,name:"Billings Logan Intl"},BIS:{lat:46.7727,lon:-100.7467,name:"Bismarck Airport"},BOI:{lat:43.5644,lon:-116.2228,name:"Boise Airport"},BTR:{lat:30.5332,lon:-91.1496,name:"Baton Rouge Metropolitan"},CAE:{lat:33.9389,lon:-81.1195,name:"Columbia Metropolitan"},CAK:{lat:40.9161,lon:-81.4422,name:"Akron-Canton Airport"},CID:{lat:41.8847,lon:-91.7108,name:"Eastern Iowa Airport (Cedar Rapids)"},COS:{lat:38.8059,lon:-104.7009,name:"Colorado Springs Airport"},CRP:{lat:27.7704,lon:-97.5012,name:"Corpus Christi Intl"},DAB:{lat:29.1799,lon:-81.0581,name:"Daytona Beach Intl"},DLH:{lat:46.8421,lon:-92.1936,name:"Duluth Intl"},EGE:{lat:39.6426,lon:-106.9177,name:"Eagle County Regional (Vail)"},EUG:{lat:44.1246,lon:-123.2119,name:"Eugene Airport"},EVV:{lat:38.0369,lon:-87.5324,name:"Evansville Regional"},EYW:{lat:24.5561,lon:-81.7596,name:"Key West Intl"},FAR:{lat:46.9207,lon:-96.8158,name:"Hector Intl (Fargo)"},FCA:{lat:48.3105,lon:-114.2560,name:"Glacier Park Intl (Kalispell)"},FSD:{lat:43.5820,lon:-96.7419,name:"Sioux Falls Regional"},FSM:{lat:35.3366,lon:-94.3674,name:"Fort Smith Regional"},FWA:{lat:40.9785,lon:-85.1951,name:"Fort Wayne Intl"},GCN:{lat:35.9524,lon:-112.1474,name:"Grand Canyon National Park"},GFK:{lat:47.9493,lon:-97.1761,name:"Grand Forks Intl"},GJT:{lat:39.1224,lon:-108.5267,name:"Grand Junction Regional"},GPT:{lat:30.4073,lon:-89.0701,name:"Gulfport-Biloxi Intl"},GRB:{lat:44.4851,lon:-88.1296,name:"Green Bay Austin Straubel Intl"},GTF:{lat:47.4820,lon:-111.3709,name:"Great Falls Intl"},HDN:{lat:40.4812,lon:-107.2218,name:"Yampa Valley Airport (Hayden)"},HGR:{lat:39.7079,lon:-77.7295,name:"Hagerstown Regional"},HIB:{lat:47.3866,lon:-92.8390,name:"Range Regional (Hibbing)"},HSV:{lat:34.6372,lon:-86.7751,name:"Huntsville Intl"},HYS:{lat:38.8422,lon:-99.2732,name:"Hays Regional"},ILM:{lat:34.2706,lon:-77.9026,name:"Wilmington Intl"},ITO:{lat:19.7214,lon:-155.0484,name:"Hilo Intl"},LAN:{lat:42.7787,lon:-84.5874,name:"Capital Region Intl (Lansing)"},LAW:{lat:34.5677,lon:-98.4166,name:"Lawton-Fort Sill Regional"},LBB:{lat:33.6636,lon:-101.8228,name:"Lubbock Preston Smith Intl"},LCH:{lat:30.1261,lon:-93.2233,name:"Lake Charles Regional"},LFT:{lat:30.2053,lon:-91.9876,name:"Lafayette Regional"},MBS:{lat:43.5329,lon:-84.0800,name:"MBS Intl (Saginaw)"},MCN:{lat:32.6928,lon:-83.6492,name:"Middle Georgia Regional (Macon)"},MDT:{lat:40.1935,lon:-76.7634,name:"Harrisburg Intl"},MGM:{lat:32.3006,lon:-86.3940,name:"Montgomery Regional"},MLB:{lat:28.1028,lon:-80.6453,name:"Melbourne Orlando Intl"},MLU:{lat:32.5109,lon:-92.0377,name:"Monroe Regional"},MOT:{lat:48.2594,lon:-101.2800,name:"Minot Intl"},MSO:{lat:46.9163,lon:-114.0906,name:"Missoula Montana Airport"},OAJ:{lat:34.8292,lon:-77.6121,name:"Albert J. Ellis (Jacksonville NC)"},ORH:{lat:42.2673,lon:-71.8757,name:"Worcester Regional"},PAH:{lat:37.0608,lon:-88.7739,name:"Barkley Regional (Paducah)"},PFN:{lat:30.2121,lon:-85.6828,name:"Panama City Northwest Florida Beaches"},PGV:{lat:35.6350,lon:-77.3853,name:"Pitt-Greenville Airport"},PIB:{lat:31.4671,lon:-89.3371,name:"Hattiesburg-Laurel Regional"},PIH:{lat:42.9098,lon:-112.5960,name:"Pocatello Regional"},PLN:{lat:45.5710,lon:-84.7967,name:"Pellston Regional (Petoskey)"},PSC:{lat:46.2647,lon:-119.1190,name:"Tri-Cities Airport (Pasco)"},RAP:{lat:44.0453,lon:-103.0574,name:"Rapid City Regional"},ROA:{lat:37.3255,lon:-79.9754,name:"Roanoke-Blacksburg Regional"},ROW:{lat:33.3016,lon:-104.5306,name:"Roswell Air Center"},SBP:{lat:35.2368,lon:-120.6423,name:"San Luis Obispo County Regional"},SCE:{lat:40.8493,lon:-77.8488,name:"University Park Airport (State College)"},SGF:{lat:37.2457,lon:-93.3886,name:"Springfield-Branson National"},SIT:{lat:57.0471,lon:-135.3616,name:"Sitka Rocky Gutierrez"},SPI:{lat:39.8441,lon:-89.6779,name:"Abraham Lincoln Capital (Springfield IL)"},SPS:{lat:33.9888,lon:-98.4919,name:"Wichita Falls Regional"},SUX:{lat:42.4026,lon:-96.3844,name:"Sioux Gateway (Sioux City)"},SWF:{lat:41.5041,lon:-74.1048,name:"New York Stewart Intl"},TRI:{lat:36.4752,lon:-82.4074,name:"Tri-Cities Regional (Bristol/Johnson City)"},TTN:{lat:40.2767,lon:-74.8135,name:"Trenton Mercer Airport"},TUP:{lat:34.2681,lon:-88.7699,name:"Tupelo Regional"},TWF:{lat:42.4818,lon:-114.4877,name:"Magic Valley Regional (Twin Falls)"},TXK:{lat:33.4538,lon:-93.9910,name:"Texarkana Regional"},TYR:{lat:32.3541,lon:-95.4024,name:"Tyler Pounds Regional"},VLD:{lat:30.7825,lon:-83.2767,name:"Valdosta Regional"},WRG:{lat:56.4843,lon:-132.3698,name:"Wrangell Airport"},YKM:{lat:46.5682,lon:-120.5441,name:"Yakima Air Terminal"},YEG:{lat:53.3097,lon:-113.5797,name:"Edmonton Intl"},YHZ:{lat:44.8808,lon:-63.5086,name:"Halifax Stanfield Intl"},YOW:{lat:45.3225,lon:-75.6692,name:"Ottawa Macdonald-Cartier Intl"},YQB:{lat:46.7911,lon:-71.3933,name:"Quebec City Jean Lesage Intl"},YUL:{lat:45.4706,lon:-73.7408,name:"Montreal-Trudeau Intl"},YVR:{lat:49.1967,lon:-123.1815,name:"Vancouver Intl"},YWG:{lat:49.9100,lon:-97.2398,name:"Winnipeg James Armstrong Richardson Intl"},YYC:{lat:51.1315,lon:-114.0106,name:"Calgary Intl"},YYZ:{lat:43.6777,lon:-79.6248,name:"Toronto Pearson Intl"},BOG:{lat:4.7016,lon:-74.1469,name:"El Dorado Intl (Bogota)"},CUN:{lat:21.0365,lon:-86.8771,name:"Cancun Intl"},GDL:{lat:20.5218,lon:-103.3111,name:"Don Miguel Hidalgo Intl (Guadalajara)"},GUA:{lat:14.5833,lon:-90.5275,name:"La Aurora Intl (Guatemala City)"},MEX:{lat:19.4363,lon:-99.0721,name:"Mexico City Intl"},MID:{lat:20.9370,lon:-89.6577,name:"Manuel Crescencio Rejon Intl (Merida)"},MZT:{lat:23.1614,lon:-106.2661,name:"General Rafael Buelna Intl (Mazatlan)"},NAS:{lat:25.0390,lon:-77.4662,name:"Lynden Pindling Intl (Nassau)"},PTY:{lat:9.0714,lon:-79.3835,name:"Tocumen Intl (Panama City)"},PVR:{lat:20.6801,lon:-105.2544,name:"Licenciado Gustavo Diaz Ordaz Intl (Puerto Vallarta)"},SJO:{lat:9.9939,lon:-84.2088,name:"Juan Santamaria Intl (San Jose CR)"},SXM:{lat:18.0410,lon:-63.1089,name:"Princess Juliana Intl (St Maarten)"},AMS:{lat:52.3105,lon:4.7683,name:"Amsterdam Schiphol"},BCN:{lat:41.2974,lon:2.0833,name:"Barcelona El Prat"},CDG:{lat:49.0097,lon:2.5479,name:"Paris Charles de Gaulle"},DUB:{lat:53.4213,lon:-6.2701,name:"Dublin Airport"},FCO:{lat:41.8003,lon:12.2389,name:"Rome Fiumicino"},FRA:{lat:50.0379,lon:8.5622,name:"Frankfurt Airport"},GVA:{lat:46.2380,lon:6.1089,name:"Geneva Airport"},HAM:{lat:53.6304,lon:9.9882,name:"Hamburg Airport"},HEL:{lat:60.3172,lon:24.9633,name:"Helsinki Vantaa"},IST:{lat:41.2753,lon:28.7519,name:"Istanbul Airport"},LGW:{lat:51.1537,lon:-0.1821,name:"London Gatwick"},LHR:{lat:51.4775,lon:-0.4614,name:"London Heathrow"},LIS:{lat:38.7813,lon:-9.1359,name:"Lisbon Humberto Delgado"},MAD:{lat:40.4936,lon:-3.5668,name:"Madrid Barajas"},MAN:{lat:53.3537,lon:-2.2750,name:"Manchester Airport"},MUC:{lat:48.3538,lon:11.7861,name:"Munich Airport"},ORY:{lat:48.7233,lon:2.3794,name:"Paris Orly"},OSL:{lat:60.1976,lon:11.1004,name:"Oslo Gardermoen"},PRG:{lat:50.1008,lon:14.2600,name:"Prague Vaclav Havel"},STN:{lat:51.8860,lon:0.2389,name:"London Stansted"},VIE:{lat:48.1103,lon:16.5697,name:"Vienna Intl"},ZRH:{lat:47.4647,lon:8.5492,name:"Zurich Airport"},ABU:{lat:24.4330,lon:54.6511,name:"Abu Dhabi Intl"},ADD:{lat:8.9779,lon:38.7993,name:"Addis Ababa Bole Intl"},AMM:{lat:31.7226,lon:35.9932,name:"Queen Alia Intl (Amman)"},BAH:{lat:26.2708,lon:50.6336,name:"Bahrain Intl"},BEY:{lat:33.8209,lon:35.4883,name:"Beirut Rafic Hariri Intl"},CAI:{lat:30.1219,lon:31.4056,name:"Cairo Intl"},CMN:{lat:33.3675,lon:-7.5897,name:"Mohammed V Intl (Casablanca)"},CPT:{lat:-33.9715,lon:18.6021,name:"Cape Town Intl"},JNB:{lat:-26.1392,lon:28.2460,name:"OR Tambo Intl (Johannesburg)"},KWI:{lat:29.2267,lon:47.9689,name:"Kuwait Intl"},MCT:{lat:23.5933,lon:58.2844,name:"Muscat Intl"},NBO:{lat:-1.3192,lon:36.9275,name:"Jomo Kenyatta Intl (Nairobi)"},RUH:{lat:24.9578,lon:46.6989,name:"King Khalid Intl (Riyadh)"},BKK:{lat:13.6811,lon:100.7475,name:"Suvarnabhumi (Bangkok)"},BOM:{lat:19.0896,lon:72.8656,name:"Chhatrapati Shivaji Maharaj Intl (Mumbai)"},CAN:{lat:23.3924,lon:113.2988,name:"Guangzhou Baiyun Intl"},CGK:{lat:-6.1256,lon:106.6559,name:"Soekarno-Hatta Intl (Jakarta)"},DEL:{lat:28.5562,lon:77.1000,name:"Indira Gandhi Intl (Delhi)"},HKG:{lat:22.3080,lon:113.9185,name:"Hong Kong Intl"},ICN:{lat:37.4602,lon:126.4407,name:"Incheon Intl (Seoul)"},KIX:{lat:34.4347,lon:135.2440,name:"Kansai Intl (Osaka)"},KUL:{lat:2.7456,lon:101.7099,name:"Kuala Lumpur Intl"},MEL:{lat:-37.6690,lon:144.8410,name:"Melbourne Airport"},MNL:{lat:14.5086,lon:121.0194,name:"Ninoy Aquino Intl (Manila)"},NRT:{lat:35.7720,lon:140.3929,name:"Tokyo Narita Intl"},HND:{lat:35.5494,lon:139.7798,name:"Tokyo Haneda"},PEK:{lat:40.0799,lon:116.6031,name:"Beijing Capital Intl"},PKX:{lat:39.5098,lon:116.4105,name:"Beijing Daxing Intl"},PVG:{lat:31.1443,lon:121.8083,name:"Shanghai Pudong Intl"},SGN:{lat:10.8188,lon:106.6520,name:"Tan Son Nhat Intl (Ho Chi Minh City)"},SIN:{lat:1.3644,lon:103.9915,name:"Singapore Changi"},SYD:{lat:-33.9399,lon:151.1753,name:"Sydney Kingsford Smith"},TPE:{lat:25.0777,lon:121.2328,name:"Taiwan Taoyuan Intl"},BLR:{lat:13.1986,lon:77.7066,name:"Kempegowda Intl (Bangalore)"},CCU:{lat:22.6547,lon:88.4467,name:"Netaji Subhas Chandra Bose Intl (Kolkata)"},COK:{lat:10.1520,lon:76.4019,name:"Cochin Intl"},HYD:{lat:17.2313,lon:78.4298,name:"Rajiv Gandhi Intl (Hyderabad)"},IDR:{lat:22.7218,lon:75.8011,name:"Devi Ahilya Bai Holkar (Indore)"},IXC:{lat:30.6735,lon:76.7885,name:"Chandigarh Intl"},JAI:{lat:26.8242,lon:75.8122,name:"Jaipur Intl"},NAG:{lat:21.0922,lon:79.0472,name:"Dr. Babasaheb Ambedkar Intl (Nagpur)"},PAT:{lat:25.5913,lon:85.0880,name:"Jay Prakash Narayan Intl (Patna)"},TRV:{lat:8.4812,lon:76.9201,name:"Trivandrum Intl"},VTZ:{lat:17.7212,lon:83.2245,name:"Visakhapatnam Airport"},AGX:{lat:10.8237,lon:72.1763,name:"Agatti Aerodrome (Lakshadweep)"},AMD:{lat:23.0771,lon:72.6347,name:"Sardar Vallabhbhai Patel Intl (Ahmedabad)"},ATQ:{lat:31.7096,lon:74.7974,name:"Sri Guru Ram Dass Jee Intl (Amritsar)"},BBI:{lat:20.2441,lon:85.8178,name:"Biju Patnaik Intl (Bhubaneswar)"},BDQ:{lat:22.3362,lon:73.2263,name:"Vadodara Airport"},BHO:{lat:23.2875,lon:77.3375,name:"Raja Bhoj Airport (Bhopal)"},BHU:{lat:21.7522,lon:72.1852,name:"Bhavnagar Airport"},CCJ:{lat:11.1368,lon:75.9553,name:"Calicut Intl (Kozhikode)"},CDP:{lat:13.6332,lon:79.5430,name:"Kadapa Airport"},CNN:{lat:10.0039,lon:76.8092,name:"Kannur Intl"},CJB:{lat:11.0300,lon:77.0434,name:"Coimbatore Intl"},DED:{lat:30.1897,lon:78.1800,name:"Jolly Grant Airport (Dehradun)"},DIB:{lat:27.4839,lon:95.0169,name:"Dibrugarh Airport"},DMU:{lat:25.8840,lon:93.7710,name:"Dimapur Airport"},GAU:{lat:26.1061,lon:91.5859,name:"Lokpriya Gopinath Bordoloi Intl (Guwahati)"},GAY:{lat:24.7443,lon:84.9512,name:"Gaya Airport"},GBD:{lat:22.0393,lon:82.0159,name:"Raja Bhoj Airport (Raipur)"},GOI:{lat:15.3808,lon:73.8314,name:"Goa Intl (Dabolim)"},GOP:{lat:26.7397,lon:83.4497,name:"Gorakhpur Airport"},HBX:{lat:15.3617,lon:75.0649,name:"Hubli Airport"},IMP:{lat:24.7600,lon:93.8967,name:"Imphal Airport"},IXA:{lat:23.8868,lon:91.2404,name:"Maharaja Bir Bikram Airport (Agartala)"},IXB:{lat:26.6812,lon:88.3286,name:"Bagdogra Airport (Siliguri)"},IXD:{lat:25.4401,lon:81.7339,name:"Allahabad Airport"},IXE:{lat:12.9613,lon:74.8900,name:"Mangalore Intl"},IXG:{lat:15.8593,lon:74.6183,name:"Belgaum Airport"},IXH:{lat:24.3062,lon:91.8699,name:"Kailashahar Airport"},IXI:{lat:27.8350,lon:94.9628,name:"Lilabari Airport (Lakhimpur)"},IXJ:{lat:32.6891,lon:74.8374,name:"Jammu Airport"},IXK:{lat:23.0671,lon:68.1004,name:"Kandla Airport"},IXL:{lat:34.1359,lon:77.5465,name:"Kushok Bakula Rimpochee (Leh)"},IXM:{lat:9.8345,lon:78.0934,name:"Madurai Airport"},IXP:{lat:33.2681,lon:75.5358,name:"Pathankot Airport"},IXR:{lat:23.3143,lon:85.3217,name:"Birsa Munda Airport (Ranchi)"},IXS:{lat:24.9129,lon:92.9786,name:"Silchar Airport"},IXT:{lat:26.1059,lon:92.7847,name:"Tezpur Airport"},IXU:{lat:19.8672,lon:75.3981,name:"Aurangabad Airport"},IXW:{lat:22.8132,lon:86.1688,name:"Jamshedpur Airport"},IXY:{lat:23.1127,lon:70.1003,name:"Kandla Airport"},IXZ:{lat:11.6412,lon:92.7296,name:"Veer Savarkar Intl (Port Blair)"},JDH:{lat:26.2511,lon:73.0489,name:"Jodhpur Airport"},JGA:{lat:22.4655,lon:70.0146,name:"Jamnagar Airport"},JLR:{lat:23.1778,lon:80.0523,name:"Jabalpur Airport"},JSA:{lat:26.8887,lon:70.8650,name:"Jaisalmer Airport"},KLH:{lat:16.6647,lon:74.2893,name:"Kolhapur Airport"},KNU:{lat:26.4044,lon:80.3649,name:"Kanpur Airport"},LKO:{lat:26.7606,lon:80.8893,name:"Chaudhary Charan Singh Intl (Lucknow)"},MYQ:{lat:12.2306,lon:76.6496,name:"Mysore Airport"},NDC:{lat:17.6333,lon:77.3167,name:"Nanded Airport"},NMB:{lat:20.9444,lon:73.0131,name:"Daman Airport"},OMC:{lat:17.7953,lon:83.5257,name:"Nabarangapur Airport"},PNQ:{lat:18.5822,lon:73.9197,name:"Pune Airport"},PYB:{lat:17.4610,lon:78.5594,name:"Begumpet Airport (Hyderabad old)"},RAJ:{lat:22.3092,lon:70.7796,name:"Rajkot Airport"},RDP:{lat:25.9804,lon:87.4299,name:"Kazi Nazrul Islam Airport (Durgapur)"},RPR:{lat:21.1804,lon:81.7388,name:"Swami Vivekananda Airport (Raipur)"},RRK:{lat:22.2567,lon:84.8147,name:"Rourkela Airport"},SHL:{lat:25.7036,lon:91.9787,name:"Umroi Airport (Shillong)"},SLV:{lat:31.0828,lon:77.0674,name:"Shimla Airport"},STV:{lat:21.1141,lon:72.7418,name:"Surat Airport"},TIR:{lat:13.6325,lon:79.5433,name:"Tirupati Airport"},TJV:{lat:10.7654,lon:79.1018,name:"Thanjavur Airport"},TRZ:{lat:10.7654,lon:78.7097,name:"Tiruchirappalli Intl"},UDR:{lat:24.6177,lon:73.8961,name:"Maharana Pratap Airport (Udaipur)"},VGA:{lat:16.5304,lon:80.7967,name:"Vijayawada Airport"},VNS:{lat:25.4524,lon:82.8593,name:"Lal Bahadur Shastri Intl (Varanasi)"},};
 
 
+(function(){var lp=document.getElementById('loadingPlane');if(lp)lp.innerHTML=planeLoaderHTML(false);})();
 var flightData=[],filtered=[],sortCol='n',sortDir=-1,activeAirline='',activeAircraft='',activeMfr='',activeAirport='',activeDateFrom='',activeDateTo='',pendingDeleteId=null,mapLayers=[];
 var profileMapInstance=null,profileMapLayers=[];
 var profileActiveTab='flights';
@@ -2735,6 +2555,12 @@ function parseFlightDate(str){
   // Handle "Mar 15, 2026" format
   if(isNaN(d.getTime())) d=new Date(Date.parse(str));
   return d;
+}
+function fdToggleCustomDates(btn){
+  var row=document.getElementById('fdCustomRow');if(!row)return;
+  row.hidden=!row.hidden;btn.setAttribute('aria-expanded',row.hidden?'false':'true');
+  if(!row.hidden){document.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('active');});btn.classList.add('active');}
+  else if(!activeDateFrom&&!activeDateTo){btn.classList.remove('active');document.getElementById('chip-all').classList.add('active');}
 }
 function setDateChip(type,el){
   document.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('active');});
@@ -2752,7 +2578,10 @@ function setDateChip(type,el){
     from=new Date(now.getFullYear(),0,1).toISOString().slice(0,10);
     to=new Date(now.getFullYear(),11,31).toISOString().slice(0,10);
     el.classList.add('active');
+  } else {
+    var ca=document.getElementById('chip-all');if(ca)ca.classList.add('active');
   }
+  var cr=document.getElementById('fdCustomRow');if(cr&&type!=='custom'){cr.hidden=true;var cc=document.getElementById('fdCustomChip');if(cc)cc.setAttribute('aria-expanded','false');}
   // 'all' just clears
   document.getElementById('dateFrom').value=from;
   document.getElementById('dateTo').value=to;
@@ -2848,7 +2677,7 @@ function updateFilterBanner(){
   if(activeAircraft) filters.push('Aircraft: '+activeAircraft);
   // Date chip label
   var activeChip=document.querySelector('.date-chip.active');
-  if(activeChip){
+  if(activeChip&&activeChip.id!=='chip-all'&&activeChip.id!=='fdCustomChip'){
     filters.push(activeChip.textContent.trim());
   } else {
     if(activeDateFrom) filters.push('From: '+activeDateFrom);
@@ -2865,7 +2694,7 @@ function updateFilterBanner(){
   }
   banner.style.display='block';
   setTimeout(function(){banner.style.opacity='1';},10);
-  list.innerHTML=filters.map(function(f){return '<span class="filter-pill">'+f+'</span>';}).join('');
+  list.innerHTML=filters.map(function(f){return '<span class="filter-pill">'+escHtmlFD(f)+'</span>';}).join('');
 }
 
 function clearAllFilters(){
@@ -2873,6 +2702,7 @@ function clearAllFilters(){
   document.getElementById('dateFrom').value='';
   document.getElementById('dateTo').value='';
   document.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('active');});
+  var _ca=document.getElementById('chip-all');if(_ca)_ca.classList.add('active');var _cr=document.getElementById('fdCustomRow');if(_cr)_cr.hidden=true;
   document.getElementById('searchInput').value='';
   document.getElementById('airportBanner').style.display='none';
   updateFilterBanner();
@@ -2920,9 +2750,19 @@ function hideLoading(){
 }
 
 // ── MAP ───────────────────────────────────────────────────────────────
-var map=L.map('map',{center:[30,-20],zoom:2,worldCopyJump:true,attributionControl:false,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
+// Map tiles: clean light/dark basemap that follows dark mode
+function fdTileUrl(){return document.body.classList.contains('dark-mode')?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';}
+var _fdTileLayers=[];
+function fdAddTiles(m){
+  var l=L.tileLayer(fdTileUrl(),{subdomains:'abcd',maxZoom:19,keepBuffer:4,updateWhenZooming:false,updateWhenIdle:false,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(m);
+  _fdTileLayers.push(l);
+  L.control.attribution({prefix:false,position:'bottomright'}).addTo(m);
+  return l;
+}
+function fdRefreshTiles(){_fdTileLayers.forEach(function(l){l.setUrl(fdTileUrl());});}
+var map=L.map('map',{center:[30,-20],zoom:2,worldCopyJump:true,attributionControl:false,preferCanvas:true,zoomSnap:0.5,wheelPxPerZoomLevel:100,inertiaDeceleration:2400,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
 map.setMaxBounds([[-90,-Infinity],[90,Infinity]]);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:18}).addTo(map);
+fdAddTiles(map);
 
 function geodesicArc(a,b,c,d){var e=100,R=Math.PI/180,D=180/Math.PI,p1=a*R,l1=b*R,p2=c*R,l2=d*R,dist=2*Math.asin(Math.sqrt(Math.pow(Math.sin((p2-p1)/2),2)+Math.cos(p1)*Math.cos(p2)*Math.pow(Math.sin((l2-l1)/2),2)));if(dist===0)return[[a,b],[c,d]];var pts=[];for(var i=0;i<=e;i++){var f=i/e,A=Math.sin((1-f)*dist)/Math.sin(dist),B=Math.sin(f*dist)/Math.sin(dist),x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))*D,Math.atan2(y,x)*D]);}for(var j=1;j<pts.length;j++){var dLon=pts[j][1]-pts[j-1][1];if(dLon>180)pts[j][1]-=360;else if(dLon<-180)pts[j][1]+=360;}return pts;}
 
@@ -2932,7 +2772,7 @@ function renderMap(){
   mapLayers.forEach(function(l){map.removeLayer(l);});mapLayers=[];
   var rm={};
   flightData.forEach(function(f){var k=[f.dep,f.arr].sort().join('-');if(!rm[k])rm[k]={dep:f.dep,arr:f.arr,count:0};rm[k].count++;});
-  Object.values(rm).forEach(function(r){var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(0.8+r.count*0.2,2.5),opacity:0.3,smoothFactor:1,interactive:false};var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(map);mapLayers.push(l);});});
+  Object.values(rm).forEach(function(r){var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(1.4+r.count*0.25,3.2),opacity:0.62,lineCap:'round',lineJoin:'round',smoothFactor:1,interactive:false};var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(map);mapLayers.push(l);});});
   var cnt={};flightData.forEach(function(f){cnt[f.dep]=(cnt[f.dep]||0)+1;cnt[f.arr]=(cnt[f.arr]||0)+1;});
   var used=new Set(flightData.map(function(f){return f.dep;}).concat(flightData.map(function(f){return f.arr;})));
   used.forEach(function(code){
@@ -2943,9 +2783,9 @@ function renderMap(){
     var mk=L.circleMarker([ap.lat,ap.lon],{
       radius:isActive?r+3:r,
       fillColor:isActive?(getThemeColor('--violet')||'#c44dff'):(getThemeColor('--coral')||'#ff6b6b'),
-      fillOpacity:0.75,
-      color:isActive?(getThemeColor('--violet')||'#c44dff'):(getThemeColor('--coral')||'#ff6b6b'),
-      weight:1
+      fillOpacity:0.95,
+      color:document.body.classList.contains('dark-mode')?'#1b1920':'#fff',
+      weight:1.5
     }).addTo(map);
     mk.bindPopup("<div class='ap-name'>"+ap.name+"</div><div class='ap-code'>"+code+"</div><div class='ap-stats'><b>"+(deps+arrs)+"</b> flights &middot; <b>"+deps+"</b> dep &middot; <b>"+arrs+"</b> arr</div>",{className:'airport-popup',maxWidth:240});
     mk.on('click',function(e){
@@ -2971,8 +2811,8 @@ function renderProfileMap(flights){
   var container=document.getElementById('profileMap');
   if(!container||!flights||!flights.length) return;
   if(!profileMapInstance){
-    profileMapInstance=L.map('profileMap',{center:[30,-20],zoom:2,worldCopyJump:true,zoomControl:false,attributionControl:false,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:18}).addTo(profileMapInstance);
+    profileMapInstance=L.map('profileMap',{center:[30,-20],zoom:2,worldCopyJump:true,zoomControl:false,attributionControl:false,preferCanvas:true,zoomSnap:0.5,wheelPxPerZoomLevel:100,inertiaDeceleration:2400,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
+    fdAddTiles(profileMapInstance);
   }
   profileMapLayers.forEach(function(l){profileMapInstance.removeLayer(l);});
   profileMapLayers=[];
@@ -2980,7 +2820,7 @@ function renderProfileMap(flights){
   flights.forEach(function(f){var k=[f.dep,f.arr].sort().join('-');if(!rm[k])rm[k]={dep:f.dep,arr:f.arr,count:0};rm[k].count++;});
   Object.values(rm).forEach(function(r){
     var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;
-    var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(0.8+r.count*0.2,2.5),opacity:0.3,smoothFactor:1,interactive:false};
+    var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(1.4+r.count*0.25,3.2),opacity:0.62,lineCap:'round',lineJoin:'round',smoothFactor:1,interactive:false};
     var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(profileMapInstance);profileMapLayers.push(l);});
   });
   var cnt={};
@@ -2989,7 +2829,7 @@ function renderProfileMap(flights){
   used.forEach(function(code){
     var ap=AIRPORTS[code];if(!ap)return;
     var c=cnt[code]||0,r=Math.max(2,Math.min(6,2+c*0.35));
-    var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.75,color:getThemeColor('--coral')||'#ff6b6b',weight:1}).addTo(profileMapInstance);
+    var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.95,color:document.body.classList.contains('dark-mode')?'#1b1920':'#fff',weight:1.5}).addTo(profileMapInstance);
     mk.bindPopup('<div class="ap-name">'+ap.name+'</div><div class="ap-code">'+code+'</div>',{className:'airport-popup',maxWidth:200});
     profileMapLayers.push(mk);
   });
@@ -3015,30 +2855,7 @@ function renderHeaderStats(data){
   document.getElementById('headerStats').innerHTML='<div class="hstat"><div class="hstat-val">'+data.length+'</div><div class="hstat-lbl">Flights</div></div><div class="hstat"><div class="hstat-val">'+Math.round(h)+'h</div><div class="hstat-lbl">In the Air</div></div><div class="hstat"><div class="hstat-val">'+Math.round(km*0.621371/1000)+'k</div><div class="hstat-lbl">Miles</div></div><div class="hstat"><div class="hstat-val">'+aps+'</div><div class="hstat-lbl">Airports</div></div><div class="hstat"><div class="hstat-val">'+als+'</div><div class="hstat-lbl">Airlines</div></div>';
 }
 
-function renderStats(data){
-  if(!data.length){document.getElementById('statsGrid').innerHTML='';return;}
-  var h=data.reduce(function(a,f){return a+f.h;},0),km=data.reduce(function(a,f){return a+f.km;},0);
-  var longest=data.reduce(function(a,f){return f.km>a.km?f:a;},{km:0,dep:'',arr:'',h:0});
-  var shortest=data.reduce(function(a,f){return f.km<a.km?f:a;},{km:Infinity,dep:'',arr:'',h:0});
-  var acT=new Set(data.map(function(f){return f.acs;})).size;
-  var mfrCounts={};data.forEach(function(f){if(f.mfr)mfrCounts[f.mfr]=(mfrCounts[f.mfr]||0)+1;});
-  var topMfr=Object.entries(mfrCounts).sort(function(a,b){return b[1]-a[1];})[0]||['Unknown',0];
-  var topMfrPct=Math.round(topMfr[1]/data.length*100);
-  var hasMfr=Object.keys(mfrCounts).length>0;
-  var hasAcType=acT>0&&data.some(function(f){return f.acs&&f.acs.trim();});
-  var hasDistance=data.some(function(f){return f.km>0;});
-  document.getElementById('statsGrid').innerHTML=
-    '<div class="stat-card"><div class="stat-label">Total Flights</div><div class="stat-value cyan">'+data.length+'</div><div class="stat-sub">logged flights</div></div>'+
-    (hasDistance?'<div class="stat-card"><div class="stat-label">Total Distance</div><div class="stat-value cyan">'+Math.round(km*0.621371).toLocaleString()+'</div><div class="stat-sub">miles flown</div></div>':'')+
-    (h>0?'<div class="stat-card"><div class="stat-label">Total Time</div><div class="stat-value violet">'+h.toFixed(1)+'h</div><div class="stat-sub">'+(h/24).toFixed(1)+' days in the air</div></div>':'')+
-    '<div class="stat-card"><div class="stat-label">Unique Airports</div><div class="stat-value cyan">'+new Set(data.map(function(f){return f.dep;}).concat(data.map(function(f){return f.arr;}))).size+'</div><div class="stat-sub">cities visited</div></div>'+
-    (hasAcType?'<div class="stat-card"><div class="stat-label">Aircraft Types</div><div class="stat-value violet">'+acT+'</div><div class="stat-sub">unique variants</div></div>':'')+
-    (hasDistance&&longest.km>0?'<div class="stat-card"><div class="stat-label">Longest Flight</div><div class="stat-value cyan" style="font-size:1.4rem">'+longest.dep+' &rarr; '+longest.arr+'</div><div class="stat-sub">'+Math.round(longest.km*0.621371).toLocaleString()+' mi &middot; '+fmtH(longest.h)+'</div></div>':'')+
-    (hasDistance&&shortest.km<Infinity?'<div class="stat-card"><div class="stat-label">Shortest Flight</div><div class="stat-value violet" style="font-size:1.4rem">'+shortest.dep+' &rarr; '+shortest.arr+'</div><div class="stat-sub">'+Math.round(shortest.km*0.621371)+' mi &middot; '+fmtH(shortest.h)+'</div></div>':'')+
-    (hasMfr?'<div class="stat-card"><div class="stat-label">Top Manufacturer</div><div class="stat-value cyan">'+topMfrPct+'%</div><div class="stat-sub">'+topMfr[0]+'</div></div>':'')+
-    (hasDistance&&data.length>0?'<div class="stat-card"><div class="stat-label">Avg Flight</div><div class="stat-value violet">'+Math.round(km*0.621371/data.length).toLocaleString()+'</div><div class="stat-sub">miles per flight</div></div>':'');
-  fdWireStatCards();
-}
+function renderStats(data){fdRenderDash(data);}
 
 function renderAirlineBars(data){
   var counts={};data.forEach(function(f){if(f.airline&&f.airline!=='Unknown')counts[f.airline]=(counts[f.airline]||0)+1;});
@@ -3086,6 +2903,7 @@ function renderTable(data){
   document.getElementById('countShown').textContent=data.length;
   document.getElementById('countTotal').textContent=flightData.length;
   var body=document.getElementById('flightBody'),noR=document.getElementById('noResults');
+  fdRenderFlightList(data);
   if(!data.length){body.innerHTML='';noR.style.display='block';return;}
   noR.style.display='none';
   body.innerHTML=data.map(function(f,i){return '<tr data-id="'+f.id+'" onclick="openFlightDetail(\''+f.id+'\')" style="cursor:pointer"><td class="td-num">'+f.n+'</td><td class="td-date">'+f.date+'</td><td><div class="route-cell"><strong>'+f.dep+'</strong><span class="route-arrow">&rarr;</span><strong>'+f.arr+'</strong></div></td><td>'+f.airline+'</td><td class="fn-cell col-fn">'+f.fn+'</td><td class="ac-cell">'+f.ac+'</td><td class="ac-cell col-mfr" style="font-size:0.78rem">'+f.mfr+'</td><td class="km-cell">'+Math.round(f.km*0.621371).toLocaleString()+' mi</td><td class="h-cell">'+fmtH(f.h)+'</td>'+(guestMode?'':'<td style="white-space:nowrap"><button class="btn-edit" data-id="'+f.id+'" title="Edit" onclick="event.stopPropagation();openEditFlight(\''+f.id+'\')">✏️</button></td>')+'</tr>';}).join('');
@@ -4268,44 +4086,22 @@ var themes=[
 
 var themePickerOpen=false;
 
-function toggleThemePicker(){
-  themePickerOpen=!themePickerOpen;
-  var grid=document.getElementById('themePickerGrid');
-  var pad=document.getElementById('themePickerGridPad');
-  var chevron=document.getElementById('themePickerChevron');
-  if(grid){
-    grid.style.maxHeight=themePickerOpen?'500px':'0';
-    grid.style.opacity=themePickerOpen?'1':'0';
-    grid.style.paddingBottom=themePickerOpen?'14px':'0';
-  }
-  if(pad) pad.style.height=themePickerOpen?'0':'0';
-  if(chevron) chevron.textContent=themePickerOpen?'▴':'▾';
-}
+function toggleThemePicker(){}
 
 function renderThemePicker(){
   var currentT=themes.find(function(t){return t.id===currentTheme;})||themes[0];
-  var display=document.getElementById('themeCurrentDisplay');
-  if(display){
-    display.innerHTML=
-      '<div style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,'+currentT.primary+','+currentT.secondary+');flex-shrink:0"></div>'+
-      '<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink)">'+currentT.name+'</span>'+
-      '<span id="themePickerChevron" style="margin-left:auto;color:var(--ink-light)">'+(themePickerOpen?'▴':'▾')+'</span>';
-  }
+  var nm=document.getElementById('themeCurrentName');if(nm)nm.textContent='· '+currentT.name;
   var grid=document.getElementById('themePickerGrid');
   if(!grid) return;
   grid.innerHTML=themes.map(function(t){
-    var isActive=currentTheme===t.id;
-    return '<div onclick="selectTheme(\''+t.id+'\')" style="cursor:pointer;border-radius:var(--r-md);overflow:hidden;border:2px solid '+(isActive?t.primary:'transparent')+';transition:all 0.2s">'+
-      '<div style="height:32px;background:linear-gradient(135deg,'+t.primary+','+t.secondary+')"></div>'+
-      '<div style="padding:5px 6px;background:var(--glass-bg);font-family:var(--font-mono);font-size:0.55rem;color:var(--ink);text-align:center;font-weight:'+(isActive?'700':'400')+'">'+t.name+'</div>'+
-    '</div>';
+    var on=currentTheme===t.id;
+    return '<button type="button" role="radio" aria-checked="'+on+'" aria-label="'+t.name+'" title="'+t.name+'" class="fd-swatch'+(on?' active':'')+'" onclick="selectTheme(\''+t.id+'\')" style="background:linear-gradient(135deg,'+t.primary+','+t.secondary+')"></button>';
   }).join('');
 }
 
 async function selectTheme(themeId){
   applyTheme(themeId);
   renderThemePicker();
-  setTimeout(function(){themePickerOpen=true;toggleThemePicker();},300);
   await saveThemeToProfile(themeId);
   // Force map re-render with new theme colors (reset cache so guard doesn't skip)
   lastMapRenderCount=-1;
@@ -4490,8 +4286,8 @@ function expandMap(){
   requestAnimationFrame(function(){overlay.style.opacity='1';});
   document.body.style.overflow='hidden';
   if(!mapFull){
-    mapFull=L.map('mapFull',{center:map.getCenter(),zoom:map.getZoom(),worldCopyJump:true,attributionControl:false,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:18}).addTo(mapFull);
+    mapFull=L.map('mapFull',{center:map.getCenter(),zoom:map.getZoom(),worldCopyJump:true,attributionControl:false,preferCanvas:true,zoomSnap:0.5,wheelPxPerZoomLevel:100,inertiaDeceleration:2400,maxBounds:[[-90,-Infinity],[90,Infinity]],maxBoundsViscosity:1.0,minZoom:2});
+    fdAddTiles(mapFull);
     renderFullMap();
     mapFull.on('click',function(){document.getElementById('mapAirportCard').style.display='none';});
   } else {
@@ -4511,7 +4307,7 @@ function renderFullMap(){
   mapFullLayers.forEach(function(l){mapFull.removeLayer(l);});mapFullLayers=[];
   var rm={};
   flightData.forEach(function(f){var k=[f.dep,f.arr].sort().join('-');if(!rm[k])rm[k]={dep:f.dep,arr:f.arr,count:0};rm[k].count++;});
-  Object.values(rm).forEach(function(r){var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(0.8+r.count*0.2,2.5),opacity:0.3,smoothFactor:1,interactive:false};var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(mapFull);mapFullLayers.push(l);});});
+  Object.values(rm).forEach(function(r){var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(1.4+r.count*0.25,3.2),opacity:0.62,lineCap:'round',lineJoin:'round',smoothFactor:1,interactive:false};var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(mapFull);mapFullLayers.push(l);});});
   var cnt={};flightData.forEach(function(f){cnt[f.dep]=(cnt[f.dep]||0)+1;cnt[f.arr]=(cnt[f.arr]||0)+1;});
   var used=new Set(flightData.map(function(f){return f.dep;}).concat(flightData.map(function(f){return f.arr;})));
   used.forEach(function(code){
@@ -4519,7 +4315,7 @@ function renderFullMap(){
     var fc=cnt[code]||0,r=Math.max(2,Math.min(7,2+fc*0.35));
     var deps=flightData.filter(function(f){return f.dep===code;}).length;
     var arrs=flightData.filter(function(f){return f.arr===code;}).length;
-    var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.8,color:getThemeColor('--coral')||'#ff6b6b',weight:1}).addTo(mapFull);
+    var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.95,color:document.body.classList.contains('dark-mode')?'#1b1920':'#fff',weight:1.5}).addTo(mapFull);
     mk.on('click',function(e){
       L.DomEvent.stopPropagation(e);
       var card=document.getElementById('mapAirportCard');
@@ -4563,9 +4359,6 @@ function openSettings(){
   document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
   document.getElementById('settingNotifFriendFlight').checked=!!prefs.notif_friend_flight;
   document.getElementById('settingNotifMonthly').checked=!!prefs.notif_monthly;
-  themePickerOpen=false;
-  var _tpg=document.getElementById('themePickerGrid');
-  if(_tpg){_tpg.style.maxHeight='0';_tpg.style.opacity='0';_tpg.style.paddingBottom='0';}
   renderThemePicker();
   loadPublicAccountSetting();
 }
@@ -4581,6 +4374,7 @@ function getDefaultPrivate(){return JSON.parse(localStorage.getItem('fd-prefs')|
 var _origToggleTheme=toggleTheme;
 toggleTheme=function(){
   _origToggleTheme();
+  if(typeof fdRefreshTiles==='function')fdRefreshTiles();if(typeof lastMapRenderCount!=='undefined'){lastMapRenderCount=-1;try{renderMap();}catch(e){}}
   var t=document.getElementById('settingsDarkMode');
   if(t) t.checked=document.body.classList.contains('dark-mode');
 };
@@ -4669,108 +4463,6 @@ async function init(){
 }
 
 // ── TRENDS ────────────────────────────────────────────────────────────
-function renderTrends(data){
-  if(!data.length) return;
-  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var alColors={American:'#cc0000',United:'#005daa',Delta:'#c01933',Southwest:'#f5a623',Frontier:'#00a94f',Emirates:'#d71921',IndiGo:'#1a0dab',Qatar:'#5c0632'};
-  var tc=getThemeColor('--coral')||'#ff6b6b';
-  var tv=getThemeColor('--violet')||'#c44dff';
-  var palette=[tc,tv,'#10b981','#a78bfa','#f87171','#60a5fa','#34d399','#fb923c','#c084fc','#e879f9'];
-
-  // ── Flights per month bar chart ──
-  var byMonth={};
-  data.forEach(function(f){
-    var d=parseFlightDate(f.date);if(isNaN(d.getTime()))return;
-    var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-    byMonth[key]=(byMonth[key]||0)+1;
-  });
-  var monthKeys=Object.keys(byMonth).sort();
-  var maxM=Math.max.apply(null,Object.values(byMonth))||1;
-  var BAR_H=140;
-  document.getElementById('chartMonthly').innerHTML=monthKeys.map(function(k){
-    var cnt=byMonth[k],parts=k.split('-'),px=Math.max(4,Math.round((cnt/maxM)*BAR_H));
-    var lbl=MONTHS[parseInt(parts[1])-1]+" '"+parts[0].slice(2);
-    return '<div class="bar-col"><div class="bar-fill" style="height:'+px+'px;background:linear-gradient(180deg,'+tc+','+tv+')" title="'+lbl+': '+cnt+' flights"></div><div class="bar-label">'+lbl+'</div><div class="bar-val">'+cnt+'</div></div>';
-  }).join('');
-
-  // ── Miles over time (cumulative line chart) ──
-  var sorted=[].concat(data).sort(function(a,b){return parseFlightDate(a.date)-parseFlightDate(b.date);});
-  var cumMi=0,points=sorted.map(function(f){cumMi+=Math.round(f.km*0.621371);return cumMi;});
-  var maxP=points[points.length-1]||1;
-  var W=600,H=140,pad=10;
-  var svgPts=points.map(function(p,i){
-    var x=pad+(i/(points.length-1||1))*(W-pad*2);
-    var y=H-pad-(p/maxP)*(H-pad*2);
-    return x.toFixed(1)+','+y.toFixed(1);
-  }).join(' ');
-  var fillPts=''+pad+','+H+' '+svgPts+' '+(W-pad)+','+H;
-  document.getElementById('svgMiles').setAttribute('viewBox','0 0 '+W+' '+H);
-  document.getElementById('svgMiles').innerHTML='<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+tv+'" stop-opacity="0.3"/><stop offset="100%" stop-color="'+tv+'" stop-opacity="0"/></linearGradient></defs><polygon points="'+fillPts+'" fill="url(#lg)"/><polyline points="'+svgPts+'" fill="none" stroke="'+tc+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="'+pad+'" y="'+(H-2)+'" font-family="monospace" font-size="9" fill="'+tc+'">0</text><text x="'+(W-pad)+'" y="'+(H-2)+'" font-family="monospace" font-size="9" fill="'+tc+'" text-anchor="end">'+cumMi.toLocaleString()+' mi</text>';
-
-  // ── Airline loyalty donut ──
-  var alCounts={};data.forEach(function(f){alCounts[f.airline]=(alCounts[f.airline]||0)+1;});
-  var alSorted=Object.entries(alCounts).sort(function(a,b){return b[1]-a[1];});
-  var total=data.length,cx=70,cy=70,R=54,r=34,startAngle=-Math.PI/2;
-  var donutPaths='',legendHtml='';
-  alSorted.forEach(function(e,i){
-    var al=e[0],cnt=e[1],pct=cnt/total;
-    var angle=pct*2*Math.PI,endAngle=startAngle+angle;
-    var x1=cx+R*Math.cos(startAngle),y1=cy+R*Math.sin(startAngle);
-    var x2=cx+R*Math.cos(endAngle),y2=cy+R*Math.sin(endAngle);
-    var xi1=cx+r*Math.cos(startAngle),yi1=cy+r*Math.sin(startAngle);
-    var xi2=cx+r*Math.cos(endAngle),yi2=cy+r*Math.sin(endAngle);
-    var lg=angle>Math.PI?1:0;
-    var col=alColors[al]||palette[i%palette.length];
-    donutPaths+='<path d="M'+xi1.toFixed(1)+' '+yi1.toFixed(1)+' L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+R+' '+R+' 0 '+lg+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' L'+xi2.toFixed(1)+' '+yi2.toFixed(1)+' A'+r+' '+r+' 0 '+lg+' 0 '+xi1.toFixed(1)+' '+yi1.toFixed(1)+'Z" fill="'+col+'" opacity="0.9"/>';
-    legendHtml+='<div class="donut-item"><div class="donut-dot" style="background:'+col+'"></div><span>'+al+'</span><span class="donut-pct">'+Math.round(pct*100)+'%</span></div>';
-    startAngle=endAngle;
-  });
-  document.getElementById('svgDonut').innerHTML=donutPaths+'<text x="70" y="66" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="var(--text)">'+total+'</text><text x="70" y="80" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--text-dim)">flights</text>';
-  document.getElementById('donutLegend').innerHTML=legendHtml;
-
-  // ── Busiest months heatmap ──
-  var monthTotals=new Array(12).fill(0);
-  data.forEach(function(f){var d=parseFlightDate(f.date);if(!isNaN(d.getTime()))monthTotals[d.getMonth()]+=1;});
-  var maxHeat=Math.max.apply(null,monthTotals)||1;
-  document.getElementById('heatmap').innerHTML=MONTHS.map(function(m,i){
-    var cnt=monthTotals[i],intensity=cnt/maxHeat;
-    var bg=intensity<0.01?'var(--accent-tint)':tc+(Math.round((0.15+intensity*0.75)*255).toString(16).padStart(2,'0'));
-    var col=intensity>0.55?'#fff':'var(--ink)';
-    return '<div class="heat-cell" style="background:'+bg+';color:'+col+'" title="'+m+': '+cnt+' flights"><div style="font-size:0.6rem;font-weight:600">'+m+'</div><div>'+cnt+'</div></div>';
-  }).join('');
-
-  // ── Year-over-year ──
-  var byYear={};
-  data.forEach(function(f){
-    var d=parseFlightDate(f.date);if(isNaN(d.getTime()))return;
-    var y=d.getFullYear();
-    if(!byYear[y])byYear[y]={flights:0,miles:0};
-    byYear[y].flights++;byYear[y].miles+=Math.round(f.km*0.621371);
-  });
-  document.getElementById('yoyGrid').innerHTML=Object.keys(byYear).sort().map(function(y){
-    return '<div class="yoy-card"><div class="yoy-year">'+y+'</div><div class="yoy-flights">'+byYear[y].flights+'</div><div class="yoy-miles">'+byYear[y].miles.toLocaleString()+' mi &middot; flights</div></div>';
-  }).join('');
-
-  // ── Longest/shortest leaderboard ──
-  var sortedByDist=[].concat(data).sort(function(a,b){return b.km-a.km;});
-  document.getElementById('lbLongest').innerHTML=sortedByDist.slice(0,5).map(function(f,i){
-    return '<div class="lb-item"><div class="lb-rank">#'+(i+1)+'</div><div class="lb-route">'+f.dep+' → '+f.arr+'</div><div class="lb-detail">'+Math.round(f.km*0.621371).toLocaleString()+' mi &middot; '+fmtH(f.h)+'</div></div>';
-  }).join('');
-  document.getElementById('lbShortest').innerHTML=sortedByDist.slice(-5).reverse().map(function(f,i){
-    return '<div class="lb-item"><div class="lb-rank">#'+(i+1)+'</div><div class="lb-route">'+f.dep+' → '+f.arr+'</div><div class="lb-detail">'+Math.round(f.km*0.621371).toLocaleString()+' mi &middot; '+fmtH(f.h)+'</div></div>';
-  }).join('');
-
-  // ── Most visited airports ──
-  var apCnts={};
-  data.forEach(function(f){apCnts[f.dep]=(apCnts[f.dep]||0)+1;apCnts[f.arr]=(apCnts[f.arr]||0)+1;});
-  var apSorted=Object.entries(apCnts).sort(function(a,b){return b[1]-a[1];}).slice(0,10);
-  var maxAp=apSorted[0]?apSorted[0][1]:1;
-  document.getElementById('lbAirports').innerHTML=apSorted.map(function(e,i){
-    var code=e[0],cnt=e[1],ap=AIRPORTS[code];
-    return '<div class="ap-rank-item"><div class="ap-rank-code">'+code+'</div><div class="ap-rank-name">'+(ap?ap.name:code)+'</div><div class="ap-rank-bar"><div class="ap-rank-fill" style="width:'+(cnt/maxAp*100).toFixed(1)+'%"></div></div><div class="ap-rank-cnt">'+cnt+'</div></div>';
-  }).join('');
-}
-
 // init() is called by the auth system after successful login
 
 // ── SOCIAL STATE ──────────────────────────────────────────────────────
@@ -5157,15 +4849,15 @@ async function loadFeed(){
 
     var actionsRow='<div class="feed-actions">'+
       '<button class="feed-action-btn'+(liked?' liked':'')+'" onclick="toggleLike('+f.id+',this)" data-likes-flight="'+f.id+'">'+
-        '<svg width="16" height="16" fill="'+(liked?'currentColor':'none')+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>'+
+        fdIcon('heart',18,liked)+
         '<span id="likeCount-'+f.id+'">'+likeCount+'</span>'+
       '</button>'+
       '<button class="feed-action-btn" onclick="openFeedFlightStory('+f.id+',\'comments\')">'+
-        '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>'+
+        fdIcon('comment',18)+
         '<span>'+commentCount+'</span>'+
       '</button>'+
       '<button class="feed-action-btn" onclick="expandFeedFlight('+f.id+',this)" style="margin-left:4px" title="More details">'+
-        '<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>'+
+        fdIcon('more',18)+
       '</button>'+
     '</div>';
 
@@ -5822,8 +5514,8 @@ function fdEnsureGlobe(){
   el=document.createElement('div');el.id='fdGlobe';el.className='fd-globe';
   el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Flight globe');
   el.innerHTML=
-    '<div class="fd-globe-head"><div><h2 class="fd-globe-title">Globe</h2><div class="fd-globe-sub" id="fdGlobeSub">&nbsp;</div></div>'+
-    '<button type="button" class="fd-globe-close" onclick="closeGlobe()" aria-label="Close globe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button></div>'+
+    '<div class="fd-globe-bar"><div class="fd-globe-titles"><h2 class="fd-globe-title">Your routes</h2><div class="fd-globe-sub" id="fdGlobeSub">&nbsp;</div></div>'+
+    '<button type="button" class="fd-globe-done" onclick="closeGlobe()">Done</button></div>'+
     '<div class="fd-globe-stage" id="fdGlobeStage">'+
       '<svg id="fdGlobeSvg" aria-hidden="false"><defs>'+
         '<radialGradient id="fdgOcean" cx="38%" cy="32%" r="75%"><stop offset="0%" class="fdg-o1"/><stop offset="100%" class="fdg-o2"/></radialGradient>'+
@@ -5845,7 +5537,7 @@ async function openGlobe(flights,opts){
   opts=opts||{};
   flights=(flights||flightData||[]).filter(function(f){return f&&f.dep&&f.arr;});
   var el=fdEnsureGlobe();
-  el.style.display='flex';requestAnimationFrame(function(){el.classList.add('open');});
+  el.style.display='flex';void el.offsetWidth;el.classList.add('open');
   document.body.classList.add('fd-globe-lock');
   var msg=document.getElementById('fdGlobeMsg');msg.style.display='';msg.textContent='Loading globe…';
   document.getElementById('fdGlobeSub').textContent=opts.who?opts.who:'\u00a0';
@@ -5983,7 +5675,7 @@ function fdGlobeSetup(land,flights,coords,opts){
   svg.onpointerup=up;svg.onpointercancel=up;
   svg.onwheel=function(e){e.preventDefault();G.touched=true;G.zoom=Math.max(0.7,Math.min(4,G.zoom*Math.exp(-e.deltaY*0.0015)));G.dirty=true;};
   svg.onclick=function(e){if(!G.dragged&&e.target===svg||e.target.id==='fdgSphere'||e.target.id==='fdgLand'||e.target.id==='fdgShadeP'){if(!G.dragged&&G.sel){fdGlobeDeselect();}}};
-  if(!G._resizeBound){window.addEventListener('resize',function(){if(_fdG&&fdGlobeOpen())_fdG.size();});G._resizeBound=true;}
+  if(!window._fdGlobeResize){window.addEventListener('resize',function(){if(_fdG&&fdGlobeOpen())_fdG.size();});window._fdGlobeResize=true;}
   function loop(){
     if(!G.running||_fdG!==G)return;
     if(G.anim){
@@ -6033,6 +5725,216 @@ function fdGlobeSelect(r){
 function openProfileGlobe(){
   var fl=window._profileMapFlights||[];var own=window._profileMapOwn;
   openGlobe(fl,{own:!!own,who:own?'':(window._profileMapWho||'')});
+}
+
+// ── Shared icons (one set used everywhere) ──
+var FD_ICON_PATHS={
+  heart:'<path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>',
+  comment:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  person:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/>',
+  more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'
+};
+function fdIcon(name,size,filled){
+  return '<svg class="fd-icon fd-icon-'+name+'" width="'+(size||16)+'" height="'+(size||16)+'" viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FD_ICON_PATHS[name]+'</svg>';
+}
+function fdNotifIcon(type){
+  var m={like:['heart',1],'like-batch':['heart',1],comment:['comment',0],mention:['at',0],follow:['person',0],follow_request:['person',0]}[type]||['person',0];
+  return '<span class="fd-nic fd-nic-'+m[0]+'">'+fdIcon(m[0],11,m[1])+'</span>';
+}
+// ── FROSTED v2: dashboard tiles, flight list, trends ─────────────────
+var FD_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fdT(f){var d=parseFlightDate(f.date);return isNaN(d.getTime())?null:d;}
+function fdDateStr(f){var d=fdT(f);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):(f.date||'');}
+function fdNewest(a,b){var x=fdT(a),y=fdT(b);return (y?y.getTime():0)-(x?x.getTime():0)||((b.n||0)-(a.n||0));}
+function fdChev(){return '<svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';}
+var _fdListSets={};
+function fdFlightsSheet(title,flights,sub){
+  var fl=flights.slice().sort(fdNewest);
+  var mi=fl.reduce(function(s,f){return s+fdMi(f.km);},0);
+  openFdSheet(title,'<div class="fd-big">'+fl.length+(fl.length===1?' flight':' flights')+'</div>'+
+    '<div class="fd-sub">'+escHtmlFD(sub||(mi?mi.toLocaleString()+' mi in total':''))+'</div>'+
+    fdRows('Flights',fl.map(function(f){return [f.dep+' → '+f.arr+(f.fn?' · '+f.fn:''),fdDateStr(f),f.id];})));
+}
+function fdOpenSet(key){var s=_fdListSets[key];if(s)fdFlightsSheet(s.t,s.f);}
+
+// Dashboard
+var _fdDashMore=localStorage.getItem('fd-dash-more')==='1';
+function fdTile(label,value,sub,kind){
+  return '<button type="button" class="fd-tile" onclick="openStatDetail(\''+kind+'\')" aria-label="'+escHtmlFD(label)+': '+escHtmlFD(String(value))+'. Show details">'+
+    '<span class="fd-tile-l">'+escHtmlFD(label)+fdChev()+'</span><span class="fd-tile-v">'+escHtmlFD(String(value))+'</span><span class="fd-tile-s">'+escHtmlFD(sub)+'</span></button>';
+}
+function fdToggleDashMore(btn){
+  _fdDashMore=!_fdDashMore;localStorage.setItem('fd-dash-more',_fdDashMore?'1':'0');
+  var p=document.getElementById('fdInsights');if(p)p.hidden=!_fdDashMore;
+  btn.setAttribute('aria-expanded',_fdDashMore?'true':'false');
+  btn.querySelector('.fd-more-l').textContent=_fdDashMore?'Show fewer insights':'Show more insights';
+}
+function fdRenderDash(data){
+  var el=document.getElementById('statsGrid');if(!el)return;
+  if(!data.length){el.innerHTML='<div class="fd-empty">No flights to show yet. Tap <b>Log a flight</b> to add your first one.</div>';return;}
+  var h=data.reduce(function(a,f){return a+(f.h||0);},0),km=data.reduce(function(a,f){return a+(f.km||0);},0);
+  var nowY=new Date().getFullYear();
+  var thisYear=data.filter(function(f){var d=fdT(f);return d&&d.getFullYear()===nowY;}).length;
+  var aps=new Set();data.forEach(function(f){if(f.dep)aps.add(f.dep);if(f.arr)aps.add(f.arr);});
+  var als=new Set(data.map(function(f){return f.airline;}).filter(function(a){return a&&a!=='Unknown';}));
+  var tiles=fdTile('Flights',data.length,thisYear?thisYear+' in '+nowY:'logged flights','flights')+
+    fdTile('Miles',fdMi(km).toLocaleString(),(km/40075).toFixed(1)+'× around the Earth','distance')+
+    fdTile('Hours',Math.round(h).toLocaleString()+'h',(h/24).toFixed(1)+' days in the air','time')+
+    fdTile('Airports',aps.size,als.size+(als.size===1?' airline':' airlines'),'airports');
+  // insights
+  var years={};data.forEach(function(f){var d=fdT(f);if(d)years[d.getFullYear()]=1;});
+  var yr=Math.max.apply(null,Object.keys(years).map(Number).concat([nowY]).filter(function(y){return years[y];}))||nowY;
+  var mc=new Array(12).fill(0),msets=[[],[],[],[],[],[],[],[],[],[],[],[]];
+  data.forEach(function(f){var d=fdT(f);if(d&&d.getFullYear()===yr){mc[d.getMonth()]++;msets[d.getMonth()].push(f);}});
+  var mx=Math.max.apply(null,mc)||1,curM=(yr===nowY)?new Date().getMonth():-1;
+  var months='<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Flights by month</h3><span>'+yr+'</span></div><div class="fd-mbars">'+mc.map(function(c,i){
+    var t=FD_MONTHS[i]+' '+yr;var key='dm'+i;_fdListSets[key]={t:t,f:msets[i]};
+    return '<button type="button" class="fd-mbar'+(i===curM?' cur':'')+'"'+(c?' onclick="fdOpenSet(\''+key+'\')"':' disabled')+' aria-label="'+t+': '+c+' flights"><span class="fd-mbar-v">'+(c||'')+'</span><span class="fd-mbar-f" style="height:'+Math.max(c?8:3,Math.round(c/mx*76))+'px"></span><span class="fd-mbar-l">'+FD_MONTHS[i].charAt(0)+'</span></button>';
+  }).join('')+'</div></div>';
+  var alc={};data.forEach(function(f){if(f.airline&&f.airline!=='Unknown'){(alc[f.airline]=alc[f.airline]||[]).push(f);}});
+  var alS=Object.entries(alc).sort(function(a,b){return b[1].length-a[1].length;}).slice(0,5);
+  var alMax=alS.length?alS[0][1].length:1;
+  var airlines=alS.length?'<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Top airlines</h3><span>'+als.size+' total</span></div>'+alS.map(function(e,i){
+    var key='da'+i;_fdListSets[key]={t:e[0],f:e[1]};
+    return '<button type="button" class="fd-hbar" onclick="fdOpenSet(\''+key+'\')"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+e[1].length+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/alMax*100).toFixed(1)+'%"></span></span></button>';
+  }).join('')+'</div>':'';
+  var longest=data.reduce(function(a,f){return (f.km||0)>(a.km||0)?f:a;},data[0]);
+  var shortest=data.filter(function(f){return f.km>0;}).reduce(function(a,f){return f.km<a.km?f:a;},longest);
+  var acT=new Set(data.map(function(f){return (f.acs||'').trim();}).filter(Boolean)).size;
+  var mfc={};data.forEach(function(f){if(f.mfr&&f.mfr!=='Unknown')mfc[f.mfr]=(mfc[f.mfr]||0)+1;});
+  var topM=Object.entries(mfc).sort(function(a,b){return b[1]-a[1];})[0];
+  var mini=function(l,v,s,k){return '<button type="button" class="fd-mini" onclick="openStatDetail(\''+k+'\')"><span class="fd-mini-l">'+l+fdChev()+'</span><span class="fd-mini-v">'+escHtmlFD(v)+'</span><span class="fd-mini-s">'+escHtmlFD(s)+'</span></button>';};
+  var minis='<div class="fd-minis">'+
+    (longest&&longest.km?mini('Longest',longest.dep+' → '+longest.arr,fdMi(longest.km).toLocaleString()+' mi','longest'):'')+
+    (shortest&&shortest.km?mini('Shortest',shortest.dep+' → '+shortest.arr,fdMi(shortest.km).toLocaleString()+' mi','shortest'):'')+
+    (acT?mini('Aircraft',String(acT),acT===1?'type':'types','aircraft'):'')+
+    (topM?mini('Top maker',topM[0],Math.round(topM[1]/data.length*100)+'% of flights','mfr'):'')+'</div>';
+  el.innerHTML='<div class="fd-tiles">'+tiles+'</div>'+
+    '<button type="button" class="fd-more" aria-expanded="'+(_fdDashMore?'true':'false')+'" aria-controls="fdInsights" onclick="fdToggleDashMore(this)"><span class="fd-more-l">'+(_fdDashMore?'Show fewer insights':'Show more insights')+'</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+    '<div id="fdInsights" class="fd-insights"'+(_fdDashMore?'':' hidden')+'>'+months+airlines+minis+'</div>';
+}
+
+// Flight list (replaces the wide table on phones)
+var _fdSortMode='newest';
+function fdSetSort(mode){
+  _fdSortMode=mode;
+  var m={newest:['n',-1],oldest:['n',1],longest:['km',-1],shortest:['km',1]}[mode];
+  sortCol=m[0];sortDir=m[1];
+  document.querySelectorAll('.fd-sort button').forEach(function(b){var on=b.dataset.mode===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  sortAndRender();
+}
+function fdRenderFlightList(data){
+  var wrap=document.getElementById('fdFlightList');
+  if(!wrap){
+    var tw=document.querySelector('#panelFlights .table-wrap');if(!tw)return;
+    wrap=document.createElement('div');wrap.id='fdFlightList';wrap.className='fd-flist';
+    tw.parentNode.insertBefore(wrap,tw);
+    var sort=document.createElement('div');sort.className='fd-sort';sort.setAttribute('role','group');sort.setAttribute('aria-label','Sort flights');
+    sort.innerHTML=[['newest','Newest'],['oldest','Oldest'],['longest','Longest'],['shortest','Shortest']].map(function(x){return '<button type="button" data-mode="'+x[0]+'" onclick="fdSetSort(\''+x[0]+'\')">'+x[1]+'</button>';}).join('');
+    wrap.parentNode.insertBefore(sort,wrap);
+    document.querySelectorAll('.fd-sort button').forEach(function(b){var on=b.dataset.mode===_fdSortMode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  }
+  if(!data.length){wrap.innerHTML='';return;}
+  var byYear=(_fdSortMode==='newest'||_fdSortMode==='oldest'),lastY=null,html='';
+  data.forEach(function(f){
+    var d=fdT(f),y=d?d.getFullYear():'';
+    if(byYear&&y!==lastY){if(lastY!==null)html+='</div>';html+='<div class="fd-flist-y">'+y+'</div><div class="fd-card fd-flist-g">';lastY=y;}
+    else if(!byYear&&lastY===null){html+='<div class="fd-card fd-flist-g">';lastY='x';}
+    var sub=[fdDateStr(f),[f.airline&&f.airline!=='Unknown'?f.airline:'',f.fn||''].filter(Boolean).join(' '),f.ac||''].filter(Boolean).join(' · ');
+    html+='<button type="button" class="fd-fl" onclick="openFlightDetail(\''+f.id+'\')"><span class="fd-fl-top"><span class="fd-fl-r">'+escHtmlFD(f.dep)+'<svg class="fd-fl-a" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M1 5h13M10 1l4 4-4 4"/></svg>'+escHtmlFD(f.arr)+'</span><span class="fd-fl-d">'+(f.km?fdMi(f.km).toLocaleString()+' mi':'')+'</span></span><span class="fd-fl-s">'+escHtmlFD(sub)+'</span>'+fdChev()+'</button>';
+  });
+  html+='</div>';
+  wrap.innerHTML=html;
+}
+
+// Trends
+var _fdTrendYear='all';
+function fdTrendYear(y){_fdTrendYear=y;renderTrends(filtered);}
+function fdAgg(d){var mi=0,h=0,ap=new Set();d.forEach(function(f){mi+=fdMi(f.km);h+=(f.h||0);if(f.dep)ap.add(f.dep);if(f.arr)ap.add(f.arr);});return {n:d.length,mi:mi,h:h,ap:ap.size};}
+function fdDelta(cur,prev,unit){if(prev==null)return '';var d=cur-prev;if(!d)return '<span class="fd-delta">no change</span>';return '<span class="fd-delta '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d)).toLocaleString()+(unit||'')+'</span>';}
+function fdBadge(name,i){var pal=['var(--coral)','var(--violet)','#10b981','#f59e0b','#3b82f6','#ec4899'];var ini=String(name||'?').split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();return '<span class="fd-badge" style="background:'+pal[i%pal.length]+'">'+escHtmlFD(ini)+'</span>';}
+function fdBarList(title,meta,entries,total,keyPrefix,withBadge,fmtN){
+  if(!entries.length)return '';var mx=entries[0][1].length;
+  return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>'+title+'</h3><span>'+meta+'</span></div>'+entries.map(function(e,i){
+    var key=keyPrefix+i;_fdListSets[key]={t:e[0],f:e[1]};
+    return '<button type="button" class="fd-hbar'+(withBadge?' fd-hbar-b':'')+'" onclick="fdOpenSet(\''+key+'\')">'+(withBadge?fdBadge(e[0],i):'')+'<span class="fd-hbar-body"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+(fmtN?fmtN(e[1].length):e[1].length)+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/mx*100).toFixed(1)+'%"></span></span></span></button>';
+  }).join('')+'</div>';
+}
+function fdGroup(data,keyFn){var g={};data.forEach(function(f){var k=keyFn(f);if(k)(g[k]=g[k]||[]).push(f);});return Object.entries(g).sort(function(a,b){return b[1].length-a[1].length;});}
+function renderTrends(all){
+  var panel=document.getElementById('panelTrends');if(!panel)return;
+  if(!all||!all.length){panel.innerHTML='<div class="fd-empty">Log a few flights to see your trends.</div>';return;}
+  var years={};all.forEach(function(f){var d=fdT(f);if(d)years[d.getFullYear()]=1;});
+  var ys=Object.keys(years).sort().reverse();
+  if(_fdTrendYear!=='all'&&!years[_fdTrendYear])_fdTrendYear='all';
+  var inYear=function(y){return all.filter(function(f){var d=fdT(f);return d&&String(d.getFullYear())===String(y);});};
+  var data=_fdTrendYear==='all'?all:inYear(_fdTrendYear);
+  var seg='<div class="fd-yseg" role="group" aria-label="Year">'+['all'].concat(ys).map(function(y){var on=String(y)===String(_fdTrendYear);return '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+on+'" onclick="fdTrendYear(\''+y+'\')">'+(y==='all'?'All time':y)+'</button>';}).join('')+'</div>';
+  var label=_fdTrendYear==='all'?'All years':String(_fdTrendYear);
+  // summary
+  var A=fdAgg(data),P=null;
+  if(_fdTrendYear!=='all'&&years[+_fdTrendYear-1])P=fdAgg(inYear(+_fdTrendYear-1));
+  var sumCell=function(v,l,d){return '<div class="fd-sum-c"><div class="fd-sum-v">'+v+'</div><div class="fd-sum-l">'+l+'</div>'+(d||'')+'</div>';};
+  var summary='<div class="fd-card fd-ins fd-sum-card"><div class="fd-ins-h"><h3>'+(_fdTrendYear==='all'?'Your flying, all time':'Your '+_fdTrendYear+' in flight')+'</h3>'+(P?'<span>vs '+(+_fdTrendYear-1)+'</span>':'')+'</div><div class="fd-sum">'+
+    sumCell(A.n.toLocaleString(),'flights',P?fdDelta(A.n,P.n):'')+sumCell(A.mi>=10000?(A.mi/1000).toFixed(A.mi>=100000?0:1)+'k':A.mi.toLocaleString(),'miles',P?fdDelta(A.mi,P.mi,' mi'):'')+
+    sumCell(Math.round(A.h).toLocaleString()+'h','in the air',P?fdDelta(A.h,P.h,'h'):'')+sumCell(A.ap,'airports',P?fdDelta(A.ap,P.ap):'')+'</div></div>';
+  // months
+  var mc=new Array(12).fill(0),ms=[[],[],[],[],[],[],[],[],[],[],[],[]];
+  data.forEach(function(f){var d=fdT(f);if(d){mc[d.getMonth()]++;ms[d.getMonth()].push(f);}});
+  var mx=Math.max.apply(null,mc)||1,busiest=mc.indexOf(Math.max.apply(null,mc));
+  var months='<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Flights by month</h3><span>'+label+'</span></div><div class="fd-mbars fd-mbars-grid" style="--mx:'+mx+'">'+mc.map(function(c,i){
+    var t=FD_MONTHS[i]+(_fdTrendYear==='all'?'':' '+_fdTrendYear);var key='tm'+i;_fdListSets[key]={t:t,f:ms[i]};
+    return '<button type="button" class="fd-mbar'+(i===busiest&&c?' cur':'')+'"'+(c?' onclick="fdOpenSet(\''+key+'\')"':' disabled')+' aria-label="'+t+': '+c+' flights"><span class="fd-mbar-v">'+(c||'')+'</span><span class="fd-mbar-f" style="height:'+Math.max(c?8:3,Math.round(c/mx*96))+'px"></span><span class="fd-mbar-l">'+FD_MONTHS[i].charAt(0)+'</span></button>';
+  }).join('')+'</div><div class="fd-ins-foot">'+(mc[busiest]?'Busiest: <b>'+FD_MONTHS[busiest]+'</b> with '+mc[busiest]+' flight'+(mc[busiest]===1?'':'s')+' · tap a bar to see them':'')+'</div></div>';
+  // cumulative miles with year ticks
+  var srt=data.slice().sort(function(a,b){return -fdNewest(a,b);}),cum=0,pts=srt.map(function(f){cum+=fdMi(f.km);return cum;});
+  var W=320,H=120,mxP=cum||1,line='',ticks='';
+  var t0=srt.length?fdT(srt[0]):null,t1=srt.length?fdT(srt[srt.length-1]):null,span=(t0&&t1)?Math.max(1,t1-t0):1;
+  var xOf=function(f,i){var d=fdT(f);return (t0&&d)?(d-t0)/span*W:(pts.length===1?W/2:i/(pts.length-1)*W);};
+  srt.forEach(function(f,i){var x=xOf(f,i),y=H-4-(pts[i]/mxP)*(H-14);line+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1);});
+  var area=line+'L'+W+','+H+'L0,'+H+'Z';
+  if(_fdTrendYear==='all'&&t0){for(var yy=t0.getFullYear()+1;yy<=t1.getFullYear();yy++){var xx=(new Date(yy,0,1)-t0)/span*W;ticks+='<line x1="'+xx.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y1="0" y2="'+H+'" class="fd-area-grid"/>';}}
+  var tickLbl=_fdTrendYear==='all'&&t0?'<div class="fd-area-x">'+(function(){var o='';for(var yy=t0.getFullYear();yy<=t1.getFullYear();yy++)o+='<span>'+yy+'</span>';return o;})()+'</div>':'<div class="fd-area-x"><span>'+(srt[0]?fdDateStr(srt[0]):'')+'</span><span>'+(srt.length?fdDateStr(srt[srt.length-1]):'')+'</span></div>';
+  var miles='<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Miles over time</h3><span>'+cum.toLocaleString()+' mi</span></div>'+
+    '<svg class="fd-area" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fdAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="fd-area-s1"/><stop offset="100%" class="fd-area-s2"/></linearGradient></defs>'+ticks+'<path d="'+area+'" fill="url(#fdAreaG)"/><path d="'+line+'" fill="none" class="fd-area-line" vector-effect="non-scaling-stroke"/></svg>'+tickLbl+'</div>';
+  // routes, airlines, aircraft, airports
+  var routes=fdGroup(data,function(f){return f.dep&&f.arr?[f.dep,f.arr].sort().join(' ⇄ '):null;}).slice(0,5);
+  var routesW=fdBarList('Top routes',fdGroup(data,function(f){return f.dep&&f.arr?[f.dep,f.arr].sort().join('-'):null;}).length+' routes',routes,data.length,'tr',false,function(n){return n+'×';});
+  var als=fdGroup(data,function(f){return f.airline&&f.airline!=='Unknown'?f.airline:null;});
+  var airlinesW=fdBarList('Airlines',als.length+' flown',als.slice(0,6),data.length,'ta',true,function(n){return Math.round(n/data.length*100)+'%';});
+  var acs=fdGroup(data,function(f){return (f.acs||f.ac||'').trim()||null;});
+  var aircraftW=fdBarList('Aircraft',acs.length+' types',acs.slice(0,5),data.length,'tc',false);
+  var aps=fdGroup(data,function(){return null;});var apc={};data.forEach(function(f){[f.dep,f.arr].forEach(function(c){if(c)(apc[c]=apc[c]||[]).push(f);});});
+  aps=Object.entries(apc).sort(function(a,b){return b[1].length-a[1].length;});
+  var airportsW=aps.length?'<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Top airports</h3><span>'+aps.length+' visited</span></div>'+aps.slice(0,6).map(function(e,i){
+    var key='tp'+i;_fdListSets[key]={t:e[0],f:e[1]};var nm=AIRPORTS[e[0]]?AIRPORTS[e[0]].name:'';var amx=aps[0][1].length;
+    return '<button type="button" class="fd-hbar" onclick="fdOpenSet(\''+key+'\')"><span class="fd-hbar-top"><span><b>'+escHtmlFD(e[0])+'</b> <span class="fd-hbar-dim">'+escHtmlFD(nm)+'</span></span><span class="fd-hbar-n">'+e[1].length+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/amx*100).toFixed(1)+'%"></span></span></button>';
+  }).join('')+'</div>':'';
+  // years
+  var yrs='';
+  if(_fdTrendYear==='all'&&ys.length>1){
+    var by={};all.forEach(function(f){var d=fdT(f);if(!d)return;var y=d.getFullYear();by[y]=by[y]||{n:0,mi:0};by[y].n++;by[y].mi+=fdMi(f.km);});
+    var ymx=Math.max.apply(null,Object.values(by).map(function(v){return v.n;}))||1;
+    yrs='<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Year by year</h3><span>tap a year</span></div><div class="fd-ycols">'+ys.slice().reverse().map(function(y){
+      return '<button type="button" class="fd-ycol" onclick="fdTrendYear(\''+y+'\')" aria-label="'+y+': '+by[y].n+' flights"><span class="fd-mbar-v">'+by[y].n+'</span><span class="fd-mbar-f" style="height:'+Math.max(8,Math.round(by[y].n/ymx*90))+'px"></span><span class="fd-ycol-l">'+y+'</span><span class="fd-ycol-s">'+(by[y].mi>=1000?(by[y].mi/1000).toFixed(1)+'k':by[y].mi)+' mi</span></button>';
+    }).join('')+'</div></div>';
+  }
+  // records
+  var byD=data.filter(function(f){return f.km>0;}).sort(function(a,b){return b.km-a.km;});
+  var rec=function(l,v,s2,onclick){return '<button type="button" class="fd-mini" onclick="'+onclick+'"><span class="fd-mini-l">'+l+fdChev()+'</span><span class="fd-mini-v">'+escHtmlFD(v)+'</span><span class="fd-mini-s">'+escHtmlFD(s2)+'</span></button>';};
+  var records='';
+  if(byD.length){
+    var L=byD[0],S=byD[byD.length-1];
+    _fdListSets.trr={t:routes.length?routes[0][0]:'',f:routes.length?routes[0][1]:[]};
+    _fdListSets.tra={t:aps.length?aps[0][0]:'',f:aps.length?aps[0][1]:[]};
+    records='<div class="fd-rec-h">Records</div><div class="fd-minis">'+
+      rec('Longest',L.dep+' → '+L.arr,fdMi(L.km).toLocaleString()+' mi · '+fdDateStr(L),"openFlightDetail('"+L.id+"')")+
+      rec('Shortest',S.dep+' → '+S.arr,fdMi(S.km).toLocaleString()+' mi · '+fdDateStr(S),"openFlightDetail('"+S.id+"')")+
+      (routes.length?rec('Most flown',routes[0][0],routes[0][1].length+' times',"fdOpenSet('trr')"):'')+
+      (aps.length?rec('Home base',aps[0][0],aps[0][1].length+' visits',"fdOpenSet('tra')"):'')+'</div>';
+  }
+  panel.innerHTML='<div class="fd-trends">'+seg+summary+months+miles+records+routesW+airlinesW+aircraftW+yrs+airportsW+'</div>';
 }
 
 // ── FROSTED UI helpers ────────────────────────────────────────────────
@@ -6256,14 +6158,14 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     'color:'+(userLiked?'var(--coral)':'var(--ink-light)')+';'+
     'padding:6px 10px;border-radius:var(--r-pill);'+
     'transition:all 0.15s">'+
-    '<span style="font-size:1rem">'+(userLiked?'❤️':'🤍')+'</span>'+
+    '<span class="fd-ic">'+fdIcon('heart',18,userLiked)+'</span>'+
     '<span id="storyLikeCount" onclick="event.stopPropagation();openStoryOverlay(\'likes\','+flightId+')" style="cursor:pointer">'+likeCount+'</span>'+
     '</button>'+
     '<button onclick="openStoryOverlay(\'comments\','+flightId+')" '+
     'style="display:flex;align-items:center;gap:5px;background:none;border:none;'+
     'cursor:pointer;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light);'+
     'padding:6px 10px;border-radius:var(--r-pill);transition:all 0.15s">'+
-    '<span style="font-size:1rem">💬</span>'+
+    '<span class="fd-ic">'+fdIcon('comment',18)+'</span>'+
     '<span id="storyCommentCount">'+commentCount+'</span>'+
     '</button>'+
     '</div>'+
@@ -6368,7 +6270,7 @@ async function toggleStoryLike(flightId,btn){
   var liked=btn.classList.contains('story-liked');
   btn.classList.toggle('story-liked',!liked);
   var emojiEl=btn.querySelector('span');
-  if(emojiEl) emojiEl.textContent=liked?'🤍':'❤️';
+  if(emojiEl) emojiEl.innerHTML=fdIcon('heart',18,!liked);
   btn.style.color=liked?'var(--ink-light)':'var(--coral)';
   btn.style.background=liked?'transparent':'rgba(255,107,107,0.1)';
   var countEl=document.getElementById('storyLikeCount');
@@ -6403,7 +6305,7 @@ async function openStoryOverlay(mode,flightId){
     var res=await sb.from('flight_likes').select('user_id').eq('flight_id',parseInt(flightId));
     var likes=res.data||[];
     if(!likes.length){
-      if(content) content.innerHTML='<div style="padding:28px;text-align:center;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">No likes yet ❤️</div>';
+      if(content) content.innerHTML='<div style="padding:28px;text-align:center;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">No likes yet</div>';
       return;
     }
     var uids=likes.map(function(l){return l.user_id;});
@@ -6774,7 +6676,7 @@ async function loadNotifs(){
       '</strong> liked your flight';
     return {
       notif:group.notif,
-      text:'❤️ '+text,
+      text:fdNotifIcon('like')+text,
       color:firstProfile.avatar_color||'#ef4444',
       initial:firstName.charAt(0).toUpperCase(),
       profile:firstProfile,
@@ -6790,7 +6692,7 @@ async function loadNotifs(){
     }
     var p=profileMap[n.actor_id]||{};
     var name=p.display_name||'Someone';
-    var icon=n.type==='comment'?'💬':n.type==='mention'?'@':'👤';
+    var icon=fdNotifIcon(n.type);
     var text=n.type==='comment'?
       '<strong>'+name+'</strong> commented on your flight':
       n.type==='mention'?
@@ -6800,7 +6702,7 @@ async function loadNotifs(){
         '<strong>'+name+'</strong> started following you';
     return {
       notif:n,
-      text:icon+' '+text,
+      text:icon+text,
       color:p.avatar_color||'#ff6b6b',
       initial:name.charAt(0).toUpperCase(),
       profile:p,
@@ -8039,54 +7941,35 @@ function buildSettingsFooter(){
   var content=document.getElementById('settingsContent');
   if(!content) return;
 
-  // Admin button — inject for admin users (async fetch to get is_admin)
+  var CHEV='<svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
+  // Admin row for admin users
   if(currentUser){
     sb.from('profiles').select('is_admin').eq('id',currentUser.id).single().then(function(res){
       if(res.data&&res.data.is_admin===true){
         if(currentProfile) currentProfile.is_admin=true;
-        var existing=document.getElementById('adminPanelBtnWrap');
-        if(!existing){
-          var adminBtnWrap=document.createElement('div');
-          adminBtnWrap.id='adminPanelBtnWrap';
-          adminBtnWrap.innerHTML='<button onclick="openAdminPanel()" style="width:100%;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.06em;border:none;border-radius:var(--r-lg);padding:14px 18px;cursor:pointer;text-align:left;margin-bottom:16px">\u26a1 Admin Panel \u2192</button>';
-          content.insertBefore(adminBtnWrap,content.firstChild);
+        if(!document.getElementById('adminPanelBtnWrap')){
+          var w=document.createElement('div');w.id='adminPanelBtnWrap';
+          w.innerHTML='<div class="fd-set-h">Admin</div><div class="fd-set-group"><button type="button" class="fd-set-row fd-set-btn" onclick="openAdminPanel()"><span class="fd-set-l">Admin panel</span>'+CHEV+'</button></div>';
+          content.insertBefore(w,content.firstChild);
         }
       }
     });
   }
-
-  // "More Settings and Information" collapsible group
-  var moreSection=document.createElement('div');
-  moreSection.id='moreSettingsSection';
-  moreSection.style.cssText='background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden';
-  moreSection.innerHTML=
-    '<div id="moreSettingsToggle" onclick="toggleMoreSettings()" style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none">'+
-      '<span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--ink-mid)">More Settings &amp; Information</span>'+
-      '<span id="moreSettingsChevron" style="font-size:0.75rem;color:var(--ink-light);transition:transform 0.2s">▼</span>'+
+  var more=document.createElement('div');more.id='moreSettingsSection';
+  more.innerHTML=
+    '<div class="fd-set-h">Community standing</div>'+
+    '<div class="fd-set-group"><div id="communityStandingBody" class="fd-set-pad"></div></div>'+
+    '<div class="fd-set-h">About</div>'+
+    '<div class="fd-set-group">'+
+      '<button type="button" class="fd-set-row fd-set-btn" onclick="openHelp()"><span class="fd-set-l">How to use FlightDeck</span>'+CHEV+'</button>'+
+      '<button type="button" class="fd-set-row fd-set-btn" onclick="openPrivacyPolicyPopup()"><span class="fd-set-l">Privacy policy</span>'+CHEV+'</button>'+
+      '<button type="button" class="fd-set-row fd-set-btn" onclick="openTermsPopup()"><span class="fd-set-l">Terms of service</span>'+CHEV+'</button>'+
+      '<button type="button" class="fd-set-row fd-set-btn" onclick="openPrivacyPopup()"><span class="fd-set-l">Privacy and acknowledgements</span>'+CHEV+'</button>'+
     '</div>'+
-    '<div id="moreSettingsBody" style="display:none;border-top:1px solid var(--accent-sep)">'+
-      '<div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Community Standing</div>'+
-      '<div id="communityStandingBody" style="padding:14px 18px;border-bottom:1px solid var(--accent-sep)"></div>'+
-      '<div class="settings-footer-row" onclick="openPrivacyPolicyPopup()">'+
-        '<span class="settings-footer-link">Privacy Policy</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
-      '</div>'+
-      '<div class="settings-footer-row" onclick="openTermsPopup()">'+
-        '<span class="settings-footer-link">Terms of Service</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
-      '</div>'+
-      '<div class="settings-footer-row" onclick="openPrivacyPopup()">'+
-        '<span class="settings-footer-link">Privacy &amp; Acknowledgements</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
-      '</div>'+
-      '<div class="settings-footer-row" onclick="openDeleteAccount()" style="border-bottom:none">'+
-        '<span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--red)">Delete my account</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
-      '</div>'+
-    '</div>';
-  content.appendChild(moreSection);
+    '<div class="fd-set-group" style="margin-top:22px"><button type="button" class="fd-set-row fd-set-btn" onclick="openDeleteAccount()"><span class="fd-set-l fd-set-red">Delete account</span>'+CHEV+'</button></div>';
+  content.appendChild(more);
   renderCommunityStanding(document.getElementById('communityStandingBody'));
-
-  // Version footer
-  var versionEl=document.createElement('div');
-  versionEl.id='settingsVersionFooter';
-  versionEl.style.cssText='text-align:center;padding:16px 0 8px;font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);line-height:1.8';
+  var versionEl=document.createElement('div');versionEl.id='settingsVersionFooter';versionEl.className='fd-set-foot';
   versionEl.innerHTML='FlightDeck v1.0.0<br>Made with ✈ by Jacob Edwin';
   content.appendChild(versionEl);
 }
