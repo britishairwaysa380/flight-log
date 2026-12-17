@@ -1111,15 +1111,692 @@ body.dark-mode .hstat-lbl { color: var(--ink-light) !important; }
 body.dark-mode .story-panel{background:rgba(20,12,32,0.97) !important}
 body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
 
+/* ══ FROSTED UI (Apple-like refresh) ═════════════════════════════════
+   Theme-aware: every color comes from the theme vars (--coral/--violet/--blush)
+   plus the --fd-* tokens below, which flip in dark mode. */
+:root{--font-mono:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--font-serif:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+body.fd{
+  --fd-bg:color-mix(in srgb,var(--blush) 40%,#ffffff);
+  --fd-card:#ffffff;--fd-card-2:#faf7f9;
+  --fd-ink:#1a1020;--fd-ink-2:#4a3f55;--fd-dim:#6e6378;
+  --fd-line:rgba(26,16,32,0.08);--fd-fill:rgba(118,118,128,0.12);--fd-fill-2:rgba(118,118,128,0.08);
+  --fd-accent:var(--coral);--fd-accent-text:color-mix(in srgb,var(--coral) 72%,#000000);
+  --fd-grad:linear-gradient(135deg,var(--coral),var(--violet));
+  --fd-bar:color-mix(in srgb,var(--fd-bg) 82%,transparent);
+  --fd-shadow:0 1px 2px rgba(26,16,32,0.04),0 4px 14px rgba(26,16,32,0.04);
+  --fd-sheet-shadow:0 -10px 40px rgba(20,10,25,0.16);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:22px;
+  background:var(--fd-bg)!important;color:var(--fd-ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body.fd.dark-mode{
+  --fd-bg:color-mix(in srgb,var(--coral) 3%,#0d0c10);
+  --fd-card:#1b1920;--fd-card-2:#232028;
+  --fd-ink:#f4eefa;--fd-ink-2:#d6cde0;--fd-dim:#a69eb1;
+  --fd-line:rgba(255,255,255,0.08);--fd-fill:rgba(118,118,128,0.24);--fd-fill-2:rgba(118,118,128,0.16);
+  --fd-accent-text:color-mix(in srgb,var(--coral) 78%,#ffffff);
+  --fd-shadow:none;--fd-sheet-shadow:0 -10px 40px rgba(0,0,0,0.5);
+  --ink:#f4eefa;--ink-mid:#d6cde0;--ink-light:#a69eb1;--text:#f4eefa;--text-dim:#a69eb1;
+}
+body.fd .paper-texture::after{display:none}
+
+/* typography: sentence case, readable sizes */
+body.fd :is([style*="text-transform:uppercase"],[style*="text-transform: uppercase"]):not(input,.fd-keep-case){text-transform:none!important}
+body.fd [style*="letter-spacing:0.1"],body.fd [style*="letter-spacing:0.08"],body.fd [style*="letter-spacing:0.06"],body.fd [style*="letter-spacing:0.12"]{letter-spacing:0!important}
+body.fd :is([style*="font-size:0.5"],[style*="font-size:0.6"],[style*="font-size: 0.5"],[style*="font-size: 0.6"]):not(input){font-size:12px!important}
+body.fd :is(.stat-label,.hstat-lbl,.field label,.section-title,.setup-sub,.profile-stat-lbl,.feed-time,.notif-time,.loading-msg,.map-label,.share-toggle-label,.search-count,.ap-code,.yoy-year,.bar-label,.legend-item,.pw-sub,.sheet-title,.modal-title,.dash-section-btn,.filter-pill,.date-chip,th,.td-num,.td-date){text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important}
+body.fd .section-title,body.fd .stat-label,body.fd .field label,body.fd .profile-stat-lbl{font-size:13px!important;font-weight:500!important;color:var(--fd-dim)!important}
+body.fd .section-title{font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700!important;color:var(--fd-ink)!important}
+
+/* screen headers: iOS large titles */
+body.fd .screen-header,body.fd.dark-mode .screen-header{background:var(--fd-bar)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid transparent!important;padding:max(14px,env(safe-area-inset-top)) 16px 10px!important;box-shadow:none!important}
+body.fd .screen-header::before{display:none!important}
+body.fd .screen-title{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-0.02em;color:var(--fd-ink)!important}
+body.fd .screen-title span{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.fd .site-header,body.fd.dark-mode .site-header{background:transparent!important;border:none!important;box-shadow:none!important;padding:max(16px,env(safe-area-inset-top)) 16px 8px!important}
+body.fd .site-header::before{display:none!important}
+body.fd .header-title h1{font-family:'Space Grotesk',sans-serif;font-size:34px!important;letter-spacing:-0.02em;color:var(--fd-ink)!important}
+body.fd .header-title h1 span{color:var(--fd-accent-text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.fd .header-title p{font-size:13px!important;font-weight:600;color:var(--fd-dim)!important;letter-spacing:0!important;text-transform:none!important;font-family:'Inter',sans-serif!important}
+body.fd .hstat-val{font-family:'Space Grotesk',sans-serif;color:var(--fd-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.fd .hstat-lbl{font-size:11px!important;color:var(--fd-dim)!important}
+body.fd .sync-status,body.fd.dark-mode .sync-status{background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-shadow)!important;color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+
+/* cards & surfaces */
+body.fd :is(.stat-card,.feed-card,.table-wrap,.user-list-item,.yoy-card,.trend-section,.chart-wrap,.airline-section,.lb-item,.confirm-box,.setup-box,.pw-box,.photo-thumb-row,.settings-footer-row),
+body.fd.dark-mode :is(.stat-card,.feed-card,.table-wrap,.user-list-item,.yoy-card,.trend-section,.chart-wrap,.airline-section,.lb-item,.confirm-box,.setup-box,.pw-box,.photo-thumb-row,.settings-footer-row){
+  background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd :is(.stat-card,.modal,.bottom-sheet,.feed-route-card,.feed-card)::before{display:none!important}
+body.fd .stat-card{border-radius:18px!important;padding:14px 16px!important}
+body.fd .stat-value,body.fd.dark-mode .stat-value{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.02em;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--fd-ink)!important}
+body.fd .stat-sub{color:var(--fd-dim)!important;font-size:12px!important}
+body.fd .feed-card{border-radius:22px!important}
+
+/* map */
+body.fd .map-section{width:auto!important;margin:8px 16px 4px;border-radius:22px;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-shadow)}
+body.fd .map-legend,body.fd.dark-mode .map-legend{background:color-mix(in srgb,var(--fd-card) 85%,transparent)!important;border:0.5px solid var(--fd-line)!important;border-radius:14px!important;font-family:'Inter',sans-serif!important}
+
+/* segmented control (My Log tabs, profile tabs, admin tabs) */
+body.fd .tab-bar,body.fd.dark-mode .tab-bar{position:sticky;top:0;margin:10px 16px;padding:2px;border-radius:10px;background:var(--fd-fill)!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;gap:0;display:flex}
+body.fd .tab-btn{flex:1;justify-content:center;padding:7px 8px!important;border:none!important;border-radius:8px;margin:0;font-family:'Inter',sans-serif!important;font-size:13px!important;font-weight:500;color:var(--fd-ink)!important;letter-spacing:0!important}
+body.fd .tab-btn svg{display:none}
+body.fd .tab-btn.active,body.fd.dark-mode .tab-btn.active{background:var(--fd-card)!important;box-shadow:0 1px 4px rgba(0,0,0,0.12)!important;color:var(--fd-ink)!important;font-weight:600}
+body.fd.dark-mode .tab-btn.active{background:#636366!important}
+body.fd .tab-bar > div[style*="flex:1"]{display:none}
+body.fd #clearAllBtn{flex:0 0 auto;color:var(--fd-accent-text)!important}
+body.fd :is(.profile-tab-bar,.admin-tab-bar){margin:8px 16px;padding:2px;border-radius:10px;background:var(--fd-fill)!important;border:none!important}
+body.fd :is(.profile-tab,.admin-tab-bar button){flex:1;border:none!important;border-radius:8px;font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--fd-ink)!important;padding:7px 6px!important}
+body.fd .profile-tab.active{background:var(--fd-card)!important;box-shadow:0 1px 4px rgba(0,0,0,0.12)!important;font-weight:600}
+
+/* bottom tab bar */
+body.fd .bottom-nav,body.fd.dark-mode .bottom-nav{background:var(--fd-bar)!important;backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-top:0.5px solid var(--fd-line)!important;box-shadow:none!important}
+body.fd .bnav-btn{font-family:'Inter',sans-serif!important;font-size:10px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;color:var(--fd-dim)!important}
+body.fd .bnav-btn.active{color:var(--fd-accent-text)!important;font-weight:600}
+body.fd.dark-mode .bnav-btn.active{color:var(--fd-accent)!important}
+body.fd .bnav-badge{background:var(--fd-accent)!important;font-family:'Inter',sans-serif!important}
+
+/* buttons */
+body.fd .btn{font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border-radius:12px!important}
+body.fd .btn-ghost,body.fd.dark-mode .btn-ghost{background:var(--fd-fill)!important;border:none!important;color:var(--fd-ink)!important}
+body.fd button{font-family:inherit}
+body.fd [style*="linear-gradient(135deg,var(--coral),var(--violet))"]{letter-spacing:0!important;text-transform:none!important}
+body.fd .pw-btn{font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:16px!important;border-radius:14px!important}
+
+/* inputs */
+body.fd :is(input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=search],select,textarea):not(.pw-input),
+body.fd.dark-mode :is(input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=search],select,textarea){
+  background:var(--fd-fill-2)!important;border:1px solid transparent!important;border-radius:10px!important;color:var(--fd-ink)!important;font-family:'Inter',sans-serif!important;letter-spacing:0!important;box-shadow:none!important}
+body.fd :is(input,select,textarea):focus{border-color:color-mix(in srgb,var(--coral) 60%,transparent)!important;background:var(--fd-card)!important;outline:none}
+body.fd input::placeholder,body.fd textarea::placeholder{color:var(--fd-dim)!important;opacity:0.8;text-transform:none}
+body.fd .pw-input{border-radius:12px!important}
+
+/* switches: iOS style */
+body.fd .share-toggle-switch{width:51px!important;height:31px!important}
+body.fd .share-toggle-slider{border-radius:16px!important;background:var(--fd-fill)!important;border:none!important}
+body.fd .share-toggle-slider:before{width:27px!important;height:27px!important;left:2px!important;bottom:2px!important;top:auto!important;border-radius:50%!important;background:#fff!important;box-shadow:0 2px 4px rgba(0,0,0,0.2)!important}
+body.fd .share-toggle-switch input:checked+.share-toggle-slider{background:var(--fd-accent)!important}
+body.fd .share-toggle-switch input:checked+.share-toggle-slider:before{transform:translateX(20px)!important}
+
+/* sheets & modals */
+body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal),
+body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal){
+  background:var(--fd-bg)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-sheet-shadow)!important;backdrop-filter:none!important;color:var(--fd-ink)}
+body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followListOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#publicAccountOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd :is(.modal-title,.sheet-title){font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700;color:var(--fd-ink)!important}
+body.fd :is(.modal-title,.sheet-title) span{color:inherit!important}
+body.fd :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer),body.fd.dark-mode :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer){background:transparent!important;border-color:var(--fd-line)!important}
+body.fd :is(.modal-close,.sheet-close){width:30px;height:30px;border-radius:15px!important;background:var(--fd-fill)!important;border:none!important;color:var(--fd-dim)!important}
+body.fd .sheet-handle{background:color-mix(in srgb,var(--fd-dim) 40%,transparent)!important;width:36px!important;height:5px!important}
+body.fd .toast,body.fd.dark-mode .toast{background:color-mix(in srgb,var(--fd-ink) 92%,transparent)!important;color:var(--fd-bg)!important;border:none!important;border-radius:14px!important;font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important;font-size:14px!important;backdrop-filter:blur(20px)}
+
+/* feed */
+body.fd .feed{gap:14px;padding:8px 16px 110px!important}
+body.fd .feed-display-name{font-weight:600;color:var(--fd-ink)!important}
+body.fd :is(.feed-username,.feed-time){color:var(--fd-dim)!important;font-size:13px!important;font-family:'Inter',sans-serif!important}
+body.fd .feed-card-img{border-radius:16px!important}
+body.fd .feed-route-card,body.fd.dark-mode .feed-route-card{background:transparent!important;border:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+body.fd .feed-route-iata,body.fd.dark-mode .feed-route-iata{font-family:'Space Grotesk',sans-serif!important;color:var(--fd-ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+body.fd .feed-route-city,body.fd .feed-route-stat,body.fd .feed-route-stat span{color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+body.fd .feed-route-dashes{border-color:transparent!important;background:var(--fd-grad)!important;height:2px!important;border:none!important;border-radius:1px}
+body.fd :is(.feed-airline-name){color:var(--fd-accent-text)!important;font-weight:600}
+body.fd :is(.feed-flight-details,.feed-aircraft-type,.feed-aircraft-short,.feed-detail-dot){color:var(--fd-dim)!important}
+body.fd .feed-stat-pill,body.fd.dark-mode .feed-stat-pill{background:var(--fd-fill-2)!important;border:none!important;color:var(--fd-ink-2)!important;border-radius:12px!important;font-family:'Inter',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+body.fd .feed-share-note,body.fd .feed-share-note-caption{color:var(--fd-ink)!important;font-size:15px!important;line-height:1.45}
+body.fd .feed-actions{border-top:0.5px solid var(--fd-line)!important}
+body.fd .feed-action-btn{color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important;font-size:14px!important}
+body.fd .feed-action-btn.liked{color:var(--fd-accent)!important}
+
+/* lists: discover / notifications / profile */
+body.fd .user-list-item{margin:0 16px 8px;border-radius:16px!important}
+body.fd .user-list-name,body.fd.dark-mode .user-list-name{color:var(--fd-ink)!important;font-weight:600}
+body.fd .user-list-handle,body.fd.dark-mode .user-list-handle{color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important}
+body.fd .notif-item,body.fd.dark-mode .notif-item{background:var(--fd-card)!important;margin:0 16px 8px;border-radius:16px;border:0.5px solid var(--fd-line)!important}
+body.fd .notif-item.unread,body.fd.dark-mode .notif-item.unread{background:color-mix(in srgb,var(--coral) 7%,var(--fd-card))!important}
+body.fd .notif-text,body.fd.dark-mode .notif-text{color:var(--fd-ink)!important}
+body.fd .notif-time,body.fd.dark-mode .notif-time{color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important}
+body.fd .discover-search,body.fd.dark-mode .discover-search{background:transparent!important;border:none!important;padding:8px 16px!important}
+body.fd :is(.follow-pill,.follow-btn){font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600;border-radius:16px!important}
+body.fd :is(.follow-pill,.follow-btn).not-following{background:var(--fd-grad)!important;color:#fff!important;border:none!important}
+body.fd :is(.follow-pill,.follow-btn):is(.following,.requested){background:var(--fd-fill)!important;color:var(--fd-ink)!important;border:none!important}
+body.fd .profile-header,body.fd.dark-mode .profile-header{background:transparent!important;border:none!important;box-shadow:none!important}
+body.fd .profile-display-name,body.fd.dark-mode .profile-display-name{font-family:'Space Grotesk',sans-serif;color:var(--fd-ink)!important}
+body.fd .profile-bio,body.fd.dark-mode .profile-bio{color:var(--fd-ink-2)!important}
+body.fd .profile-stat-val{font-family:'Space Grotesk',sans-serif;color:var(--fd-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.fd .profile-username{color:var(--fd-dim)!important;font-family:'Inter',sans-serif!important}
+
+/* table (Flights tab) */
+body.fd .table-wrap{border-radius:18px!important;overflow:hidden}
+body.fd thead,body.fd.dark-mode table thead{background:var(--fd-card-2)!important}
+body.fd th,body.fd.dark-mode th{color:var(--fd-dim)!important;font-size:12px!important;font-weight:600;border-color:var(--fd-line)!important}
+body.fd td,body.fd.dark-mode td{border-color:var(--fd-line)!important;color:var(--fd-ink)!important}
+body.fd tr:hover td{background:var(--fd-fill-2)!important}
+
+/* misc */
+body.fd .date-chip,body.fd.dark-mode .date-chip{background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;color:var(--fd-ink)!important;border-radius:16px!important;font-size:13px!important}
+body.fd .date-chip.active,body.fd.dark-mode .date-chip.active{background:var(--fd-ink)!important;color:var(--fd-bg)!important}
+body.fd .loading-screen{background:var(--fd-bg)!important}
+body.fd .airline-fill,body.fd .ap-rank-fill{background:var(--fd-grad)!important}
+@media (prefers-reduced-motion:reduce){body.fd *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* dark mode: neutralise hard-coded white glass from inline styles */
+body.fd.dark-mode :is([style*="background:rgba(255,255,255,0.5"],[style*="background:rgba(255,255,255,0.6"],[style*="background:rgba(255,255,255,0.7"],[style*="background:rgba(255,255,255,0.8"],[style*="background:rgba(255,255,255,0.9"],[style*="background: rgba(255, 255, 255, 0.5"],[style*="background: rgba(255, 255, 255, 0.6"],[style*="background: rgba(255, 255, 255, 0.7"],[style*="background: rgba(255, 255, 255, 0.8"],[style*="background: rgba(255, 255, 255, 0.9"],[style*="background:#fff;"],[style*="background:white"],[style*="background: white"],[style*="background: rgb(255, 255, 255)"]):not(.leaflet-container *){background:var(--fd-card)!important;color:var(--fd-ink)!important;border-color:var(--fd-line)!important}
+body.fd :is([style*="background:rgba(255,255,255,0.5"],[style*="background:rgba(255,255,255,0.6"],[style*="background:rgba(255,255,255,0.7"]):is(button,a){border-color:var(--fd-line)!important}
+body.fd.dark-mode :is([style*="color:var(--ink)"],[style*="color:var(--ink-mid)"]){color:var(--fd-ink)!important}
+
+/* profile (option 1: classic, centered) */
+body.fd .profile-header{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 16px 8px!important}
+body.fd .profile-avatar-ring{padding:3px;border-radius:50%;background:var(--fd-grad);margin-bottom:10px}
+body.fd .profile-avatar-ring > *{border:3px solid var(--fd-bg)!important;box-shadow:none!important;margin:0!important}
+body.fd .profile-display-name{font-size:26px!important;font-weight:700}
+body.fd .profile-bio{max-width:300px;margin:6px auto 0!important;font-size:15px!important;line-height:1.4}
+body.fd .profile-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+body.fd .profile-chip{padding:5px 10px;border-radius:12px;background:var(--fd-fill-2);font-size:12px;font-weight:500;color:var(--fd-ink-2)}
+body.fd .profile-stats-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:360px;margin:16px auto 4px!important;gap:0!important;border:none!important}
+body.fd .profile-stat{text-align:center}
+body.fd .profile-stat-val{font-size:22px!important;font-weight:700}
+body.fd .profile-stat-lbl{font-size:13px!important}
+body.fd .profile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:360px;margin-top:12px}
+body.fd .profile-actions button{height:40px;border-radius:12px;border:none;background:var(--fd-fill);color:var(--fd-ink);font-size:15px;font-weight:600;cursor:pointer}
+body.fd .profile-header .follow-btn{margin-top:12px;min-width:160px;height:40px}
+body.fd .profile-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 16px;padding:2px;border-radius:10px;background:var(--fd-fill)}
+body.fd .profile-seg button{height:32px;border:none;border-radius:8px;background:none;color:var(--fd-ink);font-size:13px;font-weight:500;cursor:pointer}
+body.fd .profile-seg button.active{background:var(--fd-card);box-shadow:0 1px 4px rgba(0,0,0,0.12);font-weight:600}
+body.fd.dark-mode .profile-seg button.active{background:#636366}
+body.fd #profileGridContainer{gap:4px!important;padding-bottom:110px}
+body.fd .profile-grid-cell{border-radius:12px}
+
+body.fd #editProfileBtn{display:none!important}
+body.fd .screen-header button[style*="border-radius:50%"],body.fd.dark-mode .screen-header button[style*="border-radius:50%"]{background:var(--fd-fill)!important;border:none!important;color:var(--fd-ink)!important;backdrop-filter:none!important;width:36px!important;height:36px!important}
+body.fd .screen-header button[style*="background:none"]{color:var(--fd-accent-text)!important;font-family:'Inter',sans-serif!important;font-size:16px!important}
+
+/* tappable stat cards + shared bottom sheet */
+body.fd .fd-tappable{cursor:pointer;position:relative;transition:transform 0.15s ease}
+body.fd .fd-tappable:active{transform:scale(0.98)}
+body.fd .fd-tappable::after{content:'';position:absolute;top:16px;right:14px;width:7px;height:7px;border-right:2px solid var(--fd-dim);border-top:2px solid var(--fd-dim);transform:rotate(45deg);opacity:0.55}
+body.fd .fd-tappable:focus-visible{outline:2px solid var(--fd-accent);outline-offset:2px}
+.fd-sheet-overlay{display:none;position:fixed;inset:0;z-index:9500;background:rgba(15,8,20,0);transition:background 0.3s ease}
+.fd-sheet-overlay.open{background:rgba(15,8,20,0.34)}
+.fd-sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88vh;display:flex;flex-direction:column;background:var(--fd-bg);color:var(--fd-ink);border-radius:28px 28px 0 0;box-shadow:var(--fd-sheet-shadow);transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.2,0.9,0.3,1);padding-bottom:env(safe-area-inset-bottom)}
+.fd-sheet-overlay.open .fd-sheet{transform:translateY(0)}
+.fd-sheet-grab{width:36px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--fd-dim) 40%,transparent);margin:8px auto 4px}
+.fd-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 8px}
+.fd-sheet-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.fd-sheet-done{height:34px;padding:0 14px;border-radius:17px;border:none;background:var(--fd-fill);color:var(--fd-ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.fd-sheet-body{overflow-y:auto;padding:4px 20px 28px;-webkit-overflow-scrolling:touch}
+.fd-big{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}
+.fd-sub{font-size:14px;color:var(--fd-dim);margin:6px 0 16px}
+.fd-card{background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.fd-card-label{font-size:13px;font-weight:600;color:var(--fd-dim)}
+.fd-rows-title{margin:4px 4px 8px}
+.fd-bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}
+.fd-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.fd-bar{width:100%;max-width:44px;border-radius:8px;background:linear-gradient(180deg,var(--violet),var(--coral))}
+.fd-bar-val{font-size:11px;font-weight:600;color:var(--fd-ink-2);white-space:nowrap}
+.fd-bar-lbl{font-size:12px;color:var(--fd-dim)}
+.fd-list{padding:0;overflow:hidden}
+.fd-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 16px;box-sizing:border-box;border:none;background:none;color:var(--fd-ink);font:15px Inter,sans-serif;text-align:left;border-top:0.5px solid var(--fd-line)}
+.fd-row:first-child{border-top:none}
+button.fd-row{cursor:pointer}
+button.fd-row svg{color:var(--fd-dim);flex-shrink:0}
+.fd-row-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-row-r{color:var(--fd-dim);flex-shrink:0}
+
+/* add flight: route first */
+.fd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.fd .af-route-first{padding:8px 16px 40px;display:flex;flex-direction:column}
+body.fd .af-q{margin:4px 4px 14px;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--fd-ink)}
+body.fd .af-route-card{background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:18px;padding:14px 16px;box-shadow:var(--fd-shadow);display:flex;flex-direction:column;gap:12px}
+body.fd .af-route-row{display:flex;align-items:center;gap:10px}
+body.fd .af-ap{flex:1;min-width:0}
+body.fd .af-ap-to{text-align:right}
+body.fd .af-ap label,body.fd .af-field label,body.fd .af-section-label{display:block;font-size:13px;font-weight:500;color:var(--fd-dim);font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0}
+body.fd .af-section-label{margin:18px 4px 8px}
+body.fd input.af-code,body.fd.dark-mode input.af-code{width:100%;background:none!important;border:none!important;border-radius:0!important;padding:0!important;font-family:'Space Grotesk',sans-serif!important;font-size:40px!important;font-weight:700;letter-spacing:0.01em!important;color:var(--fd-ink)!important;text-transform:uppercase;height:48px}
+body.fd .af-ap-to input.af-code{text-align:right}
+body.fd input.af-code::placeholder{color:color-mix(in srgb,var(--fd-dim) 45%,transparent)!important}
+body.fd .af-city{font-size:13px;color:var(--fd-dim);min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fd .af-city.af-unknown{color:#b45309}
+body.fd.dark-mode .af-city.af-unknown{color:#fbbf24}
+body.fd .af-swap{width:44px;height:44px;flex-shrink:0;border-radius:22px;border:none;background:var(--fd-fill);color:var(--fd-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+body.fd .af-route-info{min-height:48px;box-sizing:border-box;border-radius:12px;background:var(--fd-fill-2);padding:10px 12px;font-size:14px;color:var(--fd-dim);display:flex;align-items:center;gap:10px}
+body.fd .af-route-info.af-ok{color:var(--fd-ink)}
+body.fd .af-ok-dot{width:24px;height:24px;border-radius:12px;flex-shrink:0;background:var(--fd-grad);position:relative}
+body.fd .af-ok-dot::after{content:'';position:absolute;left:8px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+body.fd .af-when{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+body.fd .af-chip{height:38px;padding:0 14px;border-radius:19px;border:0.5px solid var(--fd-line);background:var(--fd-card);color:var(--fd-ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:background 0.2s,color 0.2s}
+body.fd .af-chip.active{background:var(--fd-ink);color:var(--fd-bg);border-color:transparent}
+body.fd .af-date-wrap{flex:1;min-width:150px}
+body.fd .af-date-wrap input{width:100%;height:38px;font-size:15px!important}
+body.fd .af-group{margin-top:14px;background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:18px;box-shadow:var(--fd-shadow);overflow:hidden}
+body.fd .af-field{padding:10px 16px}
+body.fd .af-field input,body.fd.dark-mode .af-field input{width:100%;background:none!important;border:none!important;padding:2px 0 0!important;font-size:17px!important;border-radius:0!important}
+body.fd .af-fn-row{display:flex;align-items:center;gap:10px}
+body.fd .af-fn-row input{text-transform:uppercase;flex:1}
+body.fd .af-airline{font-size:13px;font-weight:600;color:var(--fd-accent-text);white-space:nowrap}
+body.fd .af-opt{font-weight:400}
+body.fd .af-error{min-height:20px;margin:10px 4px 0;font-size:14px;color:#c2272d}
+body.fd.dark-mode .af-error{color:#ff8a8a}
+body.fd .af-primary{width:100%;height:52px;margin-top:18px;border:none!important;border-radius:16px!important;background:var(--fd-grad)!important;color:#fff!important;font-size:17px!important;box-shadow:0 8px 20px color-mix(in srgb,var(--violet) 25%,transparent)}
+body.fd .af-primary:disabled{opacity:0.6}
+body.fd .af-link{margin-top:8px;height:44px;border:none;background:none;color:var(--fd-accent-text);font:500 15px Inter,sans-serif;cursor:pointer}
+body.fd #af-dep-suggestions,body.fd #af-arr-suggestions{min-width:240px;border-radius:14px!important;background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;margin-top:4px}
+body.fd #af-arr-suggestions{left:auto!important;right:0!important}
+body.fd .photo-upload-btn{border-radius:18px!important;border:1.5px dashed color-mix(in srgb,var(--fd-dim) 40%,transparent)!important;background:color-mix(in srgb,var(--fd-card) 60%,transparent)!important;color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important;font-size:15px!important;text-transform:none!important;letter-spacing:0!important}
+/* ══ END FROSTED UI ══ */
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+body.fd-globe-lock .sync-status{display:none!important}
+.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
+.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
+.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
+body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
+body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
+/* sub-page polish */
+body.fd .privacy-popup-body h3{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;color:var(--fd-ink)!important;margin:18px 0 4px!important}
+body.fd .privacy-popup-body :is(p,li){color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important}
+body.fd #likesListOverlay{background:rgba(15,8,20,0.34)!important}
+body.fd #likesListOverlay>div{background:var(--fd-card)!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
+body.fd #likesListOverlay [style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--fd-ink)!important}
+body.fd #likesListOverlay [style*="border-bottom"]{border-bottom:0.5px solid var(--fd-line)!important}
+body.fd .modal-footer{gap:8px!important;flex-wrap:nowrap}
+body.fd .modal-footer .btn{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;white-space:nowrap;font-size:15px!important}
+body.fd .modal-footer .btn svg{flex:none}
+body.fd .modal-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
+/* admin + change name: follow the Frosted ground in both modes */
+body.fd #screenChangeName,body.fd #adminScreen{background:var(--fd-bg)!important}
+body.fd .admin-header{background:color-mix(in srgb,var(--fd-bg) 85%,transparent)!important;border-bottom:0.5px solid var(--fd-line)!important}
+body.fd .admin-header-title{font-family:'Space Grotesk',sans-serif!important}
+body.fd .admin-header button{font-family:'Inter',sans-serif!important;font-size:15px!important;color:var(--coral)!important}
+body.fd :is(.admin-stat,.admin-report-card){background:var(--fd-card)!important;border:0.5px solid var(--fd-line)!important;border-radius:16px!important;box-shadow:var(--fd-shadow)}
+body.fd :is(.admin-stat-label,.admin-section-title,.admin-tab){text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important}
+body.fd .admin-stat-label{font-size:12px!important;color:var(--fd-dim)!important}
+body.fd .admin-section-title{font-size:13px!important;font-weight:600;color:var(--fd-dim)!important}
+body.fd :is(.admin-user-name,.admin-report-reason){color:var(--fd-ink)!important;font-family:'Inter',sans-serif!important}
+body.fd :is(.admin-user-meta,.admin-report-meta,.admin-activity-row){font-family:'Inter',sans-serif!important;color:var(--fd-dim)!important}
+body.fd .admin-search{background:var(--fd-fill-2)!important;border:none!important;color:var(--fd-ink)!important;font-family:'Inter',sans-serif!important}
+body.fd #screenChangeName p{font-family:'Inter',sans-serif!important;color:var(--fd-ink-2)!important;font-size:15px!important}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+body.fd-globe-lock .sync-status{display:none!important}
+.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
+.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
+.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
+body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
+body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
+/* sub-page polish */
+body.fd .privacy-popup-body h3{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;color:var(--fd-ink)!important;margin:18px 0 4px!important}
+body.fd .privacy-popup-body :is(p,li){color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important}
+body.fd #likesListOverlay{background:rgba(15,8,20,0.34)!important}
+body.fd #likesListOverlay>div{background:var(--fd-card)!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
+body.fd #likesListOverlay [style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--fd-ink)!important}
+body.fd #likesListOverlay [style*="border-bottom"]{border-bottom:0.5px solid var(--fd-line)!important}
+body.fd .modal-footer{gap:8px!important;flex-wrap:nowrap}
+body.fd .modal-footer .btn{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;white-space:nowrap;font-size:15px!important}
+body.fd .modal-footer .btn svg{flex:none}
+body.fd .modal-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+body.fd-globe-lock .sync-status{display:none!important}
+.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
+.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
+.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
+body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
+body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
+/* sub-page polish */
+body.fd .privacy-popup-body h3{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:600!important;color:var(--fd-ink)!important;margin:18px 0 4px!important}
+body.fd .privacy-popup-body :is(p,li){color:var(--fd-ink-2)!important;font-family:'Inter',sans-serif!important}
+body.fd #likesListOverlay{background:rgba(15,8,20,0.34)!important}
+body.fd #likesListOverlay>div{background:var(--fd-card)!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)}
+body.fd #likesListOverlay [style*="text-transform:uppercase"]{text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--fd-ink)!important}
+body.fd #likesListOverlay [style*="border-bottom"]{border-bottom:0.5px solid var(--fd-line)!important}
+body.fd .modal-footer{gap:8px!important;flex-wrap:nowrap}
+body.fd .modal-footer .btn{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;white-space:nowrap;font-size:15px!important}
+body.fd .modal-footer .btn svg{flex:none}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+body.fd-globe-lock .sync-status{display:none!important}
+.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
+.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
+.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
+body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
+body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+body.fd-globe-lock .sync-status{display:none!important}
+.fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 26%,#ffffff);stroke:color-mix(in srgb,var(--coral) 45%,#ffffff)}
+.fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 6%,#ffffff)}
+.fd-globe .fdg-o2{stop-color:color-mix(in srgb,var(--violet) 22%,#f4eef8)}
+body.dark-mode .fd-globe .fdg-land{fill:color-mix(in srgb,var(--coral) 14%,#3d3846);stroke:color-mix(in srgb,var(--coral) 24%,#4f4858)}
+body.dark-mode .fd-globe .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fd-globe .fdg-o2{stop-color:#131118}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* ── 3D globe ── */
+body.fd.dark-mode input{color-scheme:dark}
+.fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
+.fd-globe-btn svg{color:var(--coral)}
+.fd-globe-btn:active{transform:scale(0.96)}
+.fd-globe-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+body.fd-globe-lock{overflow:hidden}
+.fd-globe{display:none;position:fixed;inset:0;z-index:9000;flex-direction:column;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--blush) 55%,#fff) 0%,color-mix(in srgb,var(--blush) 30%,#fff) 60%,color-mix(in srgb,var(--violet) 10%,#fff) 100%)}
+body.dark-mode .fd-globe{background:radial-gradient(120% 80% at 50% 45%,color-mix(in srgb,var(--violet) 14%,#120f17) 0%,#0b0a0e 70%)}
+.fd-globe.open{opacity:1}
+.fd-globe-head{display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.fd-globe-title{margin:0;font:700 34px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:var(--fd-ink,#1a1020)}
+.fd-globe-sub{margin-top:4px;font:400 15px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fd-globe-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);display:grid;place-items:center;cursor:pointer;margin-top:4px}
+.fd-globe-close:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-globe-stage{position:relative;flex:1;min-height:0}
+.fd-globe-stage svg{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fd-globe-stage svg:active{cursor:grabbing}
+.fd-globe-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:260px;text-align:center;font:500 15px/1.4 'Inter',sans-serif;color:var(--fd-dim,#6e6378);padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--fd-card,#fff) 80%,transparent)}
+.fd-globe-hint{text-align:center;padding:10px 20px max(18px,env(safe-area-inset-bottom));font:400 13px/1.3 'Inter',sans-serif;color:var(--fd-dim,#6e6378)}
+.fdg-o1{stop-color:color-mix(in srgb,var(--blush) 30%,#ffffff)}
+.fdg-o2{stop-color:color-mix(in srgb,var(--violet) 14%,color-mix(in srgb,var(--blush) 60%,#fff))}
+body.dark-mode .fdg-o1{stop-color:color-mix(in srgb,var(--violet) 22%,#24202c)}
+body.dark-mode .fdg-o2{stop-color:#131118}
+.fdg-shade{stop-opacity:0.10}
+body.dark-mode .fdg-shade{stop-opacity:0.35}
+.fdg-sphere{fill:url(#fdgOcean)}
+.fdg-shade-p{fill:url(#fdgShade);pointer-events:none}
+.fdg-glow{fill:none;stroke:color-mix(in srgb,var(--violet) 22%,transparent);stroke-width:10;filter:blur(8px);pointer-events:none}
+.fdg-grat{fill:none;stroke:color-mix(in srgb,var(--violet) 12%,transparent);stroke-width:0.6;pointer-events:none}
+body.dark-mode .fdg-grat{stroke:rgba(255,255,255,0.06)}
+.fdg-land{fill:color-mix(in srgb,var(--coral) 16%,#ffffff);stroke:color-mix(in srgb,var(--coral) 30%,#ffffff);stroke-width:0.5}
+body.dark-mode .fdg-land{fill:color-mix(in srgb,var(--coral) 10%,#3a3542);stroke:color-mix(in srgb,var(--coral) 18%,#4a4452)}
+.fdg-r1{stop-color:var(--coral)}
+.fdg-r2{stop-color:var(--violet)}
+.fdg-rv{fill:none;stroke:url(#fdgRoute);stroke-linecap:round;stroke-linejoin:round;opacity:0.85;transition:opacity .2s;pointer-events:none}
+.fdg-rh{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;cursor:pointer;pointer-events:stroke}
+.fdg-rh:focus{outline:none}
+.fdg-route.dim .fdg-rv{opacity:0.18}
+.fdg-route.sel .fdg-rv{opacity:1;stroke-width:4px!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--violet) 60%,transparent))}
+.fdg-route:has(.fdg-rh:focus-visible) .fdg-rv{opacity:1;stroke-width:4px!important}
+.fdg-ap{fill:var(--coral);stroke:#fff;stroke-width:1.2;pointer-events:none}
+body.dark-mode .fdg-ap{stroke:#1b1920}
+.fdg-lbl{font:700 12px 'Inter',sans-serif;fill:var(--fd-ink,#1a1020);paint-order:stroke;stroke:color-mix(in srgb,var(--fd-card,#fff) 90%,transparent);stroke-width:3px;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.fd-globe{transition:none}}
+/* route-first inputs: beat the global filled-input rule */
+body.fd #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd.dark-mode #addFlightStep1 :is(input.af-code,.af-field input),
+body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:transparent!important;border:none!important;box-shadow:none!important;outline:none}
+body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
+body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
+body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
 </style>
-<body><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');})();</script>
+<body class="fd"><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');})();</script>
 
 <!-- AUTH SCREEN -->
 <div class="pw-screen" id="pwScreen">
   <div class="pw-box">
     <span class="pw-icon">✈</span>
     <div class="pw-title">Flight<span>Deck</span></div>
-    <div class="pw-sub">YOUR PERSONAL AVIATION LOGBOOK</div>
+    <div class="pw-sub">Your personal aviation logbook</div>
     <div style="display:flex;gap:0;margin-bottom:24px;border:1px solid var(--accent-line);border-radius:6px;overflow:hidden">
       <button id="authTabLogin" onclick="switchAuthTab('login')" style="flex:1;padding:10px;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;font-weight:700;transition:all 0.15s">Log In</button>
       <button id="authTabSignup" onclick="switchAuthTab('signup')" style="flex:1;padding:10px;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;border:none;cursor:pointer;background:transparent;color:var(--ink-mid);font-weight:400;transition:all 0.15s">Sign Up</button>
@@ -1135,7 +1812,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <input class="pw-input" type="text" id="authName" placeholder="Name (e.g. John Smith)" autocomplete="name" spellcheck="false" style="letter-spacing:0.05em;text-align:left;padding-left:18px">
     </div>
     <div class="pw-error" id="pwError"></div>
-    <button class="pw-btn" id="pwSubmit">LOG IN</button>
+    <button class="pw-btn" id="pwSubmit">Log in</button>
     <div id="forgotWrap" style="margin-top:8px;text-align:center"><button onclick="showForgotPasswordScreen()" style="background:none;border:none;font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);cursor:pointer;text-decoration:underline;letter-spacing:0.04em">Forgot password?</button></div>
   </div>
 </div>
@@ -1145,13 +1822,13 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
   <div class="pw-box" style="position:relative">
     <button onclick="hideForgotPasswordScreen()" style="position:absolute;top:14px;left:14px;background:none;border:none;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);cursor:pointer;letter-spacing:0.06em;padding:4px 8px;border-radius:var(--r-pill)">← Back</button>
     <span class="pw-icon">✉</span>
-    <div class="pw-title">Reset <span>Password</span></div>
-    <div class="pw-sub">ENTER YOUR EMAIL AND WE'LL SEND YOU A RESET LINK</div>
+    <div class="pw-title">Reset <span>password</span></div>
+    <div class="pw-sub">Enter your email and we'll send you a reset link</div>
     <div class="pw-input-wrap">
       <input class="pw-input" type="email" id="forgotEmail" placeholder="Email address" autocomplete="email" spellcheck="false">
     </div>
     <div id="forgotMsg" style="font-family:var(--font-mono);font-size:0.68rem;min-height:1.4em;margin-bottom:10px;text-align:left;padding:0 2px"></div>
-    <button class="pw-btn" id="forgotSubmitBtn" onclick="submitForgotPassword()">SEND RESET LINK</button>
+    <button class="pw-btn" id="forgotSubmitBtn" onclick="submitForgotPassword()">Send reset link</button>
   </div>
 </div>
 
@@ -1159,8 +1836,8 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
 <div id="setPasswordScreen" style="display:none;position:fixed;inset:0;z-index:100000;background:var(--login-bg,linear-gradient(160deg,rgba(255,200,180,0.95) 0%,rgba(220,160,255,0.95) 100%));backdrop-filter:blur(20px);align-items:center;justify-content:center;padding:24px">
   <div class="pw-box">
     <span class="pw-icon">🔑</span>
-    <div class="pw-title">Set New <span>Password</span></div>
-    <div class="pw-sub">ENTER YOUR NEW PASSWORD BELOW</div>
+    <div class="pw-title">Set new <span>password</span></div>
+    <div class="pw-sub">Enter your new password below</div>
     <div class="pw-input-wrap">
       <input class="pw-input" type="password" id="newPassword" placeholder="New password" autocomplete="new-password" spellcheck="false">
     </div>
@@ -1168,15 +1845,15 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <input class="pw-input" type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password" spellcheck="false">
     </div>
     <div id="setPasswordMsg" style="font-family:var(--font-mono);font-size:0.68rem;min-height:1.4em;margin-bottom:10px;text-align:left;padding:0 2px"></div>
-    <button class="pw-btn" id="setPasswordBtn" onclick="handleSetNewPassword()">SET NEW PASSWORD</button>
+    <button class="pw-btn" id="setPasswordBtn" onclick="handleSetNewPassword()">Set new password</button>
   </div>
 </div>
 
 <!-- PROFILE SETUP SCREEN -->
 <div class="setup-screen" id="setupScreen" style="display:none">
   <div class="setup-box">
-    <div class="setup-title">Set Up Your <span>Profile</span></div>
-    <div class="setup-sub">CHOOSE A USERNAME AND PERSONALIZE</div>
+    <div class="setup-title">Set up your <span>profile</span></div>
+    <div class="setup-sub">Choose a username and personalize</div>
     <div style="display:flex;justify-content:center;margin-bottom:20px;flex-direction:column;align-items:center">
       <div style="position:relative;display:inline-block;cursor:pointer" onclick="document.getElementById('avatarPhotoInput').click()">
         <div id="setupAvatarPreview" style="width:72px;height:72px;border-radius:50%;background:#ff6b6b;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;overflow:hidden">J</div>
@@ -1223,8 +1900,8 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <input type="text" id="setupFavAirline" placeholder="e.g. Delta" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none">
     </div>
     <div id="setupError" style="font-family:var(--font-mono);font-size:0.62rem;color:var(--red);margin-bottom:10px;min-height:16px"></div>
-    <button id="setupSaveBtn" onclick="saveProfile()" class="pw-btn">SAVE PROFILE</button>
-    <button id="setupCancelBtn" onclick="document.getElementById('setupScreen').style.display='none'" style="display:none;width:100%;background:none;border:1px solid var(--border);color:var(--ink-light);font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;border-radius:var(--r-pill);padding:13px;cursor:pointer;margin-top:8px;transition:all 0.15s">CANCEL</button>
+    <button id="setupSaveBtn" onclick="saveProfile()" class="pw-btn">Save profile</button>
+    <button id="setupCancelBtn" onclick="document.getElementById('setupScreen').style.display='none'" style="display:none;width:100%;background:none;border:1px solid var(--border);color:var(--ink-light);font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;border-radius:var(--r-pill);padding:13px;cursor:pointer;margin-top:8px;transition:all 0.15s">Cancel</button>
   </div>
 </div>
 
@@ -1275,7 +1952,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <input type="text" id="discoverSearch" placeholder="Search by username or name..." oninput="searchUsers(this.value)" style="font-family:var(--font-mono);font-size:16px;padding:10px 14px 10px 40px;width:100%;outline:none">
     </div>
   </div>
-  <div style="padding:14px 20px 4px;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase">SUGGESTED FLYERS</div>
+  <div style="padding:14px 20px 4px;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase">Suggested flyers</div>
   <div id="discoverList"></div>
 </div>
 
@@ -1296,7 +1973,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <div style="display:flex;align-items:center;gap:8px">
       <button onclick="showEditProfile()" id="editProfileBtn" style="font-family:var(--font-mono);font-size:0.58rem;color:var(--ink-mid);background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">Edit</button>
       <button id="followReqBtn" onclick="showFollowRequests()" style="display:none;position:relative;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;transition:all 0.15s" title="Follow Requests"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span id="followReqBadge" style="display:none;position:absolute;top:-3px;right:-3px;background:var(--coral);color:#fff;font-family:var(--font-mono);font-size:0.42rem;border-radius:var(--r-pill);padding:1px 4px;min-width:14px;text-align:center;line-height:1.4">0</span></button>
-      <button onclick="openSettings()" title="Settings" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.15s">⚙️</button>
+      <button onclick="openSettings()" title="Settings" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.15s" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     </div>
   </div>
   <div id="profileContent"></div>
@@ -1407,53 +2084,54 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <div style="width:48px"></div>
   </div>
   <!-- Step 1: Lookup -->
-  <div id="addFlightStep1" style="padding:24px 18px;display:flex;flex-direction:column;gap:0">
-    <p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-mid);line-height:1.6">Enter your flight number and date to auto-fill your flight details.</p>
-
-    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">
-      <div class="field">
-        <label>Flight Number *</label>
-        <input type="text" id="af-fn-lookup" placeholder="e.g. UA1234" style="text-transform:uppercase;font-size:16px">
+  <div id="addFlightStep1" class="af-route-first">
+    <h2 class="af-q">Where did you fly?</h2>
+    <div class="af-route-card">
+      <div class="af-route-row">
+        <div class="af-ap" style="position:relative">
+          <label for="af-dep-search">From</label>
+          <input type="text" id="af-dep-search" class="af-code" placeholder="SFO" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'');afRouteUpdate()">
+          <div class="af-city" id="af-dep-city">&nbsp;</div>
+          <div id="af-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
+        </div>
+        <button type="button" class="af-swap" aria-label="Swap airports" onclick="afSwapRoute()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
+        <div class="af-ap af-ap-to" style="position:relative">
+          <label for="af-arr-search">To</label>
+          <input type="text" id="af-arr-search" class="af-code" placeholder="LHR" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'');afRouteUpdate()">
+          <div class="af-city" id="af-arr-city">&nbsp;</div>
+          <div id="af-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
+        </div>
       </div>
-      <div class="field">
-        <label>Date *</label>
-        <input type="date" id="af-date-lookup" style="font-size:16px">
+      <div class="af-route-info" id="afRouteInfo" aria-live="polite">Enter both airports to fill in distance and time</div>
+    </div>
+
+    <div class="af-section-label">When</div>
+    <div class="af-when">
+      <button type="button" class="af-chip" data-days="0" onclick="afPickDay(0)">Today</button>
+      <button type="button" class="af-chip" data-days="1" onclick="afPickDay(1)">Yesterday</button>
+      <label class="af-date-wrap"><span class="fd-sr">Flight date</span><input type="date" id="af-date-lookup" onchange="afSyncDayChips()"></label>
+    </div>
+
+    <div class="af-group">
+      <div class="af-field">
+        <label for="af-fn-lookup">Flight number <span class="af-opt">(optional)</span></label>
+        <div class="af-fn-row"><input type="text" id="af-fn-lookup" placeholder="BA 268" autocomplete="off" autocapitalize="characters" oninput="afFnUpdate()"><span class="af-airline" id="afAirlineHint"></span></div>
       </div>
     </div>
 
-    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">
-      <div class="field" style="position:relative">
-        <label>Departing</label>
-        <input type="text" id="af-dep-search" placeholder="e.g. SFO" style="font-size:16px;text-transform:uppercase" autocomplete="off" oninput="this.value=this.value.toUpperCase()">
-        <div id="af-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
-      </div>
-      <div class="field" style="position:relative">
-        <label>Arriving</label>
-        <input type="text" id="af-arr-search" placeholder="e.g. ORD" style="font-size:16px;text-transform:uppercase" autocomplete="off" oninput="this.value=this.value.toUpperCase()">
-        <div id="af-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
+    <div id="afLookupError" class="af-error" role="alert"></div>
+
+    <div class="photo-upload-area full" id="af-photo-area" style="margin-top:14px"></div>
+
+    <div class="af-group" id="af-share-note-wrap" style="margin-top:14px">
+      <div class="af-field">
+        <label for="af-share-note">Caption <span class="af-opt">(optional, shown on your feed)</span></label>
+        <input type="text" id="af-share-note" placeholder="How was the flight?">
       </div>
     </div>
 
-    <div id="afLookupError" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--red);margin-top:4px;min-height:0"></div>
-
-  <div style="margin-top:20px">
-    <div class="photo-upload-area full" id="af-photo-area"></div>
-  </div>
-
-  <div class="field full" id="af-share-note-wrap" style="margin-top:14px">
-    <label>Caption <span class="field-hint">(optional — shown on your feed)</span></label>
-    <input type="text" id="af-share-note" placeholder="Add a caption for your followers..." style="font-size:16px">
-  </div>
-
-    <button class="btn btn-cyan" id="afLookupBtn" style="width:100%;padding:16px;font-size:0.8rem;margin-top:20px">
-      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      LOOK UP FLIGHT
-    </button>
-
-    <button class="btn btn-ghost" id="afManualBtn" style="width:100%;padding:14px;font-size:0.78rem;margin-top:20px">
-      ENTER MANUALLY
-    </button>
-
+    <button class="btn btn-cyan af-primary" id="afLookupBtn" type="button">Continue</button>
+    <button class="af-link" id="afManualBtn" type="button">Skip to the full form</button>
   </div>
 
   <!-- Step 2: Full Form -->
@@ -1462,7 +2140,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <div id="af-step1-summary" style="display:none;margin-top:16px"></div>
 
     <div id="af-step2-photo-option" style="display:none;margin:16px 0 0">
-      <div id="af-step2-add-photo" onclick="showAddFlightStep1()" style="border:2px dashed rgba(255,107,107,0.3);border-radius:var(--r-md);padding:12px;text-align:center;cursor:pointer;font-family:var(--font-mono);font-size:0.68rem;color:var(--coral)">📷 Add a Photo (optional)</div>
+      <div id="af-step2-add-photo" onclick="showAddFlightStep1()" style="border:2px dashed rgba(255,107,107,0.3);border-radius:var(--r-md);padding:12px;text-align:center;cursor:pointer;font-family:var(--font-mono);font-size:0.68rem;color:var(--coral)">📷 Add a photo (optional)</div>
     </div>
 
     <!-- Success banner -->
@@ -1565,7 +2243,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
   <div id="afSaveBar">
     <button class="btn btn-cyan" id="afSaveBtn" style="width:100%;padding:16px;font-size:0.82rem;font-weight:700">
       <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-      SAVE FLIGHT
+      Save flight
     </button>
   </div>
 
@@ -1592,7 +2270,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
 <div class="loading-screen" id="loadingScreen">
   <div class="loading-title">Flight<span>Deck</span></div>
   <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
-  <div class="loading-msg" id="loadingMsg">CONNECTING TO DATABASE...</div>
+  <div class="loading-msg" id="loadingMsg">Connecting to database...</div>
 </div>
 
 <!-- MY LOG SCREEN — app content lives here permanently -->
@@ -1601,14 +2279,14 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
 <!-- Sync Status -->
 <div class="sync-status" id="syncStatus">
   <div class="sync-dot"></div>
-  <span id="syncText">CONNECTING</span>
+  <span id="syncText">Connecting</span>
 </div>
 
 <header class="site-header">
   <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px">
     <div class="header-title">
       <h1>Flight<span>Deck</span></h1>
-      <p id="headerSub">YOUR PERSONAL AVIATION LOGBOOK</p>    </div>
+      <p id="headerSub">Your personal aviation logbook</p>    </div>
     <button onclick="openHelp()" title="How to use FlightDeck" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.85);color:var(--ink-mid);font-family:var(--font-display);font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;box-shadow:0 2px 8px var(--accent-tint)" onmouseover="this.style.background='var(--accent-tint)';this.style.color='var(--coral)'" onmouseout="this.style.background='rgba(255,255,255,0.6)';this.style.color='var(--ink-mid)'">?</button>
   </div>
   <div class="header-stats" id="headerStats"></div>
@@ -1620,6 +2298,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div> Airport</div>
     <div class="legend-item"><div class="legend-dot" style="background:var(--accent-line)"></div> Route</div>
   </div>
+  <button type="button" class="fd-globe-btn" id="mapGlobeBtn" onclick="openGlobe(flightData,{own:true})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>3D globe</button>
   <button onclick="expandMap()" id="mapExpandBtn" title="Full screen map" style="position:absolute;bottom:14px;left:14px;z-index:1001;background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.9);border-radius:var(--r-pill);padding:6px 14px;font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-mid);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s">
     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 3h6m0 0v6m0-6l-7 7M9 21H3m0 0v-6m0 6l7-7"/></svg>
     Expand
@@ -1678,7 +2357,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
   <!-- ── DASHBOARD TAB ── -->
   <div class="tab-panel active" id="panelDashboard">
     <div class="log-flight-btn-wrap" style="display:flex;justify-content:flex-end;margin-bottom:14px">
-      <button onclick="openAddFlight()" style="background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none;border-radius:var(--r-pill);padding:12px 24px;font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.08em;cursor:pointer;width:100%;box-shadow:0 4px 16px var(--accent-glow);display:flex;align-items:center;justify-content:center;gap:8px"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>LOG A FLIGHT</button>
+      <button onclick="openAddFlight()" style="background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none;border-radius:var(--r-pill);padding:12px 24px;font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:0.08em;cursor:pointer;width:100%;box-shadow:0 4px 16px var(--accent-glow);display:flex;align-items:center;justify-content:center;gap:8px"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Log a flight</button>
     </div>
     <div class="stats-grid" id="statsGrid"></div>
     <div class="airline-section">
@@ -1725,7 +2404,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
           <input type="text" id="searchInput" placeholder="Search flights, airports, airlines, aircraft&#x2026;">
         </div>
         <div class="search-count">Showing <span id="countShown">0</span> / <span id="countTotal">0</span></div>
-        <button class="btn btn-ghost admin-only" id="exportBtn" style="background:var(--muted);color:var(--text-dim)"><svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>EXPORT</button>
+        <button class="btn btn-ghost admin-only" id="exportBtn" style="background:var(--muted);color:var(--text-dim)"><svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
       </div>
       <div class="date-chips">
         <button class="date-chip" id="chip-month" onclick="setDateChip('month',this)">This Month</button>
@@ -1741,7 +2420,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     </div>
 
     <div>
-      <div class="section-title">COMPLETE FLIGHT LOG</div>
+      <div class="section-title">Complete flight log</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1760,7 +2439,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
           </thead>
           <tbody id="flightBody"></tbody>
         </table>
-        <div class="no-results" id="noResults" style="display:none">NO FLIGHTS MATCH YOUR SEARCH</div>
+        <div class="no-results" id="noResults" style="display:none">No flights match your search</div>
       </div>
     </div>
   </div><!-- end panelFlights -->
@@ -1768,35 +2447,35 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
   <!-- ── TRENDS TAB ── -->
   <div class="tab-panel" id="panelTrends">
     <div class="trend-section">
-      <div class="section-title">FLIGHTS PER MONTH</div>
+      <div class="section-title">Flights per month</div>
       <div class="chart-wrap"><div class="bar-chart" id="chartMonthly"></div></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">MILES FLOWN OVER TIME</div>
+      <div class="section-title">Miles flown over time</div>
       <div class="chart-wrap"><div class="line-chart" id="chartMiles"><svg id="svgMiles"></svg></div></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">AIRLINE LOYALTY</div>
+      <div class="section-title">Airline loyalty</div>
       <div class="chart-wrap"><div class="donut-wrap"><svg class="donut-svg" id="svgDonut" width="140" height="140" viewBox="0 0 140 140"></svg><div class="donut-legend" id="donutLegend"></div></div></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">BUSIEST TRAVEL MONTHS</div>
+      <div class="section-title">Busiest travel months</div>
       <div class="chart-wrap"><div class="heatmap" id="heatmap"></div></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">YEAR-OVER-YEAR</div>
+      <div class="section-title">Year-over-year</div>
       <div class="yoy-grid" id="yoyGrid"></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">LONGEST FLIGHTS</div>
+      <div class="section-title">Longest flights</div>
       <div class="leaderboard" id="lbLongest"></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">SHORTEST FLIGHTS</div>
+      <div class="section-title">Shortest flights</div>
       <div class="leaderboard" id="lbShortest"></div>
     </div>
     <div class="trend-section">
-      <div class="section-title">MOST VISITED AIRPORTS</div>
+      <div class="section-title">Most visited airports</div>
       <div class="leaderboard" id="lbAirports"></div>
     </div>
   </div><!-- end panelTrends -->
@@ -1826,9 +2505,9 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
         <div style="display:flex;gap:10px;margin-top:20px">
           <button class="btn btn-cyan" id="modalLookupBtn" style="flex:1">
             <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            LOOK UP FLIGHT
+            Look up flight
           </button>
-          <button class="btn btn-ghost" id="modalManualBtn">ENTER MANUALLY</button>
+          <button class="btn btn-ghost" id="modalManualBtn">Enter manually</button>
         </div>
       </div>
 
@@ -1858,7 +2537,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
           </div>
           <div class="photo-upload-area full" id="f-photo-area">
             <input type="file" id="f-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('f',this.files[0])">
-            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a Photo <span style="opacity:0.6">(optional)</span></label>
+            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo <span style="opacity:0.6">(optional)</span></label>
           </div>
           <div class="share-toggle-row full">
             <div>
@@ -1890,11 +2569,11 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <button class="btn btn-ghost" id="modalBackBtn">← Back</button>
       <button class="btn btn-danger" id="modalDeleteBtn" style="display:none">
         <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-        DELETE
+        Delete
       </button>
       <button class="btn btn-cyan" id="modalSubmitBtn">
         <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-        SAVE FLIGHT
+        Save flight
       </button>
     </div>
   </div>
@@ -1923,9 +2602,9 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
         <button class="btn btn-cyan" id="sheetLookupBtn">
           <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          LOOK UP FLIGHT
+          Look up flight
         </button>
-        <button class="btn btn-ghost" id="sheetManualBtn">ENTER MANUALLY</button>
+        <button class="btn btn-ghost" id="sheetManualBtn">Enter manually</button>
       </div>
     </div>
 
@@ -1955,7 +2634,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
         </div>
         <div class="photo-upload-area full" id="sf-photo-area">
           <input type="file" id="sf-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('sf',this.files[0])">
-          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a Photo <span style="opacity:0.6">(optional)</span></label>
+          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo <span style="opacity:0.6">(optional)</span></label>
         </div>
         <div class="share-toggle-row full">
           <div>
@@ -1988,11 +2667,11 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <button class="btn btn-ghost" id="sheetCancelBtn">Cancel</button>
     <button class="btn btn-cyan" id="sheetSubmitBtn" style="display:none">
       <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-      SAVE FLIGHT
+      Save flight
     </button>
     <button class="btn btn-danger" id="sheetDeleteBtn" style="display:none">
       <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-      DELETE
+      Delete
     </button>
   </div>
 </div>
@@ -2004,7 +2683,7 @@ body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
     <p id="confirmMsg">This will remove this flight from your log.</p>
     <div class="confirm-actions">
       <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
-      <button class="btn btn-danger" id="confirmDeleteBtn">DELETE</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
     </div>
   </div>
 </div>
@@ -2358,6 +3037,7 @@ function renderStats(data){
     (hasDistance&&shortest.km<Infinity?'<div class="stat-card"><div class="stat-label">Shortest Flight</div><div class="stat-value violet" style="font-size:1.4rem">'+shortest.dep+' &rarr; '+shortest.arr+'</div><div class="stat-sub">'+Math.round(shortest.km*0.621371)+' mi &middot; '+fmtH(shortest.h)+'</div></div>':'')+
     (hasMfr?'<div class="stat-card"><div class="stat-label">Top Manufacturer</div><div class="stat-value cyan">'+topMfrPct+'%</div><div class="stat-sub">'+topMfr[0]+'</div></div>':'')+
     (hasDistance&&data.length>0?'<div class="stat-card"><div class="stat-label">Avg Flight</div><div class="stat-value violet">'+Math.round(km*0.621371/data.length).toLocaleString()+'</div><div class="stat-sub">miles per flight</div></div>':'');
+  fdWireStatCards();
 }
 
 function renderAirlineBars(data){
@@ -2579,7 +3259,7 @@ async function lookupFlight(fnInput, dateInput, depInput, arrInput, prefix, erro
   if(!dep||!arr){document.getElementById(errorId).textContent='Please enter departure and arrival airports';return;}
 
   var btn=document.getElementById(prefix==='f-'?'modalLookupBtn':'sheetLookupBtn');
-  btn.textContent='LOOKING UP...';btn.disabled=true;
+  btn.textContent='Looking up...';btn.disabled=true;
   document.getElementById(errorId).textContent='';
 
   try{
@@ -2618,7 +3298,7 @@ async function lookupFlight(fnInput, dateInput, depInput, arrInput, prefix, erro
   } catch(err){
     document.getElementById(errorId).textContent='Lookup failed — check connection';
   } finally{
-    btn.textContent='LOOK UP FLIGHT';btn.disabled=false;
+    btn.textContent='Look up flight';btn.disabled=false;
   }
 }
 
@@ -2745,13 +3425,13 @@ document.getElementById('af-arr').addEventListener('blur',async function(){
   }
 });
 document.getElementById('afSaveBtn').addEventListener('click',async function(){
-  if(pendingCrop.af){showToast('Tap "Use Photo ✓" or "Remove" to confirm your photo first',true);return;}
+  if(pendingCrop.af){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var fn=document.getElementById('af-fn').value.trim();
   var date=document.getElementById('af-date').value.trim();
   if(!fn||!date){showToast('Flight number and date are required',true);return;}
   var btn=this;
   var originalText=btn.innerHTML;
-  btn.textContent='SAVING...';btn.disabled=true;
+  btn.textContent='Saving...';btn.disabled=true;
   try{
     var flightObj=buildFlightObj('af-');
     flightObj.user_id=currentUser.id;
@@ -2762,7 +3442,7 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
     if(insertRes.error) throw insertRes.error;
     var savedFlight=insertRes.data[0];
     if(hasPendingPhoto){
-      btn.textContent='UPLOADING PHOTO...';
+      btn.textContent='Uploading photo...';
       var afPhotoResult=await uploadFlightPhoto('af',savedFlight.id,currentUser.id);
       if(afPhotoResult){savedFlight.image_url=afPhotoResult.imageUrl;savedFlight.thumb_url=afPhotoResult.thumbUrl;savedFlight.has_image=true;}
     }
@@ -2798,6 +3478,7 @@ function resetAddFlightScreen(){
   document.getElementById('af-arr-search').value='';
   document.getElementById('af-dep-suggestions').style.display='none';
   document.getElementById('af-arr-suggestions').style.display='none';
+  if(typeof afResetRouteFirst==='function')setTimeout(afResetRouteFirst,0);
   // Form fields
   document.getElementById('af-date').value='';
   document.getElementById('af-fn').value='';
@@ -2903,26 +3584,31 @@ function showAddFlightStep2(){
 async function lookupFlightSimple(fnInputId,dateInputId,prefix,errorId,successBannerId,onSuccess){
   var fn=document.getElementById(fnInputId).value.trim().toUpperCase();
   var date=document.getElementById(dateInputId).value;
-  if(!fn||!date){document.getElementById(errorId).textContent='Please enter a flight number and date';return;}
+  if(prefix==='af-'){
+    var _dep=(document.getElementById('af-dep-search').value||'').trim(),_arr=(document.getElementById('af-arr-search').value||'').trim();
+    if(_dep.length<3||_arr.length<3){document.getElementById(errorId).textContent='Enter where you flew from and to';return;}
+    if(_dep===_arr){document.getElementById(errorId).textContent='From and To are the same airport';return;}
+    if(!date){document.getElementById(errorId).textContent='Pick the date you flew';return;}
+  } else if(!fn||!date){document.getElementById(errorId).textContent='Please enter a flight number and date';return;}
   var btn=document.getElementById('afLookupBtn');
-  btn.textContent='LOOKING UP...';btn.disabled=true;
+  btn.textContent=prefix==='af-'?'One moment…':'Looking up...';btn.disabled=true;
   document.getElementById(errorId).textContent='';
   try{
     var airlineName='';
-    var airlineCode=fn.match(/^([A-Z]{2})/);
+    var airlineCode=fn.replace(/\s/g,'').match(/^([A-Z0-9]{2})/);
     if(airlineCode){
       var airlineRes=await sb.from('airlines_db').select('name').eq('iata',airlineCode[1]).single();
       if(airlineRes.data) airlineName=airlineRes.data.name;
     }
     document.getElementById(prefix+'date').value=formatDateForDisplay(date);
-    document.getElementById(prefix+'fn').value=fn;
+    if(fn) document.getElementById(prefix+'fn').value=fn;
     if(airlineName) document.getElementById(prefix+'airline').value=airlineName;
-    document.getElementById(successBannerId).style.display='block';
+    var _sb=document.getElementById(successBannerId);if(_sb&&fn)_sb.style.display='block';
     onSuccess();
   }catch(err){
     document.getElementById(errorId).textContent='Lookup failed — check connection';
   }finally{
-    btn.textContent='LOOK UP FLIGHT';btn.disabled=false;
+    btn.textContent=prefix==='af-'?'Continue':'Look up flight';btn.disabled=false;
   }
 }
 function openSheet(){
@@ -2996,13 +3682,13 @@ document.getElementById('sf-arr').addEventListener('blur',function(){
 document.getElementById('sf-fn-lookup').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('sheetLookupBtn').click();});
 
 document.getElementById('sheetSubmitBtn').addEventListener('click',async function(){
-  if(pendingCrop.sf){showToast('Tap "Use Photo ✓" or "Remove" to confirm your photo first',true);return;}
+  if(pendingCrop.sf){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var ok=true;
   ['sf-date','sf-fn'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
   if(!ok){showToast('Please fill in date and flight number',true);return;}
   var flightObj=buildFlightObj('sf-');
   var hasPendingPhoto=!!(pendingPhotos.sf&&pendingPhotos.sf.blob);
-  setSyncStatus('syncing','SAVING...');
+  setSyncStatus('syncing','Saving...');
   if(editingSheetFlightId){
     var saveBtn=document.getElementById('sheetSubmitBtn');
     if(hasPendingPhoto&&saveBtn) saveBtn.textContent='Saving... uploading photo';
@@ -3098,7 +3784,7 @@ function clearFormFields(prefix, fieldIds, selectIds, otherWraps){
 }
 
 document.getElementById('modalSubmitBtn').addEventListener('click',async function(){
-  if(pendingCrop.f){showToast('Tap "Use Photo ✓" or "Remove" to confirm your photo first',true);return;}
+  if(pendingCrop.f){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var ok=true;
   ['f-date','f-fn'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
   if(!ok){showToast('Please fill in date and flight number',true);return;}
@@ -3110,7 +3796,7 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
     document.querySelectorAll('.field input.err,.field select.err').forEach(function(el){el.classList.remove('err');});
   }
 
-  setSyncStatus('syncing','SAVING...');
+  setSyncStatus('syncing','Saving...');
   var saveBtn=document.getElementById('modalSubmitBtn');
 
   if(editingFlightId){
@@ -3198,7 +3884,7 @@ function openEdit(id){
 
   // Change modal title and button
   document.getElementById('modalTitleText').innerHTML='Edit <span>Flight</span>';
-  document.getElementById('modalSubmitBtn').innerHTML='<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> SAVE CHANGES';
+  document.getElementById('modalSubmitBtn').innerHTML='<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save changes';
   document.getElementById('modalDeleteBtn').style.display='inline-flex';
 
   // Show screen 2 directly (skip lookup)
@@ -3259,7 +3945,7 @@ function openSheetEdit(id){
 
   // Change sheet title and button to edit mode
   document.getElementById('sheetTitleText').innerHTML='Edit <span>Flight</span>';
-  document.getElementById('sheetSubmitBtn').innerHTML='<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> SAVE CHANGES';
+  document.getElementById('sheetSubmitBtn').innerHTML='<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save changes';
   document.getElementById('sheetDeleteBtn').style.display='inline-flex';
   document.getElementById('sheetBackBtn').style.display='none';
   document.getElementById('sLookupSuccessBanner').style.display='none';
@@ -3296,7 +3982,7 @@ document.getElementById('confirmDeleteBtn').addEventListener('click',async funct
   if(pendingDeleteId===null)return;
   var fn=flightData.find(function(f){return String(f.id)===String(pendingDeleteId);});
   var fnName=fn?fn.fn:'flight';
-  setSyncStatus('syncing','DELETING...');
+  setSyncStatus('syncing','Deleting...');
   var res=await sb.from('flights').delete().eq('id',parseInt(pendingDeleteId)).select('id');
   if(res.error){
     showToast('Could not delete flight: '+res.error.message,true);
@@ -3643,7 +4329,7 @@ function switchAuthTab(mode){
   document.getElementById('authTabSignup').style.background=isLogin?'transparent':grad;
   document.getElementById('authTabSignup').style.color=isLogin?'var(--ink-mid)':'#fff';
   document.getElementById('authTabSignup').style.fontWeight=isLogin?'400':'700';
-  document.getElementById('pwSubmit').textContent=isLogin?'LOG IN':'CREATE ACCOUNT';
+  document.getElementById('pwSubmit').textContent=isLogin?'Log in':'Create account';
   document.getElementById('authNameWrap').style.display=isLogin?'none':'block';
   document.getElementById('authEmail').placeholder=isLogin?'Username/Email':'Email';
   document.getElementById('forgotWrap').style.display=isLogin?'block':'none';
@@ -3670,9 +4356,9 @@ async function submitForgotPassword(){
     return;
   }
   var btn=document.getElementById('forgotSubmitBtn');
-  btn.textContent='SENDING…';btn.disabled=true;
+  btn.textContent='Sending…';btn.disabled=true;
   var res=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split('#')[0]});
-  btn.textContent='SEND RESET LINK';btn.disabled=false;
+  btn.textContent='Send reset link';btn.disabled=false;
   if(res.error){
     msgEl.style.color='var(--red,#ef4444)';
     msgEl.textContent=res.error.message;
@@ -3707,9 +4393,9 @@ async function handleSetNewPassword(){
     return;
   }
   var btn=document.getElementById('setPasswordBtn');
-  btn.textContent='SAVING…';btn.disabled=true;
+  btn.textContent='Saving…';btn.disabled=true;
   var res=await sb.auth.updateUser({password:newPass});
-  btn.textContent='SET NEW PASSWORD';btn.disabled=false;
+  btn.textContent='Set new password';btn.disabled=false;
   if(res.error){
     msgEl.style.color='var(--red,#ef4444)';
     msgEl.textContent=res.error.message;
@@ -3785,7 +4471,7 @@ async function handleLogout(){
   document.getElementById('authEmail').value='';
   document.getElementById('authPassword').value='';
   document.getElementById('pwError').textContent='';
-  document.getElementById('pwSubmit').textContent='LOG IN';
+  document.getElementById('pwSubmit').textContent='Log in';
   document.getElementById('pwSubmit').disabled=false;
   switchAuthTab('login');
 
@@ -3912,7 +4598,7 @@ sb.auth.onAuthStateChange(function(event,session){
   if(session.data&&session.data.session&&session.data.session.user){
     currentUser=session.data.session.user;
     var displayName=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:currentUser.email.split('@')[0];
-    document.getElementById('headerSub').textContent=displayName.toUpperCase()+"'S FLIGHT LOG";
+    document.getElementById('headerSub').textContent=displayName+"'s flight log";
     hideAuthScreen();
     init();
     await checkProfileSetup();
@@ -3960,21 +4646,21 @@ document.getElementById('exportBtn').addEventListener('click',function(){
 
 // ── INIT: Load from Supabase ──────────────────────────────────────────
 async function init(){
-  setLoading(20,'CONNECTING TO DATABASE...');
+  setLoading(20,'Connecting to database...');
   setSyncStatus('syncing','CONNECTING');
   try{
-    setLoading(50,'LOADING YOUR FLIGHTS...');
+    setLoading(50,'Loading your flights...');
     var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:false});
     if(res.error) throw res.error;
     flightData=res.data;
-    setLoading(100,'READY!');
+    setLoading(100,'Ready!');
     setSyncStatus('connected','SYNCED');
     setTimeout(function(){
       hideLoading();
       renderAll();
     },400);
   } catch(err){
-    setLoading(100,'CONNECTION ERROR');
+    setLoading(100,'Connection error');
     setSyncStatus('error','ERROR');
     document.getElementById('loadingMsg').style.color='var(--red)';
     setTimeout(function(){hideLoading();},1000);
@@ -4229,12 +4915,12 @@ async function saveProfile(){
   var bio=document.getElementById('setupBio').value.trim();
   if(!username){document.getElementById('setupError').textContent='Username is required';return;}
   if(username.length<3){document.getElementById('setupError').textContent='Username must be at least 3 characters';return;}
-  if(saveBtn){saveBtn.textContent='SAVING...';saveBtn.disabled=true;}
+  if(saveBtn){saveBtn.textContent='Saving...';saveBtn.disabled=true;}
   // Check for duplicate username (excluding current user)
   var dupCheck=await sb.from('profiles').select('id').eq('username',username).neq('id',currentUser.id);
   if(dupCheck.data&&dupCheck.data.length>0){
     document.getElementById('setupError').textContent='Username already taken';
-    if(saveBtn){saveBtn.textContent='SAVE PROFILE';saveBtn.disabled=false;}
+    if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
     return;
   }
   var name=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:username;
@@ -4253,24 +4939,24 @@ async function saveProfile(){
     email:currentUser.email
   };
   if(pendingAvatarBlob){
-    if(saveBtn) saveBtn.textContent='UPLOADING PHOTO...';
+    if(saveBtn) saveBtn.textContent='Uploading photo...';
     var avatarUrl=await uploadAvatarPhoto(currentUser.id);
     if(avatarUrl){
       profileUpsertData.avatar_url=avatarUrl;
     } else {
-      if(saveBtn){saveBtn.textContent='SAVE PROFILE';saveBtn.disabled=false;}
+      if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
       showToast('Photo upload failed — check your connection and try again',true);
       return;
     }
     pendingAvatarBlob=null;
-    if(saveBtn) saveBtn.textContent='SAVING...';
+    if(saveBtn) saveBtn.textContent='Saving...';
   }
   // Upsert and retrieve updated row in one call
   var res=await sb.from('profiles').upsert(profileUpsertData).select(PROFILE_COLS).single();
   if(res.error){
     if(res.error.message.includes('unique')){document.getElementById('setupError').textContent='Username already taken';}
     else{document.getElementById('setupError').textContent=res.error.message;}
-    if(saveBtn){saveBtn.textContent='SAVE PROFILE';saveBtn.disabled=false;}
+    if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
     return;
   }
   if(res.data) currentProfile=res.data;
@@ -4876,10 +5562,10 @@ async function loadProfile(userId){
   // Aviation identity fields
   var aviationFields='';
   if(profile.home_airport||profile.fav_plane||profile.fav_airline){
-    aviationFields='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">'+
-      (profile.home_airport?'<div style="background:var(--accent-tint);border:1px solid var(--accent-glow);border-radius:var(--r-pill);padding:5px 12px;font-family:var(--font-mono);font-size:0.65rem;color:var(--coral)">🏠 '+profile.home_airport+'</div>':'')+
-      (profile.fav_plane?'<div style="background:rgba(196,77,255,0.08);border:1px solid rgba(196,77,255,0.2);border-radius:var(--r-pill);padding:5px 12px;font-family:var(--font-mono);font-size:0.65rem;color:var(--violet)">✈ '+profile.fav_plane+'</div>':'')+
-      (profile.fav_airline?'<div style="background:var(--accent-tint);border:1px solid var(--accent-glow);border-radius:var(--r-pill);padding:5px 12px;font-family:var(--font-mono);font-size:0.65rem;color:var(--coral)">🛫 '+profile.fav_airline+'</div>':'')+
+    aviationFields='<div class="profile-chips">'+
+      (profile.home_airport?'<span class="profile-chip">Home '+escHtmlFD(profile.home_airport)+'</span>':'')+
+      (profile.fav_plane?'<span class="profile-chip">Loves the '+escHtmlFD(profile.fav_plane)+'</span>':'')+
+      (profile.fav_airline?'<span class="profile-chip">'+escHtmlFD(profile.fav_airline)+'</span>':'')+
     '</div>';
   }
 
@@ -4888,7 +5574,7 @@ async function loadProfile(userId){
 
   document.getElementById('profileContent').innerHTML=
     '<div class="profile-header">'+
-      renderAvatar(profile,72,'margin-bottom:12px;border:3px solid rgba(255,255,255,0.9);box-shadow:0 4px 16px rgba(0,0,0,0.1);')+
+      '<div class="profile-avatar-ring">'+renderAvatar(profile,84,'')+'</div>'+
       '<div class="profile-display-name">'+name+'</div>'+
       '<div class="profile-username">@'+(profile.username||'user')+'</div>'+
       (profile.bio?'<div class="profile-bio">'+profile.bio+'</div>':'')+
@@ -4906,12 +5592,12 @@ async function loadProfile(userId){
         else if(theyFollowMe){btnClass='follow-btn not-following';btnText='Follow Back';}
         else{btnClass='follow-btn not-following';btnText='Follow';}
         return '<button class="'+btnClass+'" onclick="toggleFollow(\''+userId+'\',this)">'+btnText+'</button>';
-      })():'')+
+      })():'<div class="profile-actions"><button type="button" onclick="showEditProfile()">Edit profile</button><button type="button" onclick="shareMyProfile()">Share profile</button></div>')+
     '</div>'+
     (canViewContent?
-      '<div id="profileMap" style="height:260px;width:100%;border-radius:var(--r-lg);overflow:hidden;margin:0 0 0 0"></div>'+
-      '<div id="profileFlightGrid" style="padding:0 2px">'+
-        '<div style="padding:14px 16px 10px;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light)">FLIGHTS</div>'+
+      '<div class="profile-seg" role="tablist"><button type="button" role="tab" class="active" onclick="profileSeg(\'grid\',this)">Flights</button><button type="button" role="tab" onclick="profileSeg(\'map\',this)">Map</button></div>'+
+      '<div id="profileMapWrap" style="display:none;padding:0 16px"><div style="position:relative"><div id="profileMap" style="height:340px;width:100%;border-radius:18px;overflow:hidden"></div><button type="button" class="fd-globe-btn" onclick="openProfileGlobe()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>3D globe</button></div></div>'+
+      '<div id="profileFlightGrid" style="padding:0 16px">'+
         '<div id="profileGridContainer" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px"></div>'+
         '<div id="profileGridLoader" style="display:none;text-align:center;padding:20px;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">Loading...</div>'+
         '<div id="profileGridEmpty" style="display:none;padding:30px 20px;text-align:center;font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-light)">No flights logged yet</div>'+
@@ -4928,9 +5614,444 @@ async function loadProfile(userId){
     } else {
       mapFlights=(publicFlightsRes.data||[]).filter(function(f){return f.visibility!=='private';});
     }
+    window._profileMapFlights=mapFlights;window._profileMapOwn=isOwn;window._profileMapWho=(profileRes.data&&profileRes.data.username)?'@'+profileRes.data.username:'';
     setTimeout(function(){renderProfileMap(mapFlights);},80);
     loadProfileGrid(userId,isOwn);
   }
+}
+
+
+
+// ── FROSTED: tappable dashboard stats + reusable bottom sheet ─────────
+var FD_STAT_KINDS={'Total Flights':'flights','Total Distance':'distance','Total Time':'time','Unique Airports':'airports','Aircraft Types':'aircraft','Longest Flight':'longest','Shortest Flight':'shortest','Top Manufacturer':'mfr','Avg Flight':'distance'};
+function fdWireStatCards(){
+  document.querySelectorAll('#statsGrid .stat-card').forEach(function(card){
+    var lbl=card.querySelector('.stat-label');var kind=lbl&&FD_STAT_KINDS[lbl.textContent.trim()];
+    if(!kind)return;
+    card.setAttribute('role','button');card.setAttribute('tabindex','0');card.classList.add('fd-tappable');
+    card.setAttribute('aria-label',lbl.textContent.trim()+': show details');
+    card.onclick=function(){openStatDetail(kind);};
+    card.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openStatDetail(kind);}};
+  });
+}
+function fdEnsureSheet(){
+  var ov=document.getElementById('fdSheetOverlay');
+  if(ov)return ov;
+  ov=document.createElement('div');ov.id='fdSheetOverlay';ov.className='fd-sheet-overlay';
+  ov.innerHTML='<div class="fd-sheet" id="fdSheet" role="dialog" aria-modal="true" aria-labelledby="fdSheetTitle"><div class="fd-sheet-grab"></div><div class="fd-sheet-head"><h2 id="fdSheetTitle"></h2><button type="button" class="fd-sheet-done" onclick="closeFdSheet()">Done</button></div><div class="fd-sheet-body" id="fdSheetBody"></div></div>';
+  ov.addEventListener('click',function(e){if(e.target===ov)closeFdSheet();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeFdSheet();});
+  document.body.appendChild(ov);return ov;
+}
+function openFdSheet(title,html){
+  var ov=fdEnsureSheet();
+  document.getElementById('fdSheetTitle').textContent=title;
+  document.getElementById('fdSheetBody').innerHTML=html;
+  document.getElementById('fdSheetBody').scrollTop=0;
+  ov.style.display='block';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('open');});});
+  document.body.style.overflow='hidden';
+}
+function closeFdSheet(){
+  var ov=document.getElementById('fdSheetOverlay');if(!ov)return;
+  ov.classList.remove('open');document.body.style.overflow='';
+  setTimeout(function(){if(!ov.classList.contains('open'))ov.style.display='none';},320);
+}
+function fdYearOf(f){var d=parseFlightDate(f.date);return isNaN(d.getTime())?null:d.getFullYear();}
+function fdMi(km){return Math.round((km||0)*0.621371);}
+function fdBars(map,fmt){
+  var years=Object.keys(map).sort();if(!years.length)return '';
+  years=years.slice(-6);
+  var mx=Math.max.apply(null,years.map(function(y){return map[y];}))||1;
+  return '<div class="fd-card"><div class="fd-card-label">By year</div><div class="fd-bars">'+years.map(function(y){
+    var v=map[y];var h=Math.max(4,Math.round(v/mx*110));
+    return '<div class="fd-bar-col"><span class="fd-bar-val">'+fmt(v)+'</span><div class="fd-bar" style="height:'+h+'px"></div><span class="fd-bar-lbl">'+y+'</span></div>';
+  }).join('')+'</div></div>';
+}
+function fdRows(title,rows){
+  if(!rows.length)return '';
+  return '<div class="fd-card-label fd-rows-title">'+escHtmlFD(title)+'</div><div class="fd-card fd-list">'+rows.map(function(r){
+    var inner='<span class="fd-row-l">'+escHtmlFD(r[0])+'</span><span class="fd-row-r">'+escHtmlFD(r[1])+'</span>';
+    return r[2]!=null?'<button type="button" class="fd-row" onclick="closeFdSheet();setTimeout(function(){openFlightDetail(\''+r[2]+'\')},250)">'+inner+'<svg width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>':'<div class="fd-row">'+inner+'</div>';
+  }).join('')+'</div>';
+}
+function fdTop(data,keyFn,n){
+  var c={};data.forEach(function(f){var k=keyFn(f);if(k)c[k]=(c[k]||0)+1;});
+  return Object.entries(c).sort(function(a,b){return b[1]-a[1];}).slice(0,n||5);
+}
+function openStatDetail(kind){
+  var data=flightData||[];if(!data.length)return;
+  var byYear=function(fn){var m={};data.forEach(function(f){var y=fdYearOf(f);if(y==null)return;m[y]=(m[y]||0)+fn(f);});return m;};
+  var totalKm=data.reduce(function(a,f){return a+(f.km||0);},0),totalH=data.reduce(function(a,f){return a+(f.h||0);},0);
+  var thisYear=new Date().getFullYear();
+  var route=function(f){return f.dep&&f.arr?f.dep+' → '+f.arr:null;};
+  var title,big,sub,body='';
+  if(kind==='flights'){
+    var ty=data.filter(function(f){return fdYearOf(f)===thisYear;}).length;
+    title='Flights';big=data.length.toLocaleString();sub=ty+' this year';
+    body=fdBars(byYear(function(){return 1;}),function(v){return v;})+
+      fdRows('Most flown routes',fdTop(data,route).map(function(e){return [e[0],e[1]+'×'];}))+
+      fdRows('Top airlines',fdTop(data,function(f){return f.airline&&f.airline!=='Unknown'?f.airline:null;}).map(function(e){return [e[0],e[1]+' flights'];}));
+  } else if(kind==='distance'){
+    title='Miles flown';big=fdMi(totalKm).toLocaleString();sub=(totalKm/40075).toFixed(1)+'× around the Earth · '+fdMi(totalKm/data.length).toLocaleString()+' mi per flight';
+    body=fdBars(byYear(function(f){return fdMi(f.km);}),function(v){return v>=1000?(v/1000).toFixed(1)+'k':v;})+
+      fdRows('Longest flights',data.slice().sort(function(a,b){return (b.km||0)-(a.km||0);}).slice(0,5).map(function(f){return [route(f)+' · '+f.date,fdMi(f.km).toLocaleString()+' mi',f.id];}));
+  } else if(kind==='time'){
+    title='Time in the air';big=totalH.toFixed(1)+'h';sub=(totalH/24).toFixed(1)+' days · about '+fmtH(totalH/data.length)+' per flight';
+    body=fdBars(byYear(function(f){return f.h||0;}),function(v){return Math.round(v)+'h';})+
+      fdRows('Longest in the air',data.slice().sort(function(a,b){return (b.h||0)-(a.h||0);}).slice(0,5).map(function(f){return [route(f)+' · '+f.date,fmtH(f.h||0),f.id];}));
+  } else if(kind==='airports'){
+    var seen={},newBy={};data.slice().sort(function(a,b){return parseFlightDate(a.date)-parseFlightDate(b.date);}).forEach(function(f){[f.dep,f.arr].forEach(function(c){if(c&&!seen[c]){seen[c]=1;var y=fdYearOf(f);if(y!=null)newBy[y]=(newBy[y]||0)+1;}});});
+    var visits={};data.forEach(function(f){[f.dep,f.arr].forEach(function(c){if(c)visits[c]=(visits[c]||0)+1;});});
+    title='Airports';big=Object.keys(seen).length;sub='Every airport you have flown from or to';
+    body=fdBars(newBy,function(v){return '+'+v;})+
+      fdRows('Most visited',Object.entries(visits).sort(function(a,b){return b[1]-a[1];}).slice(0,6).map(function(e){var ap=typeof AIRPORTS!=='undefined'&&AIRPORTS[e[0]];return [e[0]+(ap&&ap.name?' · '+getAirportCity(e[0]):''),e[1]+' visits'];}));
+  } else if(kind==='aircraft'){
+    var types=fdTop(data,function(f){return (f.ac||f.acs||'').trim()||null;},8);
+    title='Aircraft';big=new Set(data.map(function(f){return (f.acs||'').trim();}).filter(Boolean)).size;sub='different aircraft types';
+    body=fdRows('Most flown aircraft',types.map(function(e){return [e[0],e[1]+' flights'];}))+
+      fdRows('Manufacturers',fdTop(data,function(f){return f.mfr||null;},6).map(function(e){return [e[0],Math.round(e[1]/data.length*100)+'%'];}));
+  } else if(kind==='mfr'){
+    title='Manufacturers';var mf=fdTop(data,function(f){return f.mfr||null;},8);big=mf.length?mf[0][0]:'—';sub=mf.length?Math.round(mf[0][1]/data.length*100)+'% of your flights':'';
+    body=fdRows('Breakdown',mf.map(function(e){return [e[0],e[1]+' flights · '+Math.round(e[1]/data.length*100)+'%'];}));
+  } else if(kind==='longest'||kind==='shortest'){
+    var sorted=data.filter(function(f){return f.km>0;}).sort(function(a,b){return kind==='longest'?b.km-a.km:a.km-b.km;});
+    var f0=sorted[0];if(!f0)return;
+    title=kind==='longest'?'Longest flights':'Shortest flights';big=route(f0);sub=fdMi(f0.km).toLocaleString()+' mi · '+fmtH(f0.h||0)+' · '+f0.date;
+    body=fdRows('Top 8',sorted.slice(0,8).map(function(f){return [route(f)+' · '+(f.airline||''),fdMi(f.km).toLocaleString()+' mi',f.id];}));
+  }
+  openFdSheet(title,'<div class="fd-big">'+escHtmlFD(big)+'</div><div class="fd-sub">'+escHtmlFD(sub)+'</div>'+body);
+}
+
+
+// ── FROSTED: route-first Add Flight helpers ───────────────────────────
+var _afApCache={};
+function afApName(code){
+  var a=code&&AIRPORTS[code];if(a&&a.name)return a.name.split('(')[0].trim();
+  if(!code||code.length<3)return '';
+  if(_afApCache[code]!==undefined)return _afApCache[code];
+  _afApCache[code]='…';
+  sb.from('airports_db').select('iata,name,city,lat,lon').eq('iata',code).maybeSingle().then(function(r){
+    if(r&&r.data){_afApCache[code]=r.data.city||r.data.name||'';if(r.data.lat!=null&&!AIRPORTS[code])AIRPORTS[code]={lat:+r.data.lat,lon:+r.data.lon,name:r.data.name||r.data.city||code};afRouteUpdate();}
+    else{_afApCache[code]=null;afRouteUpdate();}
+  }).catch(function(){});
+  return '…';
+}
+function afClearErr(){var e=document.getElementById('afLookupError');if(e)e.textContent='';}
+function afRouteUpdate(){
+  afClearErr();
+  var dep=(document.getElementById('af-dep-search').value||'').trim(),arr=(document.getElementById('af-arr-search').value||'').trim();
+  var dc=document.getElementById('af-dep-city'),ac=document.getElementById('af-arr-city'),info=document.getElementById('afRouteInfo');
+  if(!dc||!info)return;
+  var dn=afApName(dep),an=afApName(arr);
+  dc.textContent=dep.length>=3?(dn||'Not in our list, that\u2019s OK'):'\u00a0';
+  ac.textContent=arr.length>=3?(an||'Not in our list, that\u2019s OK'):'\u00a0';
+  if(dn==='…')dn='x';if(an==='…')an='x';
+  dc.classList.toggle('af-unknown',dep.length>=3&&!dn);ac.classList.toggle('af-unknown',arr.length>=3&&!an);
+  info.classList.remove('af-ok');
+  if(dep.length<3||arr.length<3){info.textContent='Enter both airports to fill in distance and time';return;}
+  if(dep===arr){info.textContent='From and To are the same airport';return;}
+  var mi=calcDistanceFromAirports(dep,arr);
+  if(!mi){info.textContent='We\u2019ll fill in the distance on the next step if we can';return;}
+  var h=mi/500+0.5,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+  info.classList.add('af-ok');
+  info.innerHTML='<span class="af-ok-dot" aria-hidden="true"></span><span><b>'+Number(mi).toLocaleString()+' mi</b> · about '+hh+'h '+String(mm).padStart(2,'0')+'m</span>';
+}
+function afSwapRoute(){
+  var d=document.getElementById('af-dep-search'),a=document.getElementById('af-arr-search');var t=d.value;d.value=a.value;a.value=t;afRouteUpdate();
+}
+function afIsoDaysAgo(n){var d=new Date();d.setDate(d.getDate()-n);var p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function afPickDay(n){afClearErr();var el=document.getElementById('af-date-lookup');el.value=afIsoDaysAgo(n);afSyncDayChips();}
+function afSyncDayChips(){
+  var v=(document.getElementById('af-date-lookup')||{}).value;
+  document.querySelectorAll('#addFlightStep1 .af-chip').forEach(function(c){var on=v&&v===afIsoDaysAgo(+c.dataset.days);c.classList.toggle('active',!!on);c.setAttribute('aria-pressed',on?'true':'false');});
+}
+var _afAirlineCache={};
+function afFnUpdate(){
+  afClearErr();
+  var el=document.getElementById('af-fn-lookup'),hint=document.getElementById('afAirlineHint');if(!el||!hint)return;
+  var code=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);
+  if(code.length<2){hint.textContent='';return;}
+  if(_afAirlineCache[code]!==undefined){hint.textContent=_afAirlineCache[code];return;}
+  sb.from('airlines_db').select('name').eq('iata',code).maybeSingle().then(function(r){_afAirlineCache[code]=r&&r.data?r.data.name:'';var now=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);if(now===code)hint.textContent=_afAirlineCache[code];}).catch(function(){});
+}
+function afResetRouteFirst(){
+  ['af-dep-city','af-arr-city'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='\u00a0';});
+  var info=document.getElementById('afRouteInfo');if(info){info.classList.remove('af-ok');info.textContent='Enter both airports to fill in distance and time';}
+  var h=document.getElementById('afAirlineHint');if(h)h.textContent='';
+  var err=document.getElementById('afLookupError');if(err)err.textContent='';
+  afSyncDayChips();
+}
+
+// ── 3D GLOBE ──────────────────────────────────────────────────────────
+// Lazy-loads d3-geo + world land shapes the first time it opens.
+var FD_GLOBE_LIBS=['https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js','https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
+var FD_GLOBE_LAND='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
+var _fdGlobeLoad=null,_fdG=null,_fdApCoord={};
+function fdLoadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=false;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+function fdGlobeLibs(){
+  if(_fdGlobeLoad)return _fdGlobeLoad;
+  _fdGlobeLoad=(async function(){
+    if(!window.d3||!window.d3.geoOrthographic){await fdLoadScript(FD_GLOBE_LIBS[0]);await fdLoadScript(FD_GLOBE_LIBS[1]);}
+    if(!window.topojson)await fdLoadScript(FD_GLOBE_LIBS[2]);
+    var topo=await fetch(FD_GLOBE_LAND).then(function(r){if(!r.ok)throw new Error('land');return r.json();});
+    return topojson.feature(topo,topo.objects.land);
+  })();
+  _fdGlobeLoad.catch(function(){_fdGlobeLoad=null;});
+  return _fdGlobeLoad;
+}
+async function fdGlobeCoords(codes){
+  var out={},missing=[];
+  codes.forEach(function(c){
+    if(AIRPORTS[c])out[c]=[+AIRPORTS[c].lon,+AIRPORTS[c].lat];
+    else if(_fdApCoord[c]!==undefined){if(_fdApCoord[c])out[c]=_fdApCoord[c];}
+    else missing.push(c);
+  });
+  if(missing.length){
+    try{
+      var r=await sb.from('airports_db').select('iata,lat,lon').in('iata',missing);
+      missing.forEach(function(c){_fdApCoord[c]=null;});
+      (r.data||[]).forEach(function(a){if(a.lat!=null&&a.lon!=null){_fdApCoord[a.iata]=[+a.lon,+a.lat];out[a.iata]=_fdApCoord[a.iata];}});
+    }catch(e){}
+  }
+  return out;
+}
+function fdGlobeOpen(){var el=document.getElementById('fdGlobe');return !!(el&&el.classList.contains('open'));}
+function fdEnsureGlobe(){
+  var el=document.getElementById('fdGlobe');if(el)return el;
+  el=document.createElement('div');el.id='fdGlobe';el.className='fd-globe';
+  el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Flight globe');
+  el.innerHTML=
+    '<div class="fd-globe-head"><div><h2 class="fd-globe-title">Globe</h2><div class="fd-globe-sub" id="fdGlobeSub">&nbsp;</div></div>'+
+    '<button type="button" class="fd-globe-close" onclick="closeGlobe()" aria-label="Close globe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button></div>'+
+    '<div class="fd-globe-stage" id="fdGlobeStage">'+
+      '<svg id="fdGlobeSvg" aria-hidden="false"><defs>'+
+        '<radialGradient id="fdgOcean" cx="38%" cy="32%" r="75%"><stop offset="0%" class="fdg-o1"/><stop offset="100%" class="fdg-o2"/></radialGradient>'+
+        '<radialGradient id="fdgShade" cx="38%" cy="32%" r="72%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" class="fdg-shade"/></radialGradient>'+
+        '<linearGradient id="fdgRoute" gradientUnits="userSpaceOnUse"><stop offset="0%" class="fdg-r1"/><stop offset="100%" class="fdg-r2"/></linearGradient>'+
+      '</defs>'+
+      '<circle class="fdg-glow" id="fdgGlow"/><path class="fdg-sphere" id="fdgSphere"/><path class="fdg-grat" id="fdgGrat"/><path class="fdg-land" id="fdgLand"/><path class="fdg-shade-p" id="fdgShadeP"/>'+
+      '<g id="fdgRoutes"></g><g id="fdgAps"></g><g id="fdgLabels"></g></svg>'+
+      '<div class="fd-globe-msg" id="fdGlobeMsg">Loading globe…</div>'+
+    '</div>'+
+    '<div class="fd-globe-hint" id="fdGlobeHint">Drag to spin · Pinch to zoom · Tap a route</div>';
+  document.body.appendChild(el);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&fdGlobeOpen()){var sh=document.getElementById('fdSheetOverlay');if(sh&&sh.classList.contains('open'))return;var fdo=document.getElementById('flightDetailOverlay');if(fdo&&fdo.style.display!=='none'&&fdo.style.display!=='')return;closeGlobe();}
+  });
+  return el;
+}
+async function openGlobe(flights,opts){
+  opts=opts||{};
+  flights=(flights||flightData||[]).filter(function(f){return f&&f.dep&&f.arr;});
+  var el=fdEnsureGlobe();
+  el.style.display='flex';requestAnimationFrame(function(){el.classList.add('open');});
+  document.body.classList.add('fd-globe-lock');
+  var msg=document.getElementById('fdGlobeMsg');msg.style.display='';msg.textContent='Loading globe…';
+  document.getElementById('fdGlobeSub').textContent=opts.who?opts.who:'\u00a0';
+  try{
+    var land=await fdGlobeLibs();
+    var codes={};flights.forEach(function(f){codes[f.dep]=1;codes[f.arr]=1;});
+    var coords=await fdGlobeCoords(Object.keys(codes));
+    if(!fdGlobeOpen())return;
+    fdGlobeSetup(land,flights,coords,opts);
+  }catch(e){
+    msg.textContent='Couldn\u2019t load the globe. Check your connection and try again.';
+  }
+}
+function closeGlobe(){
+  var el=document.getElementById('fdGlobe');if(!el)return;
+  el.classList.remove('open');document.body.classList.remove('fd-globe-lock');
+  if(_fdG){_fdG.running=false;_fdG.sel=null;}
+  setTimeout(function(){if(!el.classList.contains('open'))el.style.display='none';},300);
+}
+function fdGlobeSetup(land,flights,coords,opts){
+  var svg=document.getElementById('fdGlobeSvg'),stage=document.getElementById('fdGlobeStage'),msg=document.getElementById('fdGlobeMsg');
+  var rm={},apCount={};
+  flights.forEach(function(f){
+    if(!coords[f.dep]||!coords[f.arr]||f.dep===f.arr)return;
+    var k=[f.dep,f.arr].sort().join('-');
+    if(!rm[k])rm[k]={key:k,a:[f.dep,f.arr].sort()[0],b:[f.dep,f.arr].sort()[1],flights:[]};
+    rm[k].flights.push(f);apCount[f.dep]=(apCount[f.dep]||0)+1;apCount[f.arr]=(apCount[f.arr]||0)+1;
+  });
+  var routes=Object.values(rm).sort(function(x,y){return x.flights.length-y.flights.length;});
+  var nFl=routes.reduce(function(s,r){return s+r.flights.length;},0);
+  document.getElementById('fdGlobeSub').textContent=(opts.who?opts.who+' · ':'')+routes.length+' route'+(routes.length===1?'':'s')+' · '+nFl+' flight'+(nFl===1?'':'s');
+  if(!routes.length){msg.style.display='';msg.textContent='Add a flight and its route shows up here.';}
+  else msg.style.display='none';
+  var mostAp=Object.keys(apCount).sort(function(a,b){return apCount[b]-apCount[a];})[0];
+  var start=mostAp?coords[mostAp]:[-40,30];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G=_fdG={running:true,rot:[-start[0],-Math.max(-50,Math.min(50,start[1]))*0.7,0],zoom:1,vel:[0,0],touched:reduce,dirty:true,sel:null,routes:routes,coords:coords,apCount:apCount,land:land,canOpen:!!opts.own,anim:null};
+  var proj=d3.geoOrthographic().clipAngle(90).precision(0.4),path=d3.geoPath(proj),grat=d3.geoGraticule10();
+  var NS='http://www.w3.org/2000/svg';
+  var gR=document.getElementById('fdgRoutes'),gA=document.getElementById('fdgAps'),gL=document.getElementById('fdgLabels');
+  gR.innerHTML='';gA.innerHTML='';gL.innerHTML='';
+  var maxC=routes.reduce(function(m,r){return Math.max(m,r.flights.length);},1);
+  routes.forEach(function(r){
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','fdg-route');
+    var vis=document.createElementNS(NS,'path');vis.setAttribute('class','fdg-rv');
+    vis.style.strokeWidth=(1.2+1.8*Math.sqrt(r.flights.length/maxC)).toFixed(2);
+    var hit=document.createElementNS(NS,'path');hit.setAttribute('class','fdg-rh');
+    hit.setAttribute('role','button');hit.setAttribute('tabindex','0');
+    hit.setAttribute('aria-label',r.a+' to '+r.b+', flown '+r.flights.length+' time'+(r.flights.length===1?'':'s'));
+    hit.addEventListener('click',function(e){if(G.dragged)return;e.stopPropagation();fdGlobeSelect(r);});
+    hit.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fdGlobeSelect(r);}});
+    g.appendChild(vis);g.appendChild(hit);gR.appendChild(g);
+    var A=coords[r.a],B=coords[r.b],interp=d3.geoInterpolate(A,B),dist=d3.geoDistance(A,B);
+    r._el=g;r._vis=vis;r._hit=hit;r._pts=[];r._mid=interp(0.5);
+    var N=Math.max(12,Math.min(64,Math.round(dist*40))),hmax=Math.min(0.22,0.04+dist*0.09);
+    for(var i=0;i<=N;i++){var t=i/N;r._pts.push({ll:interp(t),h:hmax*Math.sin(Math.PI*t)});}
+  });
+  var aps=Object.keys(apCount).map(function(c){
+    var ci=document.createElementNS(NS,'circle');ci.setAttribute('class','fdg-ap');
+    ci.setAttribute('r',(2+2.6*Math.sqrt(apCount[c]/Math.max.apply(null,Object.values(apCount)))).toFixed(2));
+    gA.appendChild(ci);return {code:c,ll:coords[c],el:ci};
+  });
+  G.aps=aps;
+  var W=0,H=0,R=0,cx=0,cy=0;
+  function size(){
+    var b=stage.getBoundingClientRect();W=b.width;H=b.height;
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var lg=document.querySelector('#fdgRoute');lg.setAttribute('x1',0);lg.setAttribute('y1',0);lg.setAttribute('x2',W);lg.setAttribute('y2',H);
+    G.dirty=true;
+  }
+  G.size=size;size();
+  function project3(ll,h,rot){
+    var p=d3.geoRotation(rot)(ll),lam=p[0]*Math.PI/180,phi=p[1]*Math.PI/180;
+    var k=R*(1+h),z=Math.cos(phi)*Math.cos(lam),x=Math.cos(phi)*Math.sin(lam),y=Math.sin(phi);
+    var rr=(1+h)*Math.sqrt(x*x+y*y);
+    return {x:cx+k*x,y:cy-k*y,vis:z>0||rr>1.0};
+  }
+  function draw(){
+    R=Math.min(W,H)*0.40*G.zoom;cx=W/2;cy=H/2;
+    proj.scale(R).translate([cx,cy]).rotate(G.rot);
+    var sp=path({type:'Sphere'});
+    document.getElementById('fdgSphere').setAttribute('d',sp);
+    document.getElementById('fdgShadeP').setAttribute('d',sp);
+    var glow=document.getElementById('fdgGlow');glow.setAttribute('cx',cx);glow.setAttribute('cy',cy);glow.setAttribute('r',R+2);
+    document.getElementById('fdgGrat').setAttribute('d',path(grat)||'');
+    document.getElementById('fdgLand').setAttribute('d',path(land)||'');
+    routes.forEach(function(r){
+      var d='',pen=false;
+      r._pts.forEach(function(pt){var p=project3(pt.ll,pt.h,G.rot);if(p.vis){d+=(pen?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1);pen=true;}else pen=false;});
+      r._vis.setAttribute('d',d);r._hit.setAttribute('d',d);
+      r._hit.style.display=d?'':'none';
+    });
+    var center=[-G.rot[0],-G.rot[1]];
+    aps.forEach(function(a){
+      if(d3.geoDistance(a.ll,center)<Math.PI/2-0.01){var p=proj(a.ll);a.el.setAttribute('cx',p[0].toFixed(1));a.el.setAttribute('cy',p[1].toFixed(1));a.el.style.display='';a._p=p;}
+      else{a.el.style.display='none';a._p=null;}
+    });
+    gL.innerHTML='';
+    if(G.sel){[G.sel.a,G.sel.b].forEach(function(c){var a=aps.find(function(x){return x.code===c;});if(!a||!a._p)return;
+      var t=document.createElementNS(NS,'text');t.setAttribute('class','fdg-lbl');t.setAttribute('x',a._p[0]+7);t.setAttribute('y',a._p[1]-7);t.textContent=c;gL.appendChild(t);});}
+  }
+  G.draw=draw;
+  // ── interaction
+  var ptrs={},startRot=null,startPt=null,pinch=null,lastMove=null;
+  function stopAnim(){G.anim=null;}
+  svg.onpointerdown=function(e){
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};G.touched=true;stopAnim();G.vel=[0,0];
+    var ids=Object.keys(ptrs);
+    if(ids.length===1){startRot=G.rot.slice();startPt={x:e.clientX,y:e.clientY};G.dragged=false;lastMove={x:e.clientX,y:e.clientY,t:performance.now()};}
+    else if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:G.zoom};G.dragged=true;}
+  };
+  svg.onpointermove=function(e){
+    if(!ptrs[e.pointerId])return;
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(ptrs);
+    if(ids.length===2&&pinch){var a=ptrs[ids[0]],b=ptrs[ids[1]];G.zoom=Math.max(0.7,Math.min(4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));G.dirty=true;return;}
+    if(ids.length!==1||!startPt)return;
+    var dx=e.clientX-startPt.x,dy=e.clientY-startPt.y;
+    if(!G.dragged&&Math.hypot(dx,dy)>6){G.dragged=true;try{svg.setPointerCapture(e.pointerId);}catch(_){}}
+    if(!G.dragged)return;
+    var k=57.3/R;
+    G.rot=[startRot[0]+dx*k,Math.max(-85,Math.min(85,startRot[1]-dy*k)),0];
+    var now=performance.now(),dt=Math.max(1,now-lastMove.t);
+    G.vel=[(e.clientX-lastMove.x)*k/dt*16,-(e.clientY-lastMove.y)*k/dt*16];
+    lastMove={x:e.clientX,y:e.clientY,t:now};G.dirty=true;
+  };
+  function up(e){
+    delete ptrs[e.pointerId];
+    var ids=Object.keys(ptrs);
+    if(ids.length<2)pinch=null;
+    if(ids.length===1){startRot=G.rot.slice();startPt=ptrs[ids[0]];G.vel=[0,0];}
+    else if(!ids.length){startPt=null;if(performance.now()-(lastMove?lastMove.t:0)>80)G.vel=[0,0];}
+    setTimeout(function(){if(!Object.keys(ptrs).length)G.dragged=false;},0);
+  }
+  svg.onpointerup=up;svg.onpointercancel=up;
+  svg.onwheel=function(e){e.preventDefault();G.touched=true;G.zoom=Math.max(0.7,Math.min(4,G.zoom*Math.exp(-e.deltaY*0.0015)));G.dirty=true;};
+  svg.onclick=function(e){if(!G.dragged&&e.target===svg||e.target.id==='fdgSphere'||e.target.id==='fdgLand'||e.target.id==='fdgShadeP'){if(!G.dragged&&G.sel){fdGlobeDeselect();}}};
+  if(!G._resizeBound){window.addEventListener('resize',function(){if(_fdG&&fdGlobeOpen())_fdG.size();});G._resizeBound=true;}
+  function loop(){
+    if(!G.running||_fdG!==G)return;
+    if(G.anim){
+      var t=Math.min(1,(performance.now()-G.anim.t0)/G.anim.dur),e=1-Math.pow(1-t,3);
+      G.rot=[G.anim.from[0]+G.anim.d[0]*e,G.anim.from[1]+G.anim.d[1]*e,0];G.dirty=true;
+      if(t>=1)G.anim=null;
+    }else if(!Object.keys(ptrs).length){
+      if(Math.abs(G.vel[0])>0.01||Math.abs(G.vel[1])>0.01){G.rot=[G.rot[0]+G.vel[0],Math.max(-85,Math.min(85,G.rot[1]+G.vel[1])),0];G.vel=[G.vel[0]*0.93,G.vel[1]*0.93];G.dirty=true;}
+      else if(!G.touched&&!G.sel){G.rot=[G.rot[0]+0.08,G.rot[1],0];G.dirty=true;}
+    }
+    if(G.sel){var sh=document.getElementById('fdSheetOverlay');if(!sh||!sh.classList.contains('open'))fdGlobeDeselect();}
+    if(G.dirty){G.dirty=false;draw();}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+function fdGlobeDeselect(){
+  var G=_fdG;if(!G)return;G.sel=null;
+  G.routes.forEach(function(r){r._el.classList.remove('sel','dim');});G.dirty=true;
+}
+function fdGlobeSelect(r){
+  var G=_fdG;if(!G)return;G.sel=r;G.touched=true;G.vel=[0,0];
+  G.routes.forEach(function(x){x._el.classList.toggle('sel',x===r);x._el.classList.toggle('dim',x!==r);});
+  // spin so the route sits in the upper part of the globe (the sheet covers the bottom)
+  var tgt=[-r._mid[0],-r._mid[1]+12],d0=((tgt[0]-G.rot[0])%360+540)%360-180;
+  G.anim={from:G.rot.slice(),d:[d0,Math.max(-85,Math.min(85,tgt[1]))-G.rot[1]],t0:performance.now(),dur:650};
+  G.dirty=true;
+  var tm=function(f){var x=parseFlightDate(f.date);return isNaN(x.getTime())?0:x.getTime();};
+  var fl=r.flights.slice().sort(function(a,b){return tm(b)-tm(a);});
+  var mi=fl[0]&&fl[0].km?fdMi(fl[0].km):calcDistanceFromAirports(r.a,r.b);
+  var fmt=function(d){var x=parseFlightDate(d);return isNaN(x.getTime())?(d||''):x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});};
+  var ab=fl.filter(function(f){return f.dep===r.a;}).length,ba=fl.length-ab;
+  var big='<div class="fd-big">'+fl.length+(fl.length===1?' time':' times')+'</div>'+
+    '<div class="fd-sub">'+(mi?Number(mi).toLocaleString()+' mi each way · ':'')+escHtmlFD(fl.length>1?'first '+fmt(fl[fl.length-1].date)+', last '+fmt(fl[0].date):fmt(fl[0].date))+'</div>';
+  var dirs=(ab&&ba)?fdRows('By direction',[[r.a+' → '+r.b,String(ab)],[r.b+' → '+r.a,String(ba)]]):'';
+  var rows=fl.map(function(f){
+    var bits=[f.dep+' → '+f.arr];if(f.fn)bits.push(f.fn);else if(f.airline)bits.push(f.airline);
+    return [bits.join(' · '),fmt(f.date),G.canOpen?f.id:null];
+  });
+  openFdSheet(r.a+' ⇄ '+r.b,big+dirs+fdRows(fl.length===1?'The time you flew it':'Every time you flew it',rows));
+}
+(function(){
+  var ofd=openFlightDetail;
+  window.openFlightDetail=function(){var o=document.getElementById('flightDetailOverlay');if(o)o.style.zIndex=fdGlobeOpen()?'9600':'6000';return ofd.apply(this,arguments);};
+  if(typeof openEditFlight==='function'){var oef=openEditFlight;window.openEditFlight=function(){if(fdGlobeOpen())closeGlobe();return oef.apply(this,arguments);};}
+})();
+function openProfileGlobe(){
+  var fl=window._profileMapFlights||[];var own=window._profileMapOwn;
+  openGlobe(fl,{own:!!own,who:own?'':(window._profileMapWho||'')});
+}
+
+// ── FROSTED UI helpers ────────────────────────────────────────────────
+function escHtmlFD(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function profileSeg(which,btn){
+  var bar=btn.parentNode;Array.prototype.forEach.call(bar.children,function(b){b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
+  var mapW=document.getElementById('profileMapWrap'),grid=document.getElementById('profileFlightGrid');
+  if(mapW)mapW.style.display=which==='map'?'block':'none';
+  if(grid)grid.style.display=which==='map'?'none':'block';
+  if(which==='map'){setTimeout(function(){if(profileMapInstance){profileMapInstance.invalidateSize();}renderProfileMap(window._profileMapFlights||[]);},30);}
+}
+async function shareMyProfile(){
+  var uname=currentProfile&&currentProfile.username?currentProfile.username:'';
+  var url=location.origin+location.pathname;
+  var text=uname?'Follow my flights on FlightDeck: I\'m @'+uname:'Follow my flights on FlightDeck';
+  try{
+    if(navigator.share){await navigator.share({title:'FlightDeck',text:text,url:url});return;}
+    await navigator.clipboard.writeText(text+' '+url);showToast('Copied! Paste it anywhere to share');
+  }catch(e){if(e&&e.name!=='AbortError')showToast('Could not share right now',true);}
 }
 
 // ── PROFILE FLIGHT GRID ──────────────────────────────────────────────
@@ -5402,7 +6523,7 @@ async function openLikesListPopup(flightId){
   overlay.innerHTML=
     '<div style="width:100%;max-width:480px;background:var(--glass-bg);border-radius:24px 24px 0 0;max-height:60vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 32px rgba(0,0,0,0.2)">'+
     '<div style="padding:16px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--accent-sep)">'+
-    '<div style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light)">LIKED BY ❤️ '+likes.length+'</div>'+
+    '<div style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light)">Liked by '+likes.length+(likes.length===1?' person':' people')+'</div>'+
     '<button onclick="document.getElementById(\'likesListOverlay\').style.display=\'none\'" style="background:none;border:none;color:var(--ink-light);font-size:1.3rem;cursor:pointer;line-height:1">×</button>'+
     '</div>'+
     '<div style="overflow-y:auto;padding:6px 0">'+
@@ -5873,27 +6994,27 @@ async function handleAuth(){
       var emailToUse=input;
       if(!input.includes('@')){
         var lookup=await sb.rpc('login_email_for_username',{p_username:input.toLowerCase()});
-        if(!lookup.data){showAuthError('No account found with that username');document.getElementById('pwSubmit').textContent='LOG IN';document.getElementById('pwSubmit').disabled=false;return;}
+        if(!lookup.data){showAuthError('No account found with that username');document.getElementById('pwSubmit').textContent='Log in';document.getElementById('pwSubmit').disabled=false;return;}
         emailToUse=lookup.data;
         emailForDisplay=lookup.data;
       }
       res=await sb.auth.signInWithPassword({email:emailToUse,password:password});
       if(res.error) throw res.error;
     } else {
-      if(!name){showAuthError('Please enter your name');document.getElementById('pwSubmit').textContent='CREATE ACCOUNT';document.getElementById('pwSubmit').disabled=false;return;}
+      if(!name){showAuthError('Please enter your name');document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
       res=await sb.auth.signUp({email:input,password:password,options:{data:{full_name:name}}});
       if(res.error) throw res.error;
-      if(!res.data.session){showAuthError('Check your email to confirm');document.getElementById('pwSubmit').textContent='CREATE ACCOUNT';document.getElementById('pwSubmit').disabled=false;return;}
+      if(!res.data.session){showAuthError('Check your email to confirm');document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
     }
     currentUser=res.data.user;
     var displayName=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:emailForDisplay.split('@')[0];
-    document.getElementById('headerSub').textContent=displayName.toUpperCase()+"'S FLIGHT LOG";
+    document.getElementById('headerSub').textContent=displayName+"'s flight log";
     hideAuthScreen();
     init();
     await checkProfileSetup();
   } catch(err){
     showAuthError(err.message||'Authentication failed');
-    document.getElementById('pwSubmit').textContent=authMode==='login'?'LOG IN':'CREATE ACCOUNT';
+    document.getElementById('pwSubmit').textContent=authMode==='login'?'Log in':'Create account';
     document.getElementById('pwSubmit').disabled=false;
   }
 };
@@ -5941,6 +7062,7 @@ async function searchAirports(query, suggestionsEl, targetInput){
         '<span style="font-size:0.7rem;color:var(--ink-mid)">'+(ap.city||ap.name)+', '+ap.country+'</span>'+
       '</div>';
     }).join('');
+    if(targetInput&&document.activeElement!==targetInput){suggestionsEl.style.display='none';return;}
     suggestionsEl.style.display='block';
     suggestionsEl.onclick=function(e){
       var row=e.target.closest('.airport-suggestion-row');
@@ -5962,7 +7084,7 @@ function wireAirportTypeahead(inputId,suggestionsId){
     debounceTimer=setTimeout(function(){searchAirports(val,suggestions,input);},300);
   });
   input.addEventListener('blur',function(){
-    setTimeout(function(){suggestions.style.display='none';suggestions.innerHTML='';},200);
+    setTimeout(function(){suggestions.style.display='none';suggestions.innerHTML='';if(inputId.indexOf('af-')===0&&typeof afRouteUpdate==='function')afRouteUpdate();},220);
   });
 }
 wireAirportTypeahead('af-dep-search','af-dep-suggestions');
@@ -6406,9 +7528,9 @@ function openFlightDetail(id){
 
   card.innerHTML=
     '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>'+
-    '<button onclick="closeFlightDetail()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-glow);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.15s" onmouseover="this.style.background=\'var(--accent-sep)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.7)\'">×</button>'+
+    '<button onclick="closeFlightDetail()" aria-label="Close" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-glow);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.15s" onmouseover="this.style.background=\'var(--accent-sep)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.7)\'">×</button>'+
     '<div style="padding:22px 22px 8px">'+
-      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'+
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-right:34px">'+
         '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+(f.dep||'???')+'</div>'+
         '<div style="flex:1;display:flex;align-items:center">'+
           '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--accent-line) 0,var(--accent-line) 4px,transparent 4px,transparent 9px)"></div>'+
@@ -6423,7 +7545,7 @@ function openFlightDetail(id){
         fields.join('')+
       '</div>'+
       '<div style="display:flex;gap:10px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--accent-sep)">'+
-        '<button class="btn btn-ghost" onclick="closeFlightDetail();openEditFlight(\''+f.id+'\')">Edit Flight</button>'+
+        '<button class="btn btn-ghost" onclick="closeFlightDetail();openEditFlight(\''+f.id+'\')">Edit flight</button>'+
         '<button class="btn btn-ghost" onclick="closeFlightDetail()">Close</button>'+
       '</div>'+
     '</div>';
@@ -6546,7 +7668,7 @@ async function saveDisplayName(){
   var btn=document.getElementById('changeNameSaveBtn');
   btn.textContent='Saving...';btn.style.pointerEvents='none';
   var res=await sb.from('profiles').update({display_name:name,last_name_change:new Date().toISOString()}).eq('id',currentUser.id);
-  if(res.error){showToast('Could not update name: '+res.error.message,true);btn.textContent='Save Display Name';btn.style.pointerEvents='auto';return;}
+  if(res.error){showToast('Could not update name: '+res.error.message,true);btn.textContent='Save display name';btn.style.pointerEvents='auto';return;}
   showToast('Name updated');
   switchScreen('settings',true);
 }
@@ -6624,7 +7746,7 @@ function startPhotoCrop(prefix,file){
     '<input type="range" id="'+prefix+'-zoom" min="1" max="3" step="0.01" value="1" style="width:100%;margin-bottom:10px;accent-color:var(--coral)">'+
     '<div style="display:flex;gap:8px;margin-top:4px">'+
       '<button type="button" class="btn btn-ghost" style="flex:1" onclick="removePhoto(\''+prefix+'\')">Remove</button>'+
-      '<button type="button" class="btn btn-cyan" style="flex:1;background:linear-gradient(135deg,var(--coral),var(--violet))" onclick="usePhoto(\''+prefix+'\')">Use Photo ✓</button>'+
+      '<button type="button" class="btn btn-cyan" style="flex:1;background:linear-gradient(135deg,var(--coral),var(--violet))" onclick="usePhoto(\''+prefix+'\')">Use photo ✓</button>'+
     '</div>';
   var img=new Image();
   img.onerror=function(){
@@ -6760,11 +7882,18 @@ function usePhoto(prefix){
   var canvas=document.getElementById(prefix+'-crop-canvas');
   if(!canvas||!canvas._cropState) return;
   var state=canvas._cropState,SQ=canvas._cropSQ,sqOff=canvas._cropSqOff;
-  // Extract the crop square into a temp canvas
+  // Re-draw the crop square from the ORIGINAL image (not the small preview canvas)
+  // so photos keep their detail. Output up to 1080px square, never upscaled.
+  var img=canvas._img;
+  var srcSide=SQ/state.zoom;
+  var O=Math.max(1,Math.min(1080,Math.round(srcSide)));
+  var k=O/SQ;
   var out=document.createElement('canvas');
-  out.width=SQ;out.height=SQ;
+  out.width=O;out.height=O;
   var ctx2=out.getContext('2d');
-  ctx2.drawImage(canvas,sqOff,sqOff,SQ,SQ,0,0,SQ,SQ);
+  ctx2.fillStyle='#000';ctx2.fillRect(0,0,O,O);
+  ctx2.imageSmoothingEnabled=true;ctx2.imageSmoothingQuality='high';
+  ctx2.drawImage(img,(state.x-sqOff)*k,(state.y-sqOff)*k,img.naturalWidth*state.zoom*k,img.naturalHeight*state.zoom*k);
   out.toBlob(function(blob){
     var area=document.getElementById(prefix+'-photo-area');
     if(!blob){
@@ -6781,7 +7910,7 @@ function usePhoto(prefix){
         '<div style="flex:1;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-mid)">Photo added ✓</div>'+
         '<button type="button" class="btn btn-ghost" style="font-size:0.62rem;padding:5px 10px;color:var(--coral)" onclick="removePhoto(\''+prefix+'\')">Remove</button>'+
       '</div>';
-  },'image/jpeg',0.9);
+  },'image/jpeg',0.95);
 }
 
 function removePhoto(prefix){
@@ -6799,7 +7928,7 @@ function resetPhotoUpload(prefix){
   area.innerHTML=
     '<input type="file" id="'+prefix+'-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop(\''+prefix+'\',this.files[0])">'+
     '<label for="'+prefix+'-photo-input" class="photo-upload-btn" style="cursor:pointer">'+
-    '📷 Add a Photo <span style="opacity:0.6">(optional)</span></label>';
+    '📷 Add a photo <span style="opacity:0.6">(optional)</span></label>';
 }
 
 async function deleteStoredPhoto(flightId,userId){
@@ -6839,7 +7968,7 @@ async function uploadFlightPhoto(prefix,flightId,userId){
   var pending=pendingPhotos[key];
   if(!pending||!pending.blob) return null;
   try{
-    var feedBlob=await compressImage(pending.blob,1200,0.8);
+    var feedBlob=await compressImage(pending.blob,1080,0.85);
     var thumbBlob=await compressImage(pending.blob,400,0.7);
     var path=userId+'/'+flightId+'.jpg';
     var thumbPath=userId+'/'+flightId+'_thumb.jpg';
@@ -6948,7 +8077,7 @@ function buildSettingsFooter(){
         '<span class="settings-footer-link">Privacy &amp; Acknowledgements</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
       '</div>'+
       '<div class="settings-footer-row" onclick="openDeleteAccount()" style="border-bottom:none">'+
-        '<span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--red)">Delete My Account</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
+        '<span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--red)">Delete my account</span><span style="color:var(--ink-light);font-size:0.8rem">→</span>'+
       '</div>'+
     '</div>';
   content.appendChild(moreSection);
@@ -7054,18 +8183,18 @@ function checkAccountSuspension(profile){
     <div style="padding:0 24px 24px;display:flex;flex-direction:column;gap:12px">
 
       <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✈ Step 1 — Add a Flight</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">Tap the <strong style="color:var(--ink)">Add Flight</strong> button on the Feed or My Log screen — this opens the dedicated Add Flight screen. Enter your <strong style="color:var(--ink)">flight number</strong> (e.g. UA1234) and <strong style="color:var(--ink)">date</strong>, then tap <strong style="color:var(--coral)">Look Up Flight</strong>. FlightDeck auto-fills the airline — then fill in the full form and tap Save. Or tap <strong style="color:var(--ink)">Enter Manually</strong> to skip the lookup and fill everything yourself.</p>
+        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✈ Step 1 — Add a flight</div>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">Tap the <strong style="color:var(--ink)">+</strong> button on the Feed or My Log screen. Enter where you flew <strong style="color:var(--ink)">from</strong> and <strong style="color:var(--ink)">to</strong> and pick the <strong style="color:var(--ink)">date</strong>. FlightDeck fills in the distance and time for you, and the airline if you add a flight number. Tap <strong style="color:var(--coral)">Continue</strong> to check the details and save, or <strong style="color:var(--ink)">Skip to the full form</strong> to fill everything yourself.</p>
       </div>
 
       <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✏️ Step 2 — Add Optional Details</div>
+        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✏️ Step 2 — Add optional details</div>
         <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">After the lookup, you can add <strong style="color:var(--ink)">aircraft type</strong> (e.g. Boeing 737-824), <strong style="color:var(--ink)">tail number</strong> (registration), and personal <strong style="color:var(--ink)">notes</strong>. Find these on <strong style="color:var(--coral)">FlightRadar24.com</strong> — search your flight and scroll down for the aircraft details.</p>
       </div>
 
       <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
         <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📷 Adding Photos</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">In the add or edit flight form, tap <strong style="color:var(--ink)">Add a Photo</strong> at the bottom. After selecting a photo, use the <strong style="color:var(--ink)">crop tool</strong> to frame your shot — drag to reposition and use the slider to zoom. Tap <strong style="color:var(--coral)">Use Photo ✓</strong> to confirm. The photo uploads when you save the flight.</p>
+        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">In the add or edit flight form, tap <strong style="color:var(--ink)">Add a photo</strong> at the bottom. After selecting a photo, use the <strong style="color:var(--ink)">crop tool</strong> to frame your shot — drag to reposition and use the slider to zoom. Tap <strong style="color:var(--coral)">Use photo ✓</strong> to confirm. The photo uploads when you save the flight.</p>
       </div>
 
       <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
@@ -7107,7 +8236,7 @@ function checkAccountSuspension(profile){
 
         <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
           <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📷 Photo Pro Tips</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">In the crop tool, you can <strong style="color:var(--ink)">pinch to zoom</strong> on touch screens — it syncs with the zoom slider. Drag to reposition. You must tap <strong style="color:var(--coral)">Use Photo ✓</strong> before saving or the photo won't be included. Add a <strong style="color:var(--ink)">Share Caption</strong> to give your photo context in the feed.</p>
+          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">In the crop tool, you can <strong style="color:var(--ink)">pinch to zoom</strong> on touch screens — it syncs with the zoom slider. Drag to reposition. You must tap <strong style="color:var(--coral)">Use photo ✓</strong> before saving or the photo won't be included. Add a <strong style="color:var(--ink)">Share Caption</strong> to give your photo context in the feed.</p>
         </div>
 
         <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
@@ -7188,9 +8317,9 @@ function checkAccountSuspension(profile){
     <div style="padding:24px 24px 20px">
       <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Privacy &amp; <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Acknowledgements</span></div>
       <div class="privacy-popup-body">
-        <h3>WHAT WE COLLECT</h3>
+        <h3>What we collect</h3>
         <p>Your email address, display name, username, and the flights you log including routes, airlines, dates, and any photos you choose to add.</p>
-        <h3>WHO HAS ACCESS</h3>
+        <h3>Who has access</h3>
         <ul>
           <li>You — full access to your own data</li>
           <li>Your approved followers — can see flights and photos you mark public</li>
@@ -7198,13 +8327,13 @@ function checkAccountSuspension(profile){
           <li>Supabase — our database provider</li>
           <li>No one else</li>
         </ul>
-        <h3>YOUR RIGHTS</h3>
+        <h3>Your rights</h3>
         <p>You can delete your account and all associated data at any time from Settings. Photos can be removed individually from each flight.</p>
-        <h3>PHOTOS</h3>
+        <h3>Photos</h3>
         <p>Photos you upload are stored on Supabase Storage. Public flight photos are visible to your approved followers. Private flight photos are visible to you only.</p>
-        <h3>CONTENT POLICY</h3>
+        <h3>Content policy</h3>
         <p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p>
-        <h3>OPEN SOURCE ATTRIBUTION</h3>
+        <h3>Open source attribution</h3>
         <p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p>
       </div>
       <button class="btn btn-ghost" onclick="closePrivacyPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
@@ -7225,30 +8354,30 @@ function checkAccountSuspension(profile){
     <div style="padding:24px 24px 20px">
       <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Privacy <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Policy</span></div>
       <div class="privacy-popup-body">
-        <h3>LAST UPDATED</h3>
+        <h3>Last updated</h3>
         <p>March 2025</p>
-        <h3>WHAT WE COLLECT</h3>
+        <h3>What we collect</h3>
         <p>When you create an account we collect your email address, display name, and username. When you log flights we collect route information (departure/arrival airports), airline, date, seat class, duration, and any notes or photos you choose to add.</p>
-        <h3>HOW WE USE YOUR DATA</h3>
+        <h3>How we use your data</h3>
         <p>Your data is used solely to provide FlightDeck's features — your logbook, statistics, map, and social feed. We do not sell, rent, or share your personal data with third parties for advertising or any commercial purpose.</p>
-        <h3>WHO CAN SEE YOUR DATA</h3>
+        <h3>Who can see your data</h3>
         <ul>
           <li>You — full access to all your own data at all times</li>
           <li>Your approved followers — can see flights and photos you mark as public</li>
           <li>Supabase — our database and storage provider (data is stored on their servers)</li>
           <li>No advertisers, data brokers, or other third parties</li>
         </ul>
-        <h3>DATA STORAGE</h3>
+        <h3>Data storage</h3>
         <p>All data is stored on Supabase infrastructure. Photos are stored in Supabase Storage. We take reasonable measures to protect your data but cannot guarantee absolute security.</p>
-        <h3>YOUR RIGHTS</h3>
+        <h3>Your rights</h3>
         <ul>
           <li>Access — view all your logged data within the app at any time</li>
           <li>Deletion — delete your account and all associated data from Settings at any time</li>
           <li>Photo removal — remove individual photos from any flight at any time</li>
         </ul>
-        <h3>ACCOUNT DELETION</h3>
+        <h3>Account deletion</h3>
         <p>You can delete your account from the Settings screen. All flights, photos, followers, and profile data are permanently removed within 24 hours of deletion.</p>
-        <h3>CONTACT</h3>
+        <h3>Contact</h3>
         <p>For privacy questions or data requests, contact us through the app's feedback option in Settings.</p>
       </div>
       <button class="btn btn-ghost" onclick="closePrivacyPolicyPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
@@ -7269,13 +8398,13 @@ function checkAccountSuspension(profile){
     <div style="padding:24px 24px 20px">
       <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Terms of <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Service</span></div>
       <div class="privacy-popup-body">
-        <h3>LAST UPDATED</h3>
+        <h3>Last updated</h3>
         <p>March 2025</p>
-        <h3>ACCEPTANCE</h3>
+        <h3>Acceptance</h3>
         <p>By creating an account and using FlightDeck you agree to these terms. If you do not agree, do not use the app.</p>
-        <h3>YOUR ACCOUNT</h3>
+        <h3>Your account</h3>
         <p>You are responsible for maintaining the security of your account credentials. You must provide accurate information when registering. One account per person.</p>
-        <h3>ACCEPTABLE USE</h3>
+        <h3>Acceptable use</h3>
         <p>FlightDeck is a personal aviation logbook. You agree not to:</p>
         <ul>
           <li>Post content that is offensive, harassing, or inappropriate</li>
@@ -7284,15 +8413,15 @@ function checkAccountSuspension(profile){
           <li>Attempt to access other users' private data</li>
           <li>Abuse, scrape, or disrupt the service</li>
         </ul>
-        <h3>CONTENT YOU POST</h3>
+        <h3>Content you post</h3>
         <p>You retain ownership of the photos and notes you post. By posting, you grant FlightDeck a limited license to store and display that content to your approved followers as part of the service. You can remove your content at any time.</p>
-        <h3>CONTENT MODERATION</h3>
+        <h3>Content moderation</h3>
         <p>FlightDeck may remove content that violates these terms. Repeated violations result in account strikes. Three strikes results in permanent suspension.</p>
-        <h3>SERVICE AVAILABILITY</h3>
+        <h3>Service availability</h3>
         <p>FlightDeck is provided as-is. We make no guarantees of uptime or data retention. Always keep your own records of important information.</p>
-        <h3>CHANGES TO TERMS</h3>
+        <h3>Changes to terms</h3>
         <p>We may update these terms. Continued use of the app after changes constitutes acceptance of the updated terms.</p>
-        <h3>GOVERNING LAW</h3>
+        <h3>Governing law</h3>
         <p>These terms are governed by applicable law. Any disputes will be resolved in good faith.</p>
       </div>
       <button class="btn btn-ghost" onclick="closeTermsPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
@@ -7307,7 +8436,7 @@ function checkAccountSuspension(profile){
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
     </button>
-    <div class="screen-title">Change <span>Name</span></div>
+    <div class="screen-title">Change <span>name</span></div>
     <div style="width:48px"></div>
   </div>
   <div style="padding:24px 20px;max-width:480px">
@@ -7321,7 +8450,7 @@ function checkAccountSuspension(profile){
       <label>Type CONFIRM to save</label>
       <input type="text" id="changeNameConfirm" placeholder="CONFIRM" oninput="checkChangeNameBtn()">
     </div>
-    <button id="changeNameSaveBtn" class="btn btn-cyan" style="width:100%;justify-content:center;opacity:0.5;pointer-events:none" onclick="saveDisplayName()">Save Display Name</button>
+    <button id="changeNameSaveBtn" class="btn btn-cyan" style="width:100%;justify-content:center;opacity:0.5;pointer-events:none" onclick="saveDisplayName()">Save display name</button>
   </div>
 </div>
 
@@ -7362,7 +8491,7 @@ function checkAccountSuspension(profile){
       <label>Type DELETE to confirm</label>
       <input type="text" id="deleteAccountConfirm" placeholder="DELETE" oninput="checkDeleteBtn()">
     </div>
-    <button id="deleteAccountBtn" class="btn btn-danger" style="width:100%;justify-content:center;opacity:0.5;pointer-events:none" onclick="confirmDeleteAccount()">Delete My Account</button>
+    <button id="deleteAccountBtn" class="btn btn-danger" style="width:100%;justify-content:center;opacity:0.5;pointer-events:none" onclick="confirmDeleteAccount()">Delete my account</button>
   </div>
 </div>
 
