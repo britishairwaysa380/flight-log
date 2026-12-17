@@ -81,7 +81,6 @@ self.addEventListener('fetch',e=>{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://js.stripe.com/v3/"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -1111,8 +1110,6 @@ body.dark-mode .hstat-lbl { color: var(--ink-light) !important; }
 .profile-grid-cell:active{transform:scale(0.94)}
 body.dark-mode .story-panel{background:rgba(20,12,32,0.97) !important}
 body.dark-mode #storyOverlayPanel{background:rgba(20,12,32,0.97) !important}
-body.dark-mode #paywallScreen > div{background:rgba(20,12,32,0.95) !important;border-color:rgba(255,255,255,0.1) !important}
-body.dark-mode #paywallMonthly{border-color:rgba(255,255,255,0.15) !important}
 
 </style>
 <body><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');})();</script>
@@ -1297,7 +1294,6 @@ body.dark-mode #paywallMonthly{border-color:rgba(255,255,255,0.15) !important}
     <button id="profileBackBtn" onclick="switchScreen(previousScreen)" style="display:none;flex-shrink:0;align-items:center;gap:5px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back</button>
     <div class="screen-title" id="profileScreenTitle">My <span>Profile</span></div>
     <div style="display:flex;align-items:center;gap:8px">
-      <button id="getProBtn" onclick="showPaywall()" style="display:none;font-family:var(--font-mono);font-size:0.58rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--coral),var(--violet));border:none;padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">✦ Pro</button>
       <button onclick="showEditProfile()" id="editProfileBtn" style="font-family:var(--font-mono);font-size:0.58rem;color:var(--ink-mid);background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">Edit</button>
       <button id="followReqBtn" onclick="showFollowRequests()" style="display:none;position:relative;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;transition:all 0.15s" title="Follow Requests"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span id="followReqBadge" style="display:none;position:absolute;top:-3px;right:-3px;background:var(--coral);color:#fff;font-family:var(--font-mono);font-size:0.42rem;border-radius:var(--r-pill);padding:1px 4px;min-width:14px;text-align:center;line-height:1.4">0</span></button>
       <button onclick="openSettings()" title="Settings" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.15s">⚙️</button>
@@ -1388,11 +1384,6 @@ body.dark-mode #paywallMonthly{border-color:rgba(255,255,255,0.15) !important}
       </div>
     </div>
 
-    <div id="subscriptionSection" style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
-      <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid rgba(255,107,107,0.1)">Subscription</div>
-      <div id="subscriptionContent" style="padding:16px 18px"></div>
-    </div>
-
     <div style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden">
       <div style="padding:14px 18px;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--accent-sep)">Account</div>
       <div style="padding:14px 18px">
@@ -1415,10 +1406,6 @@ body.dark-mode #paywallMonthly{border-color:rgba(255,255,255,0.15) !important}
     <div class="screen-title" id="addFlightScreenTitle">Add <span>Flight</span></div>
     <div style="width:48px"></div>
   </div>
-  <div id="flightCountIndicator" style="display:none;text-align:center;
-    font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-light);
-    padding:8px 18px 0"></div>
-
   <!-- Step 1: Lookup -->
   <div id="addFlightStep1" style="padding:24px 18px;display:flex;flex-direction:column;gap:0">
     <p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-mid);line-height:1.6">Enter your flight number and date to auto-fill your flight details.</p>
@@ -2029,10 +2016,9 @@ body.dark-mode #paywallMonthly{border-color:rgba(255,255,255,0.15) !important}
 <script>
 const SUPABASE_URL = 'https://sqggnktltpodmytlvray.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxZ2dua3RsdHBvZG15dGx2cmF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MDMzOTUsImV4cCI6MjA4NzI3OTM5NX0.gJbWbp6q0bE2XTIdxng3WxigP6VRnuS5m9eZdVeEm98';
-var STRIPE_PUBLISHABLE_KEY = 'pk_live_51TDZOIPIxHx4ChbbohgkQZH7lPwyVqfdKNaNYKsXcuJWzH0H8YodTq6U0QthMC7lAznViONJXk7m6A5fcPmeWTxZ00WFnOjF3Q';
-var STRIPE_MONTHLY_PRICE_ID = 'price_1TDeUePIxHx4ChbbU4zFW483';
-var STRIPE_YEARLY_PRICE_ID = 'price_1TDeUdPIxHx4ChbbUYeDiWyr';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Profile columns the browser may read (email is private: login by username goes through an RPC).
+const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,strikes,strike_dates,account_status,last_name_change,color_theme,is_public,is_admin';
 
 
 // ── PLANE LOADER HELPER ───────────────────────────────────────────────
@@ -2759,7 +2745,6 @@ document.getElementById('af-arr').addEventListener('blur',async function(){
   }
 });
 document.getElementById('afSaveBtn').addEventListener('click',async function(){
-  if(!await checkFlightLimit()) return;
   if(pendingCrop.af){showToast('Tap "Use Photo ✓" or "Remove" to confirm your photo first',true);return;}
   var fn=document.getElementById('af-fn').value.trim();
   var date=document.getElementById('af-date').value.trim();
@@ -2795,166 +2780,9 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
 function openAddFlight(){
   addFlightReturnScreen=currentScreen||'mylog';
   switchScreen('addFlight');
-  updateFlightCountIndicator();
 }
 function cancelAddFlight(){
   switchScreen(addFlightReturnScreen||'mylog');
-}
-
-// ── SUBSCRIPTION / PAYWALL ────────────────────────────────────────────
-async function checkFlightLimit(){
-  var tier=currentProfile?currentProfile.subscription_tier:null;
-  if(!tier&&currentUser){
-    var tr=await sb.from('profiles').select('subscription_tier').eq('id',currentUser.id).single();
-    tier=tr.data&&tr.data.subscription_tier;
-    if(currentProfile&&tier) currentProfile.subscription_tier=tier;
-  }
-  if(tier==='pro') return true;
-  var yearStart=new Date(new Date().getFullYear(),0,1).toISOString().split('T')[0];
-  var res=await sb.from('flights').select('id',{count:'exact'}).eq('user_id',currentUser.id).gte('created_at',yearStart);
-  var count=res.count||0;
-  if(count>=15){showPaywall(count);return false;}
-  return true;
-}
-
-var selectedPlan='yearly';
-var _yearFlightCount=0;
-
-function showPaywall(count){
-  if(count!==undefined){
-    _yearFlightCount=count;
-  } else {
-    // Compute from loaded flight data when called without a count (e.g. from Get Pro button)
-    var yearStr=new Date().getFullYear().toString();
-    _yearFlightCount=(flightData||[]).filter(function(f){
-      return f.created_at&&f.created_at.startsWith(yearStr);
-    }).length;
-  }
-  selectedPlan='yearly';
-  updatePlanSelection();
-  var heading=document.getElementById('paywallFlightCount');
-  if(heading){
-    var remaining=Math.max(0,15-_yearFlightCount);
-    if(remaining===0){
-      heading.textContent='You have already logged 15 flights this year';
-    } else {
-      heading.textContent='You can only log '+remaining+' more flight'+(remaining===1?'':'s')+' this year';
-    }
-  }
-  var el=document.getElementById('paywallScreen');
-  if(el) el.style.display='flex';
-}
-function hidePaywall(){
-  var el=document.getElementById('paywallScreen');
-  if(el) el.style.display='none';
-}
-function selectPlan(plan){
-  selectedPlan=plan;
-  updatePlanSelection();
-}
-function updatePlanSelection(){
-  var yearlyEl=document.getElementById('paywallYearly');
-  var monthlyEl=document.getElementById('paywallMonthly');
-  var btn=document.getElementById('paywallContinueBtn');
-  if(!yearlyEl||!monthlyEl||!btn) return;
-  if(selectedPlan==='yearly'){
-    yearlyEl.style.borderColor='var(--coral)';
-    yearlyEl.style.background='rgba(255,107,107,0.06)';
-    monthlyEl.style.borderColor='var(--glass-border)';
-    monthlyEl.style.background='transparent';
-    btn.textContent='SUBSCRIBE — $19.99/yr';
-  } else {
-    monthlyEl.style.borderColor='var(--coral)';
-    monthlyEl.style.background='rgba(255,107,107,0.06)';
-    yearlyEl.style.borderColor='var(--glass-border)';
-    yearlyEl.style.background='transparent';
-    btn.textContent='SUBSCRIBE — $1.99/mo';
-  }
-}
-async function handleSubscribe(){
-  var btn=document.getElementById('paywallContinueBtn');
-  if(btn){btn.textContent='Opening checkout...';btn.disabled=true;}
-  try{
-    var priceId=selectedPlan==='yearly'?STRIPE_YEARLY_PRICE_ID:STRIPE_MONTHLY_PRICE_ID;
-    var sessionData=await sb.auth.getSession();
-    var token=sessionData.data.session.access_token;
-    var res=await fetch(
-      'https://sqggnktltpodmytlvray.supabase.co/functions/v1/create-checkout',
-      {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-        body:JSON.stringify({
-          priceId:priceId,
-          successUrl:window.location.href.split('?')[0]+'?subscription=success',
-          cancelUrl:window.location.href.split('?')[0]+'?subscription=cancelled'
-        })
-      }
-    );
-    var data=await res.json();
-    if(data.url){
-      window.location.href=data.url;
-    } else {
-      throw new Error(data.error||'No checkout URL returned');
-    }
-  } catch(err){
-    showToast('Could not open checkout. Please try again.',true);
-    console.error('Stripe checkout error:',err);
-    if(btn){
-      btn.textContent=selectedPlan==='yearly'?'SUBSCRIBE — $19.99/yr':'SUBSCRIBE — $1.99/mo';
-      btn.disabled=false;
-    }
-  }
-}
-async function activateProSubscription(expiresAt){
-  var res=await sb.from('profiles').update({subscription_tier:'pro',subscription_expires_at:expiresAt||null}).eq('id',currentUser.id);
-  if(!res.error){
-    if(currentProfile) currentProfile.subscription_tier='pro';
-    hidePaywall();
-    showToast('Welcome to FlightDeck Pro! ✈');
-  }
-}
-async function checkSubscriptionStatus(){
-  if(!currentProfile) return;
-  if(currentProfile.subscription_tier!=='pro') return;
-  if(!currentProfile.subscription_expires_at) return;
-  var expires=new Date(currentProfile.subscription_expires_at);
-  if(expires<new Date()){
-    var res=await sb.from('profiles').update({subscription_tier:'free',subscription_expires_at:null}).eq('id',currentUser.id);
-    if(!res.error){
-      currentProfile.subscription_tier='free';
-      showToast('Your FlightDeck Pro subscription has expired. Upgrade to continue logging unlimited flights.');
-    }
-  }
-}
-async function updateFlightCountIndicator(){
-  var tier=currentProfile?currentProfile.subscription_tier:null;
-  if(!tier&&currentUser){
-    var tr=await sb.from('profiles').select('subscription_tier').eq('id',currentUser.id).single();
-    tier=tr.data&&tr.data.subscription_tier;
-    if(currentProfile&&tier) currentProfile.subscription_tier=tier;
-  }
-  if(tier==='pro'){
-    var el=document.getElementById('flightCountIndicator');
-    if(el) el.style.display='none';
-    return;
-  }
-  var yearStart=new Date(new Date().getFullYear(),0,1).toISOString().split('T')[0];
-  var res=await sb.from('flights').select('id',{count:'exact'}).eq('user_id',currentUser.id).gte('created_at',yearStart);
-  var count=res.count||0;
-  _yearFlightCount=count;
-  var remaining=Math.max(0,15-count);
-  var el=document.getElementById('flightCountIndicator');
-  if(!el) return;
-  el.style.display='block';
-  if(remaining<=5&&remaining>0){
-    el.innerHTML='<span style="color:var(--amber)">⚠ '+remaining+' free flight'+(remaining===1?'':'s')+' remaining this year</span> · '+
-      '<span onclick="showPaywall('+count+')" style="color:var(--coral);cursor:pointer;text-decoration:underline;font-size:0.82rem;font-weight:700">Upgrade to Pro</span>';
-  } else if(remaining===0){
-    el.innerHTML='<span style="color:var(--red)">Free limit reached</span> · '+
-      '<span onclick="showPaywall('+count+')" style="color:var(--coral);cursor:pointer;text-decoration:underline;font-size:0.82rem;font-weight:700">Upgrade to Pro</span>';
-  } else {
-    el.innerHTML=remaining+' free flight'+(remaining===1?'':'s')+' remaining this year · <span onclick="showPaywall('+count+')" style="color:var(--coral);cursor:pointer;text-decoration:underline;font-size:0.82rem;font-weight:700">Upgrade to Pro</span>';
-  }
 }
 function resetAddFlightScreen(){
   // Step visibility
@@ -4375,7 +4203,6 @@ function switchScreen(screen, _skipProfileLoad){
       if(document.getElementById('settingNotifLikes')) document.getElementById('settingNotifLikes').checked=prefs.notif_likes!==false;
       if(document.getElementById('settingNotifFollows')) document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
       buildSettingsFooter();
-      renderSubscriptionSection();
     },0);
   }
 }
@@ -4439,7 +4266,7 @@ async function saveProfile(){
     if(saveBtn) saveBtn.textContent='SAVING...';
   }
   // Upsert and retrieve updated row in one call
-  var res=await sb.from('profiles').upsert(profileUpsertData).select('*').single();
+  var res=await sb.from('profiles').upsert(profileUpsertData).select(PROFILE_COLS).single();
   if(res.error){
     if(res.error.message.includes('unique')){document.getElementById('setupError').textContent='Username already taken';}
     else{document.getElementById('setupError').textContent=res.error.message;}
@@ -4452,7 +4279,6 @@ async function saveProfile(){
 }
 
 function showMainApp(){
-  checkSubscriptionStatus();
   document.getElementById('bottomNav').classList.remove('hidden');
   switchScreen('mylog');
   loadFollowing();
@@ -4997,12 +4823,11 @@ async function loadProfile(userId){
   var backBtn=document.getElementById('profileBackBtn');
   if(backBtn) backBtn.style.display=isOwn?'none':'flex';
   document.getElementById('editProfileBtn').style.display=isOwn?'block':'none';
-  document.getElementById('getProBtn').style.display='none';
   document.getElementById('profileContent').innerHTML=planeLoaderHTML(true);
 
   // Fetch all flights for stats, public ones for display, follower counts
   var [profileRes, allFlightsRes, publicFlightsRes, followerRes, followingRes] = await Promise.all([
-    sb.from('profiles').select('*').eq('id',userId).single(),
+    sb.from('profiles').select(PROFILE_COLS).eq('id',userId).single(),
     sb.from('flights').select('id,km,h').eq('user_id',userId),
     sb.from('flights').select('id,n,dep,arr,h,km,date,airline,acs,visibility,image_url').eq('user_id',userId).order('n',{ascending:false}),
     sb.from('follows').select('follower_id',{count:'exact'}).eq('following_id',userId).eq('status','accepted'),
@@ -5060,16 +4885,11 @@ async function loadProfile(userId){
 
   var milesStr=totalMiles>999?(Math.round(totalMiles/1000)+'k'):totalMiles;
 
-  var proBadge=profile.subscription_tier==='pro'?
-    '<span style="background:linear-gradient(135deg,var(--coral),var(--violet));'+
-    'color:#fff;font-family:var(--font-mono);font-size:0.48rem;font-weight:700;'+
-    'padding:2px 8px;border-radius:var(--r-pill);letter-spacing:0.06em;'+
-    'vertical-align:middle;margin-left:6px;display:inline-block">PRO</span>':'';
 
   document.getElementById('profileContent').innerHTML=
     '<div class="profile-header">'+
       renderAvatar(profile,72,'margin-bottom:12px;border:3px solid rgba(255,255,255,0.9);box-shadow:0 4px 16px rgba(0,0,0,0.1);')+
-      '<div class="profile-display-name">'+name+proBadge+'</div>'+
+      '<div class="profile-display-name">'+name+'</div>'+
       '<div class="profile-username">@'+(profile.username||'user')+'</div>'+
       (profile.bio?'<div class="profile-bio">'+profile.bio+'</div>':'')+
       aviationFields+
@@ -5099,9 +4919,6 @@ async function loadProfile(userId){
     :
       '<div style="padding:40px 20px;text-align:center;font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-light);letter-spacing:0.05em">Follow to see flights ✈</div>'
     );
-  // Show/hide Get Pro button in header
-  var getProBtn=document.getElementById('getProBtn');
-  if(getProBtn) getProBtn.style.display=(isOwn&&profile.subscription_tier!=='pro')?'inline-flex':'none';
   // Load follow requests badge when viewing own profile
   if(isOwn) loadFollowRequests();
   if(canViewContent){
@@ -5986,7 +5803,7 @@ function markAllNotifsRead(){ return markAllRead(); }
 // ── EDIT PROFILE ──────────────────────────────────────────────────────
 async function showEditProfile(){
   pendingAvatarBlob=null;
-  var res=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
+  var res=await sb.from('profiles').select(PROFILE_COLS).eq('id',currentUser.id).single();
   var profile=res.data||{};
   // Pre-fill all fields
   document.getElementById('setupUsername').value=profile.username||'';
@@ -6055,10 +5872,10 @@ async function handleAuth(){
     if(authMode==='login'){
       var emailToUse=input;
       if(!input.includes('@')){
-        var lookup=await sb.from('profiles').select('email').eq('username',input.toLowerCase()).single();
+        var lookup=await sb.rpc('login_email_for_username',{p_username:input.toLowerCase()});
         if(!lookup.data){showAuthError('No account found with that username');document.getElementById('pwSubmit').textContent='LOG IN';document.getElementById('pwSubmit').disabled=false;return;}
-        emailToUse=lookup.data.email;
-        emailForDisplay=lookup.data.email;
+        emailToUse=lookup.data;
+        emailForDisplay=lookup.data;
       }
       res=await sb.auth.signInWithPassword({email:emailToUse,password:password});
       if(res.error) throw res.error;
@@ -7085,69 +6902,6 @@ async function renderCommunityStanding(container){
   container.innerHTML=statusHtml;
 }
 
-// ── SUBSCRIPTION MANAGEMENT ───────────────────────────────────────────
-async function renderSubscriptionSection(){
-  var content=document.getElementById('subscriptionContent');
-  if(!content||!currentUser) return;
-  var tier=(currentProfile&&currentProfile.subscription_tier)||null;
-  var expiresAt=(currentProfile&&currentProfile.subscription_expires_at)||null;
-  if(!tier){
-    var r=await sb.from('profiles').select('subscription_tier,subscription_expires_at').eq('id',currentUser.id).single();
-    if(r.data){tier=r.data.subscription_tier;expiresAt=r.data.subscription_expires_at;if(currentProfile){currentProfile.subscription_tier=tier;currentProfile.subscription_expires_at=expiresAt;}}
-  }
-  var isPro=tier==='pro';
-  if(isPro){
-    var expiresStr=expiresAt?
-      'Renews '+new Date(expiresAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):
-      'Active';
-    content.innerHTML=
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'+
-      '<span style="font-size:1.4rem">✈</span>'+
-      '<div>'+
-      '<div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--ink)">FlightDeck Pro</div>'+
-      '<div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);margin-top:2px">'+expiresStr+'</div>'+
-      '</div>'+
-      '<span style="margin-left:auto;background:linear-gradient(135deg,var(--coral),var(--violet));'+
-      'color:#fff;font-family:var(--font-mono);font-size:0.48rem;font-weight:700;'+
-      'padding:3px 8px;border-radius:var(--r-pill)">PRO</span>'+
-      '</div>'+
-      '<button onclick="openManageBilling()" style="width:100%;padding:14px;'+
-      'background:linear-gradient(135deg,var(--coral),var(--violet));'+
-      'color:#fff;border:none;border-radius:var(--r-pill);'+
-      'font-family:var(--font-mono);font-size:0.72rem;font-weight:700;'+
-      'letter-spacing:0.06em;cursor:pointer">MANAGE SUBSCRIPTION ✈</button>';
-  } else {
-    content.innerHTML=
-      '<div style="margin-bottom:12px">'+
-      '<div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;'+
-      'color:var(--ink);margin-bottom:4px">Upgrade to Pro</div>'+
-      '<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);'+
-      'line-height:1.6">Log unlimited flights · $1.99/mo or $19.99/yr</div>'+
-      '</div>'+
-      '<button onclick="showPaywall()" style="width:100%;padding:14px;'+
-      'background:linear-gradient(135deg,var(--coral),var(--violet));'+
-      'color:#fff;border:none;border-radius:var(--r-pill);'+
-      'font-family:var(--font-mono);font-size:0.72rem;font-weight:700;'+
-      'letter-spacing:0.06em;cursor:pointer">UPGRADE NOW ✈</button>';
-  }
-}
-async function openManageBilling(){
-  try{
-    var sessionData=await sb.auth.getSession();
-    var token=sessionData.data.session.access_token;
-    var res=await fetch(
-      'https://sqggnktltpodmytlvray.supabase.co/functions/v1/create-portal',
-      {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({user_id:sessionData.data.session.user.id})}
-    );
-    var data=await res.json();
-    if(data.url){window.open(data.url,'_blank');}
-    else{showToast('Could not open billing portal. Please try again.',true);}
-  }catch(err){
-    showToast('Could not open billing portal.',true);
-    console.error('Billing portal error:',err);
-  }
-}
-
 // ── SETTINGS CONTENT BUILDER ──────────────────────────────────────────
 var _settingsBuilt=false;
 function buildSettingsFooter(){
@@ -7228,39 +6982,6 @@ function checkAccountSuspension(profile){
     '</div>';
   }
 }
-
-// Handle return from Stripe checkout or billing portal
-(function(){
-  var params=new URLSearchParams(window.location.search);
-  if(params.get('billing')==='return'){
-    window.history.replaceState({},'',window.location.pathname);
-    setTimeout(async function(){
-      if(currentUser){
-        var res=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
-        if(res.data){
-          currentProfile=res.data;
-          renderSubscriptionSection();
-        }
-      }
-      showToast('Billing updated.');
-    },1000);
-  } else if(params.get('subscription')==='success'){
-    window.history.replaceState({},'',window.location.pathname);
-    setTimeout(async function(){
-      if(currentUser){
-        var res=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
-        if(res.data){
-          currentProfile=res.data;
-          if(typeof updateFlightCountIndicator==='function') updateFlightCountIndicator();
-        }
-      }
-      showToast('Welcome to FlightDeck Pro! ✈ Your account has been upgraded.');
-    },3000);
-  } else if(params.get('subscription')==='cancelled'){
-    window.history.replaceState({},'',window.location.pathname);
-    showToast('Subscription not completed. You can upgrade anytime from your profile.');
-  }
-})();
 
 </script>
 
@@ -7642,77 +7363,6 @@ function checkAccountSuspension(profile){
       <input type="text" id="deleteAccountConfirm" placeholder="DELETE" oninput="checkDeleteBtn()">
     </div>
     <button id="deleteAccountBtn" class="btn btn-danger" style="width:100%;justify-content:center;opacity:0.5;pointer-events:none" onclick="confirmDeleteAccount()">Delete My Account</button>
-  </div>
-</div>
-
-<!-- PAYWALL SCREEN -->
-<div id="paywallScreen" style="display:none;position:fixed;inset:0;z-index:99000;
-  background:linear-gradient(160deg,rgba(255,200,180,0.97),rgba(220,160,255,0.97));
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  align-items:center;justify-content:center;padding:24px">
-
-  <div style="background:rgba(255,255,255,0.92);backdrop-filter:blur(28px);
-    -webkit-backdrop-filter:blur(28px);
-    border:1px solid rgba(255,255,255,0.95);border-radius:var(--r-xl);
-    padding:36px 28px;max-width:380px;width:100%;text-align:center;
-    box-shadow:0 24px 64px rgba(255,107,107,0.2)">
-
-    <div style="font-size:2.5rem;margin-bottom:12px">✈</div>
-
-    <div id="paywallFlightCount" style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;
-      color:var(--ink);margin-bottom:8px;line-height:1.2">
-      You can only log 15 more flights this year
-    </div>
-
-    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light);
-      margin-bottom:28px;line-height:1.7">
-      Upgrade to FlightDeck Pro to log unlimited flights. Your limit resets every January 1st.
-    </div>
-
-    <!-- Annual plan — highlighted, selected by default -->
-    <div onclick="selectPlan('yearly')" id="paywallYearly"
-      style="border:2px solid var(--coral);border-radius:var(--r-lg);
-      padding:16px 20px;margin-bottom:12px;cursor:pointer;position:relative;
-      background:rgba(255,107,107,0.06);transition:all 0.15s">
-      <div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);
-        background:linear-gradient(135deg,var(--coral),var(--violet));
-        color:#fff;font-family:var(--font-mono);font-size:0.55rem;font-weight:700;
-        padding:3px 14px;border-radius:var(--r-pill);letter-spacing:0.08em;
-        white-space:nowrap">BEST VALUE</div>
-      <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;
-        color:var(--ink)">$19.99 / year</div>
-      <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);
-        margin-top:3px">Billed annually · Save 17%</div>
-    </div>
-
-    <!-- Monthly plan -->
-    <div onclick="selectPlan('monthly')" id="paywallMonthly"
-      style="border:2px solid var(--glass-border);border-radius:var(--r-lg);
-      padding:16px 20px;margin-bottom:24px;cursor:pointer;
-      background:transparent;transition:all 0.15s">
-      <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;
-        color:var(--ink)">$1.99 / month</div>
-      <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);
-        margin-top:3px">Billed monthly · Cancel anytime</div>
-    </div>
-
-    <!-- CTA button -->
-    <button id="paywallContinueBtn" onclick="handleSubscribe()"
-      style="width:100%;background:linear-gradient(135deg,var(--coral),var(--violet));
-      color:#fff;border:none;border-radius:var(--r-pill);padding:16px;
-      font-family:var(--font-mono);font-size:0.78rem;font-weight:700;
-      letter-spacing:0.08em;cursor:pointer;margin-bottom:10px;
-      box-shadow:0 8px 24px rgba(255,107,107,0.3);transition:all 0.15s">
-      SUBSCRIBE — $19.99/yr
-    </button>
-
-    <button onclick="hidePaywall()"
-      style="background:none;border:none;font-family:var(--font-mono);
-      font-size:0.65rem;color:var(--ink-light);cursor:pointer;
-      text-decoration:underline;padding:4px">
-      Maybe Later
-    </button>
-
   </div>
 </div>
 
