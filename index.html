@@ -1598,6 +1598,46 @@ body.fd .fd-set-foot{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',
 .fd-stand-dot.warn{background:#f5a524;box-shadow:0 0 0 4px color-mix(in srgb,#f5a524 18%,transparent)}
 .fd-add-photo{border:1.5px dashed color-mix(in srgb,var(--coral) 45%,transparent);border-radius:16px;padding:13px;text-align:center;cursor:pointer;font:500 14px 'Inter',sans-serif;color:var(--coral);background:color-mix(in srgb,var(--coral) 6%,transparent)}
 .fd-add-photo:active{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+
+/* edit profile */
+body.fd .setup-screen.fd-ep{background:var(--fd-bg)!important;backdrop-filter:none!important;align-items:flex-start!important;justify-content:center;overflow-y:auto;padding:0!important}
+body.fd .fd-ep-box,body.fd.dark-mode .fd-ep-box{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;max-width:640px!important;width:100%;padding:max(10px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))!important;text-align:left!important}
+.fd-ep-bar{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;min-height:44px;margin-bottom:4px}
+.fd-ep-cancel{justify-self:start;background:none;border:none;color:var(--coral);font:400 17px 'Inter',sans-serif;padding:8px 0;cursor:pointer}
+body.fd .fd-ep-title{grid-column:2;text-align:center;font:600 17px 'Inter',sans-serif!important;color:var(--fd-ink)!important;margin:0!important;letter-spacing:-0.01em!important}
+.fd-ep-sub{text-align:center;color:var(--fd-dim)!important;font:400 14px 'Inter',sans-serif!important;margin:0 0 4px!important}
+.fd-ep-avatar{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 6px}
+.fd-ep-av{position:relative;background:none;border:none;padding:0;cursor:pointer;border-radius:50%}
+.fd-ep-av #setupAvatarPreview{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 40px 'Space Grotesk',sans-serif;color:#fff;overflow:hidden;box-shadow:0 0 0 3px var(--fd-card),0 0 0 4.5px color-mix(in srgb,var(--coral) 55%,transparent)}
+.fd-ep-cam{position:absolute;right:0;bottom:2px;width:30px;height:30px;border-radius:50%;background:var(--fd-card);color:var(--fd-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,0.18);border:0.5px solid var(--fd-line)}
+.fd-ep-link{background:none;border:none;color:var(--coral);font:500 15px 'Inter',sans-serif;cursor:pointer;padding:4px 0;white-space:nowrap}
+body.fd .fd-ep-colors{padding:12px 14px}
+body.fd .fd-ep .avatar-colors{display:grid!important;grid-template-columns:repeat(8,1fr);gap:8px;margin:0!important;justify-items:center}
+body.fd .fd-ep .avatar-color-opt{width:30px;height:30px;border:none!important;padding:0;box-shadow:0 0 0 2px var(--fd-card);transition:transform .15s,box-shadow .15s}
+body.fd .fd-ep .avatar-color-opt.selected{transform:none!important;box-shadow:0 0 0 2px var(--fd-card),0 0 0 4px var(--fd-ink)}
+.fd-ep-row{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 16px;border-top:0.5px solid var(--fd-line);cursor:text}
+.fd-set-group>.fd-ep-row:first-child,.fd-set-group>.fd-ep-row[style*="none"]+.fd-ep-row{border-top:none}
+.fd-ep-l{flex:none;width:112px;font:400 15.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;color:var(--fd-ink)}
+.fd-ep-val{flex:1;min-width:0;font:400 15.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;color:var(--fd-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.fd .setup-box input.fd-ep-in,body.fd.dark-mode .setup-box input.fd-ep-in,body.fd .fd-ep-in{flex:1;min-width:0;background:transparent!important;border:none!important;box-shadow:none!important;outline:none;padding:10px 0!important;font:400 16px -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif!important;color:var(--fd-ink)!important;border-radius:0!important;width:auto!important}
+.fd-ep-in::placeholder{color:var(--fd-dim);opacity:.8}
+.fd-ep-err{min-height:18px;margin:12px 16px 4px;font:500 13px 'Inter',sans-serif;color:#e5484d}
+body.fd .fd-ep-save{width:100%;margin-top:4px}
+
+/* map <-> globe switch */
+.fd-globe{z-index:9001!important}
+.fd-globe-maptog{position:absolute;left:12px;bottom:12px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:none;background:var(--fd-fill,rgba(118,118,128,.12));color:var(--fd-ink,#1a1020);font:600 15px 'Inter',sans-serif;cursor:pointer}
+.fd-globe-maptog:active,.fd-globe-done:active,.fd-swap-btn:active{transform:scale(.96)}
+.fd-swap-btn{position:absolute;top:max(20px,env(safe-area-inset-top));left:16px;z-index:9002;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 82%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);color:var(--fd-ink,#1a1020);font:600 14px 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fd-swap-btn svg{color:var(--coral)}
+.fd-globe-maptog:focus-visible,.fd-swap-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-swap-done{left:auto;right:16px}
+.fd-swap-done svg{color:var(--fd-dim,#888)}
+#mapFullOverlay{background:var(--fd-bg,#f6f3f1)}
+body.fd #mapFull.leaflet-container{background:var(--fd-bg)!important}
+body.fd.dark-mode #mapFull.leaflet-container{background:#121016!important}
+#mapFull .leaflet-top.leaflet-left{top:calc(max(20px,env(safe-area-inset-top)) + 46px)}
+.fd-ep-row .fd-ep-link{margin-left:auto}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1717,58 +1757,38 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 </div>
 
 <!-- PROFILE SETUP SCREEN -->
-<div class="setup-screen" id="setupScreen" style="display:none">
-  <div class="setup-box">
-    <div class="setup-title">Set up your <span>profile</span></div>
-    <div class="setup-sub">Choose a username and personalize</div>
-    <div style="display:flex;justify-content:center;margin-bottom:20px;flex-direction:column;align-items:center">
-      <div style="position:relative;display:inline-block;cursor:pointer" onclick="document.getElementById('avatarPhotoInput').click()">
-        <div id="setupAvatarPreview" style="width:72px;height:72px;border-radius:50%;background:#ff6b6b;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;overflow:hidden">J</div>
-        <div style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;font-size:0.75rem;box-shadow:0 1px 4px rgba(0,0,0,0.15)">📷</div>
-      </div>
+<div class="setup-screen fd-ep" id="setupScreen" style="display:none">
+  <div class="setup-box fd-ep-box">
+    <div class="fd-ep-bar">
+      <button id="setupCancelBtn" type="button" class="fd-ep-cancel" onclick="document.getElementById('setupScreen').style.display='none'" style="display:none">Cancel</button>
+      <div class="setup-title fd-ep-title" id="setupTitle">Set up your profile</div>
+      <span class="fd-ep-spacer"></span>
+    </div>
+    <div class="setup-sub fd-ep-sub" id="setupSub">Choose a username and make it yours</div>
+    <div class="fd-ep-avatar">
+      <button type="button" class="fd-ep-av" onclick="document.getElementById('avatarPhotoInput').click()" aria-label="Change profile photo">
+        <div id="setupAvatarPreview" style="background:#ff6b6b">J</div>
+        <span class="fd-ep-cam" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      </button>
       <input type="file" id="avatarPhotoInput" accept="image/jpeg,image/png,image/webp,image/heic" style="display:none" onchange="handleAvatarPhotoSelect(this)">
-      <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--ink-light);text-align:center;margin-top:4px;margin-bottom:8px">Tap to add photo</div>
+      <button type="button" class="fd-ep-link" onclick="document.getElementById('avatarPhotoInput').click()">Change photo</button>
     </div>
-    <div class="avatar-colors" id="avatarColors">
-      <div class="avatar-color-opt selected" style="background:#ff6b6b" onclick="selectAvatarColor('#ff6b6b',this)"></div>
-      <div class="avatar-color-opt" style="background:#f59e0b" onclick="selectAvatarColor('#f59e0b',this)"></div>
-      <div class="avatar-color-opt" style="background:#10b981" onclick="selectAvatarColor('#10b981',this)"></div>
-      <div class="avatar-color-opt" style="background:#a78bfa" onclick="selectAvatarColor('#a78bfa',this)"></div>
-      <div class="avatar-color-opt" style="background:#ef4444" onclick="selectAvatarColor('#ef4444',this)"></div>
-      <div class="avatar-color-opt" style="background:#f87171" onclick="selectAvatarColor('#f87171',this)"></div>
-      <div class="avatar-color-opt" style="background:#60a5fa" onclick="selectAvatarColor('#60a5fa',this)"></div>
-      <div class="avatar-color-opt" style="background:#fb923c" onclick="selectAvatarColor('#fb923c',this)"></div>
+    <div class="fd-set-h">Avatar color</div>
+    <div class="fd-set-group fd-ep-colors"><div class="avatar-colors" id="avatarColors"><button type="button" class="avatar-color-opt selected" data-c="#ff6b6b" style="background:#ff6b6b" aria-label="Avatar color #ff6b6b" onclick="selectAvatarColor('#ff6b6b',this)"></button><button type="button" class="avatar-color-opt" data-c="#f59e0b" style="background:#f59e0b" aria-label="Avatar color #f59e0b" onclick="selectAvatarColor('#f59e0b',this)"></button><button type="button" class="avatar-color-opt" data-c="#10b981" style="background:#10b981" aria-label="Avatar color #10b981" onclick="selectAvatarColor('#10b981',this)"></button><button type="button" class="avatar-color-opt" data-c="#a78bfa" style="background:#a78bfa" aria-label="Avatar color #a78bfa" onclick="selectAvatarColor('#a78bfa',this)"></button><button type="button" class="avatar-color-opt" data-c="#ef4444" style="background:#ef4444" aria-label="Avatar color #ef4444" onclick="selectAvatarColor('#ef4444',this)"></button><button type="button" class="avatar-color-opt" data-c="#f87171" style="background:#f87171" aria-label="Avatar color #f87171" onclick="selectAvatarColor('#f87171',this)"></button><button type="button" class="avatar-color-opt" data-c="#60a5fa" style="background:#60a5fa" aria-label="Avatar color #60a5fa" onclick="selectAvatarColor('#60a5fa',this)"></button><button type="button" class="avatar-color-opt" data-c="#fb923c" style="background:#fb923c" aria-label="Avatar color #fb923c" onclick="selectAvatarColor('#fb923c',this)"></button></div></div>
+    <div class="fd-set-h">Profile</div>
+    <div class="fd-set-group">
+      <div class="fd-ep-row" id="setupDisplayNameRow" style="display:none"><span class="fd-ep-l">Name</span><span id="setupDisplayNameVal" class="fd-ep-val"></span><button type="button" class="fd-ep-link" onclick="openChangeName()">Change</button></div>
+      <label class="fd-ep-row"><span class="fd-ep-l">Username</span><input class="fd-ep-in" type="text" id="setupUsername" placeholder="e.g. johndoe" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')"></label>
+      <label class="fd-ep-row"><span class="fd-ep-l">Bio</span><input class="fd-ep-in" type="text" id="setupBio" placeholder="e.g. Aviation enthusiast ✈"></label>
     </div>
-    <div class="field" id="setupDisplayNameRow" style="margin-bottom:12px;text-align:left;display:none">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Display Name</label>
-      <div style="display:flex;align-items:center;gap:10px">
-        <div id="setupDisplayNameVal" style="flex:1;background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink-mid);font-family:var(--font-mono);font-size:0.88rem;border-radius:var(--r-md);padding:10px 14px;opacity:0.85"></div>
-        <button type="button" onclick="openChangeName()" style="white-space:nowrap;background:none;border:1px solid var(--accent-line);color:var(--coral);font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:var(--r-pill);padding:8px 14px;cursor:pointer">Change →</button>
-      </div>
+    <div class="fd-set-h">Flying</div>
+    <div class="fd-set-group">
+      <label class="fd-ep-row"><span class="fd-ep-l">Home airport</span><input class="fd-ep-in" type="text" id="setupHomeAirport" placeholder="e.g. SFO" maxlength="4" oninput="this.value=this.value.toUpperCase()"></label>
+      <label class="fd-ep-row"><span class="fd-ep-l">Favorite plane</span><input class="fd-ep-in" type="text" id="setupFavPlane" placeholder="e.g. Boeing 737"></label>
+      <label class="fd-ep-row"><span class="fd-ep-l">Favorite airline</span><input class="fd-ep-in" type="text" id="setupFavAirline" placeholder="e.g. Delta"></label>
     </div>
-    <div class="field" style="margin-bottom:12px;text-align:left">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Username *</label>
-      <input type="text" id="setupUsername" placeholder="e.g. johndoe" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_.]/g,'')">
-    </div>
-    <div class="field" style="margin-bottom:12px;text-align:left">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Bio <span style="opacity:0.6">(optional)</span></label>
-      <input type="text" id="setupBio" placeholder="e.g. Aviation enthusiast ✈" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none">
-    </div>
-    <div class="field" style="margin-bottom:12px;text-align:left">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Home Airport <span style="opacity:0.6">(optional)</span></label>
-      <input type="text" id="setupHomeAirport" placeholder="e.g. SFO" maxlength="4" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none" oninput="this.value=this.value.toUpperCase()">
-    </div>
-    <div class="field" style="margin-bottom:12px;text-align:left">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Favorite Plane <span style="opacity:0.6">(optional)</span></label>
-      <input type="text" id="setupFavPlane" placeholder="e.g. Boeing 737" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none">
-    </div>
-    <div class="field" style="margin-bottom:12px;text-align:left">
-      <label style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-dim);display:block;margin-bottom:6px">Favorite Airline <span style="opacity:0.6">(optional)</span></label>
-      <input type="text" id="setupFavAirline" placeholder="e.g. Delta" style="background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);color:var(--ink);font-family:var(--font-mono);font-size:16px;border-radius:var(--r-md);padding:10px 14px;width:100%;outline:none">
-    </div>
-    <div id="setupError" style="font-family:var(--font-mono);font-size:0.62rem;color:var(--red);margin-bottom:10px;min-height:16px"></div>
-    <button id="setupSaveBtn" onclick="saveProfile()" class="pw-btn">Save profile</button>
-    <button id="setupCancelBtn" onclick="document.getElementById('setupScreen').style.display='none'" style="display:none;width:100%;background:none;border:1px solid var(--border);color:var(--ink-light);font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;border-radius:var(--r-pill);padding:13px;cursor:pointer;margin-top:8px;transition:all 0.15s">Cancel</button>
+    <div id="setupError" class="fd-ep-err"></div>
+    <button id="setupSaveBtn" onclick="saveProfile()" class="pw-btn fd-ep-save">Save profile</button>
   </div>
 </div>
 
@@ -2149,7 +2169,8 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 <!-- FULLSCREEN MAP OVERLAY -->
 <div id="mapFullOverlay" style="position:fixed;inset:0;z-index:9000;display:none;opacity:0;transition:opacity 0.3s ease">
   <div id="mapFull" style="width:100%;height:100%"></div>
-  <button onclick="collapseMap()" style="position:absolute;top:max(20px,env(safe-area-inset-top));right:16px;z-index:9002;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.95);border-radius:var(--r-pill);padding:8px 16px;font-family:var(--font-mono);font-size:0.68rem;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,0.12)">
+  <button type="button" class="fd-swap-btn fd-swap-map" onclick="fdMapToGlobe()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>3D globe</button>
+  <button type="button" class="fd-swap-btn fd-swap-done" onclick="collapseMap()">
     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"/></svg>
     Done
   </button>
@@ -4295,8 +4316,10 @@ async function handleLogout(){
 
 // ── FULLSCREEN MAP ────────────────────────────────────────────────────
 var mapFull=null;var mapFullLayers=[];
-function expandMap(){
+function expandMap(flights,opts){
+  window._fdFullFlights=Array.isArray(flights)?flights:null;window._fdFullOpts=Array.isArray(flights)?(opts||{}):{own:true};
   var overlay=document.getElementById('mapFullOverlay');
+  if(overlay.parentNode!==document.body)document.body.appendChild(overlay);
   overlay.style.display='block';
   requestAnimationFrame(function(){overlay.style.opacity='1';});
   document.body.style.overflow='hidden';
@@ -4309,7 +4332,11 @@ function expandMap(){
     mapFull.setView(map.getCenter(),map.getZoom());
     renderFullMap();
   }
-  setTimeout(function(){mapFull.invalidateSize();},100);
+  setTimeout(function(){mapFull.invalidateSize();
+    var FL=window._fdFullFlights;if(!FL||!FL.length)return;
+    var pts=[];FL.forEach(function(f){var A=AIRPORTS[f.dep],B=AIRPORTS[f.arr];if(A&&B)pts=pts.concat(geodesicArc(A.lat,A.lon,B.lat,B.lon));});
+    if(pts.length)mapFull.fitBounds(L.latLngBounds(pts),{padding:[60,60],maxZoom:5,animate:false});
+  },100);
 }
 function collapseMap(){
   var overlay=document.getElementById('mapFullOverlay');
@@ -4319,17 +4346,18 @@ function collapseMap(){
   document.getElementById('mapAirportCard').style.display='none';
 }
 function renderFullMap(){
+  var FL=window._fdFullFlights||flightData;
   mapFullLayers.forEach(function(l){mapFull.removeLayer(l);});mapFullLayers=[];
   var rm={};
-  flightData.forEach(function(f){var k=[f.dep,f.arr].sort().join('-');if(!rm[k])rm[k]={dep:f.dep,arr:f.arr,count:0};rm[k].count++;});
+  FL.forEach(function(f){var k=[f.dep,f.arr].sort().join('-');if(!rm[k])rm[k]={dep:f.dep,arr:f.arr,count:0};rm[k].count++;});
   Object.values(rm).forEach(function(r){var A=AIRPORTS[r.dep],B=AIRPORTS[r.arr];if(!A||!B)return;var opts={color:getThemeColor('--coral')||'#ff6b6b',weight:Math.min(1.4+r.count*0.25,3.2),opacity:0.62,lineCap:'round',lineJoin:'round',smoothFactor:1,interactive:false};var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);[-360,0,360].forEach(function(off){var seg=off===0?arc:arc.map(function(p){return[p[0],p[1]+off];});var l=L.polyline(seg,opts).addTo(mapFull);mapFullLayers.push(l);});});
-  var cnt={};flightData.forEach(function(f){cnt[f.dep]=(cnt[f.dep]||0)+1;cnt[f.arr]=(cnt[f.arr]||0)+1;});
-  var used=new Set(flightData.map(function(f){return f.dep;}).concat(flightData.map(function(f){return f.arr;})));
+  var cnt={};FL.forEach(function(f){cnt[f.dep]=(cnt[f.dep]||0)+1;cnt[f.arr]=(cnt[f.arr]||0)+1;});
+  var used=new Set(FL.map(function(f){return f.dep;}).concat(FL.map(function(f){return f.arr;})));
   used.forEach(function(code){
     var ap=AIRPORTS[code];if(!ap)return;
     var fc=cnt[code]||0,r=Math.max(2,Math.min(7,2+fc*0.35));
-    var deps=flightData.filter(function(f){return f.dep===code;}).length;
-    var arrs=flightData.filter(function(f){return f.arr===code;}).length;
+    var deps=FL.filter(function(f){return f.dep===code;}).length;
+    var arrs=FL.filter(function(f){return f.arr===code;}).length;
     var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.95,color:document.body.classList.contains('dark-mode')?'#1b1920':'#fff',weight:1.5}).addTo(mapFull);
     mk.on('click',function(e){
       L.DomEvent.stopPropagation(e);
@@ -5529,7 +5557,7 @@ function fdEnsureGlobe(){
   el=document.createElement('div');el.id='fdGlobe';el.className='fd-globe';
   el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Flight globe');
   el.innerHTML=
-    '<div class="fd-globe-bar"><div class="fd-globe-titles"><h2 class="fd-globe-title">Your routes</h2><div class="fd-globe-sub" id="fdGlobeSub">&nbsp;</div></div>'+
+    '<div class="fd-globe-bar"><button type="button" class="fd-globe-maptog" id="fdGlobeMapBtn" onclick="fdGlobeToMap()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</button><div class="fd-globe-titles"><h2 class="fd-globe-title">Your routes</h2><div class="fd-globe-sub" id="fdGlobeSub">&nbsp;</div></div>'+
     '<button type="button" class="fd-globe-done" onclick="closeGlobe()">Done</button></div>'+
     '<div class="fd-globe-stage" id="fdGlobeStage">'+
       '<svg id="fdGlobeSvg" aria-hidden="false"><defs>'+
@@ -5556,6 +5584,7 @@ async function openGlobe(flights,opts){
   document.body.classList.add('fd-globe-lock');
   var msg=document.getElementById('fdGlobeMsg');msg.style.display='';msg.textContent='Loading globe…';
   document.getElementById('fdGlobeSub').textContent=opts.who?opts.who:'\u00a0';
+  window._fdGlobeSrc={flights:flights,opts:opts};
   try{
     var land=await fdGlobeLibs();
     var codes={};flights.forEach(function(f){codes[f.dep]=1;codes[f.arr]=1;});
@@ -5565,6 +5594,19 @@ async function openGlobe(flights,opts){
   }catch(e){
     msg.textContent='Couldn\u2019t load the globe. Check your connection and try again.';
   }
+}
+// ── Jump between the fullscreen map and the 3D globe ──
+function fdMapToGlobe(){
+  var o=window._fdFullOpts||{own:true};
+  var fl=window._fdFullFlights||flightData;
+  openGlobe(fl,o);
+  setTimeout(collapseMap,60);
+}
+function fdGlobeToMap(){
+  var src=window._fdGlobeSrc||{flights:flightData,opts:{own:true}};
+  var own=!!(src.opts&&src.opts.own&&!src.opts.who);
+  expandMap(own?undefined:src.flights,src.opts);
+  setTimeout(closeGlobe,60);
 }
 function closeGlobe(){
   var el=document.getElementById('fdGlobe');if(!el)return;
@@ -6859,8 +6901,7 @@ async function showEditProfile(){
     var prev=document.getElementById('setupAvatarPreview');
     if(prev) prev.style.background=profile.avatar_color;
     document.querySelectorAll('.avatar-color-opt').forEach(function(el){
-      var c=el.style.background||el.style.backgroundColor||'';
-      el.classList.toggle('selected',c.replace(/\s/g,'')===profile.avatar_color.replace(/\s/g,''));
+      el.classList.toggle('selected',(el.getAttribute('data-c')||'').toLowerCase()===String(profile.avatar_color).toLowerCase());
     });
   }
   // Pre-fill avatar initial or photo
@@ -6879,10 +6920,12 @@ async function showEditProfile(){
   var dnVal=document.getElementById('setupDisplayNameVal');
   if(dnRow&&dnVal){
     dnVal.textContent=profile.display_name||name;
-    dnRow.style.display='block';
+    dnRow.style.display='flex';
   }
   document.getElementById('setupError').textContent='';
   document.getElementById('setupCancelBtn').style.display='block';
+  var stt=document.getElementById('setupTitle');if(stt)stt.textContent='Edit profile';
+  var sts=document.getElementById('setupSub');if(sts)sts.style.display='none';
   document.getElementById('setupScreen').style.display='flex';
 }
 
