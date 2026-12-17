@@ -2751,10 +2751,10 @@ function hideLoading(){
 
 // ── MAP ───────────────────────────────────────────────────────────────
 // Map tiles: clean light/dark basemap that follows dark mode
-function fdTileUrl(){return document.body.classList.contains('dark-mode')?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';}
+function fdTileUrl(){return 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';}
 var _fdTileLayers=[];
 function fdAddTiles(m){
-  var l=L.tileLayer(fdTileUrl(),{subdomains:'abcd',maxZoom:19,keepBuffer:4,updateWhenZooming:false,updateWhenIdle:false,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(m);
+  var l=L.tileLayer(fdTileUrl(),{subdomains:'abc',maxZoom:19,keepBuffer:4,updateWhenZooming:false,updateWhenIdle:false,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
   _fdTileLayers.push(l);
   L.control.attribution({prefix:false,position:'bottomright'}).addTo(m);
   return l;
