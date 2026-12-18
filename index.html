@@ -1221,7 +1221,7 @@ body.fd .share-toggle-switch input:checked+.share-toggle-slider:before{transform
 body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal),
 body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal){
   background:var(--fd-bg)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-sheet-shadow)!important;backdrop-filter:none!important;color:var(--fd-ink)}
-body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followListOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#publicAccountOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#publicAccountOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.fd :is(.modal-title,.sheet-title){font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700;color:var(--fd-ink)!important}
 body.fd :is(.modal-title,.sheet-title) span{color:inherit!important}
 body.fd :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer),body.fd.dark-mode :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer){background:transparent!important;border-color:var(--fd-line)!important}
@@ -1638,6 +1638,67 @@ body.fd #mapFull.leaflet-container{background:var(--fd-bg)!important}
 body.fd.dark-mode #mapFull.leaflet-container{background:#121016!important}
 #mapFull .leaflet-top.leaflet-left{top:calc(max(20px,env(safe-area-inset-top)) + 46px)}
 .fd-ep-row .fd-ep-link{margin-left:auto}
+/* followers / following page */
+body.fd .fd-conn-header{display:grid!important;grid-template-columns:60px 1fr 60px;align-items:center}
+.fd-back-btn{display:flex;align-items:center;gap:2px;background:none;border:none;padding:4px 0;cursor:pointer;color:var(--fd-accent-text);font:500 16px 'Inter',sans-serif}
+body.fd.dark-mode .fd-back-btn{color:var(--fd-accent)}
+.fd-conn-who{text-align:center;font:600 17px 'Inter',sans-serif;color:var(--fd-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-conn-wrap{max-width:640px;margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.fd-conn-search{margin:4px 16px 12px}
+.fd-conn-list{padding:0 16px;min-height:50vh}
+.fd-conn-card{background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:18px;overflow:hidden;box-shadow:var(--fd-shadow)}
+.fd-conn-row{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;min-height:64px;box-sizing:border-box}
+.fd-conn-row+.fd-conn-row{border-top:0.5px solid var(--fd-line)}
+.fd-conn-row:active{background:var(--fd-fill-2)}
+.fd-conn-txt{flex:1;min-width:0}
+.fd-conn-name{display:block;font:600 15px 'Inter',sans-serif;color:var(--fd-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-conn-user{display:block;font:400 13px 'Inter',sans-serif;color:var(--fd-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-conn-act{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.fd-conn-act .follow-pill{min-width:92px;text-align:center}
+.fd-conn-more{display:grid;place-items:center;width:32px;height:32px;border:none;background:none;border-radius:50%;color:var(--fd-dim);cursor:pointer}
+.fd-conn-more:active{background:var(--fd-fill)}
+.fd-conn-you{font:500 13px 'Inter',sans-serif;color:var(--fd-dim);padding:0 8px}
+.fd-conn-empty{text-align:center;padding:60px 20px;font:400 15px 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-conn-sheet{display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.fd-danger-btn{width:100%;background:#ff3b30!important;color:#fff!important;border:none!important;padding:14px!important}
+/* tag people on a flight */
+.fd-tagpick{margin-top:14px}
+.fd-tagpick:empty{display:none}
+.fd-tp{background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:16px;padding:12px 14px}
+.fd-tp-label{font:600 15px 'Inter',sans-serif;color:var(--fd-ink)}
+.fd-tp-hint{font:400 12px 'Inter',sans-serif;color:var(--fd-dim);margin:2px 0 10px}
+.fd-tp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fd-tp-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 3px;border-radius:999px;background:var(--fd-fill);max-width:100%}
+.fd-tp-chip-name{font:500 13px 'Inter',sans-serif;color:var(--fd-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.fd-tp-badge{font:500 11px 'Inter',sans-serif;color:var(--fd-dim);background:var(--fd-card);border-radius:999px;padding:1px 7px}
+.fd-tp-badge.ok{color:#1f9d55}.fd-tp-badge.no{color:#d93025}
+.fd-tp-x{border:none;background:none;color:var(--fd-dim);font-size:17px;line-height:1;width:22px;height:22px;border-radius:50%;cursor:pointer;padding:0}
+.fd-tp-add{display:inline-flex;align-items:center;gap:5px;border:1px dashed color-mix(in srgb,var(--fd-accent) 60%,transparent);background:none;color:var(--fd-accent-text);border-radius:999px;padding:5px 12px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+body.fd.dark-mode .fd-tp-add{color:var(--fd-accent)}
+.fd-tp-search{margin-top:10px}
+.fd-tp-done{border:none;background:none;color:var(--fd-accent-text);font:600 14px 'Inter',sans-serif;cursor:pointer;padding:0 4px}
+body.fd.dark-mode .fd-tp-done{color:var(--fd-accent)}
+.fd-tp-results{max-height:240px;overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+.fd-tp-row{display:flex;align-items:center;gap:10px;width:100%;padding:7px 4px;border:none;background:none;text-align:left;cursor:pointer;border-radius:10px}
+.fd-tp-row:active,.fd-tp-row:hover{background:var(--fd-fill-2)}
+.fd-tp-row-txt{display:flex;flex-direction:column;min-width:0}
+.fd-tp-empty{font:400 13px 'Inter',sans-serif;color:var(--fd-dim);padding:10px 4px}
+.fd-with{display:flex;align-items:center;gap:4px;font:400 12px 'Inter',sans-serif;color:var(--fd-dim);margin-top:2px}
+.fd-with svg{flex-shrink:0}
+.fd-with-name{color:var(--fd-ink);font-weight:600;cursor:pointer}
+.fd-with-pending{font-style:italic}
+.fd-notif-route{font-weight:600;color:var(--fd-ink)}
+.notif-tag-btn{flex-shrink:0;border:none;border-radius:999px;padding:6px 14px;background:var(--fd-grad);color:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.fd-nic-plane{background:var(--violet)}
+.fd-tag-who{display:flex;align-items:center;gap:10px;font:400 15px 'Inter',sans-serif;color:var(--fd-ink);margin:4px 0 14px}
+.fd-tag-card{background:var(--fd-card-2);border:0.5px solid var(--fd-line);border-radius:16px;padding:14px;margin-bottom:14px}
+.fd-tag-img{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.fd-tag-route{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:var(--fd-ink)}
+.fd-tag-route span{color:var(--fd-accent)}
+.fd-tag-note{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin-top:8px}
+.fd-tag-share{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 16px;cursor:pointer}
+.fd-tag-accept,.fd-tag-decline{width:100%;margin-bottom:8px;padding:14px!important}
+body.fd #screenConnections .fd-conn-search input#connSearch,body.fd .fd-tagpick .fd-search-field input.fd-tp-input,body.fd.dark-mode #screenConnections .fd-conn-search input#connSearch,body.fd.dark-mode .fd-tagpick .fd-search-field input.fd-tp-input{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%;flex:1;min-width:0;outline:none;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;-webkit-appearance:none;appearance:none}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1866,6 +1927,26 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
   <div id="profileContent"></div>
 </div>
 
+<!-- CONNECTIONS SCREEN (followers / following) -->
+<div class="screen" id="screenConnections">
+  <div class="screen-header fd-conn-header">
+    <button class="fd-back-btn" onclick="closeConnections()" aria-label="Back"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
+    <div class="fd-conn-who" id="connWho"></div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="fd-conn-wrap">
+    <div class="profile-tab-bar fd-conn-tabs" role="tablist">
+      <button class="profile-tab active" id="connTabFollowers" onclick="setConnTab('followers')" role="tab">Followers</button>
+      <button class="profile-tab" id="connTabFollowing" onclick="setConnTab('following')" role="tab">Following</button>
+    </div>
+    <div class="fd-search-field fd-conn-search">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="connSearch" type="search" placeholder="Search" autocomplete="off" oninput="filterConnections(this.value)" aria-label="Search people">
+    </div>
+    <div id="connList" class="fd-conn-list"></div>
+  </div>
+</div>
+
 <!-- SETTINGS SCREEN -->
 <div class="screen" id="screenSettings">
   <div class="screen-header">
@@ -1990,6 +2071,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
     </div>
 
+    <div class="fd-tagpick af-tagpick-s1" data-prefix="af"></div>
     <button class="btn btn-cyan af-primary" id="afLookupBtn" type="button">Continue</button>
     <button class="af-link" id="afManualBtn" type="button">Skip to the full form</button>
   </div>
@@ -2089,6 +2171,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           <span class="share-toggle-slider"></span>
         </label>
       </div>
+      <div class="fd-tagpick full" data-prefix="af"></div>
 
 
 
@@ -2404,6 +2487,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
               <span class="share-toggle-slider"></span>
             </label>
           </div>
+          <div class="fd-tagpick full" data-prefix="f"></div>
           <div class="field full" id="f-share-note-wrap" style="display:none">
             <label>Share Caption <span class="field-hint">(optional)</span></label>
             <input type="text" id="f-share-note" placeholder="e.g. Amazing flight to Doha! 🇶🇦">
@@ -2501,6 +2585,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
             <span class="share-toggle-slider"></span>
           </label>
         </div>
+        <div class="fd-tagpick full" data-prefix="sf"></div>
         <div class="field full" id="sf-share-note-wrap" style="display:none">
           <label>Share Caption <span class="field-hint">(optional)</span></label>
           <input type="text" id="sf-share-note" placeholder="e.g. Amazing flight! 🛫">
@@ -3168,6 +3253,7 @@ function openModal(){
   document.getElementById('f-dep-lookup').value='';
   document.getElementById('f-arr-lookup').value='';
   resetPhotoUpload('f');
+  tagPickerInit('f',null);
 }
 function closeModal(){
   document.getElementById('modalOverlay').classList.remove('open');
@@ -3301,7 +3387,8 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
       if(afPhotoResult){savedFlight.image_url=afPhotoResult.imageUrl;savedFlight.thumb_url=afPhotoResult.thumbUrl;savedFlight.has_image=true;}
     }
     flightData.push(savedFlight);
-    showToast('Flight added!');
+    var afTagged=await saveFlightTags('af',savedFlight.id);
+    showToast('Flight added!'+tagSavedSuffix(afTagged));
     renderAll();
     switchScreen(addFlightReturnScreen||'mylog');
   }catch(err){
@@ -3319,6 +3406,7 @@ function cancelAddFlight(){
   switchScreen(addFlightReturnScreen||'mylog');
 }
 function resetAddFlightScreen(){
+  tagPickerInit('af',null);
   // Step visibility
   document.getElementById('addFlightStep1').style.display='block';
   document.getElementById('addFlightStep2').style.display='none';
@@ -3475,6 +3563,7 @@ function openSheet(){
   document.getElementById('sLookupSuccessBanner').style.display='none';
   document.getElementById('sLookupError').textContent='';
   resetPhotoUpload('sf');
+  tagPickerInit('sf',null);
   // Apply default privacy setting
   var isPrivate=typeof getDefaultPrivate==='function'&&getDefaultPrivate();
   var shareEl=document.getElementById('sf-share');
@@ -3560,7 +3649,8 @@ document.getElementById('sheetSubmitBtn').addEventListener('click',async functio
     var idx=flightData.findIndex(function(f){return String(f.id)===String(editingSheetFlightId);});
     if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
     if(idx!==-1&&sfPhotoResult){flightData[idx].image_url=sfPhotoResult.imageUrl;flightData[idx].thumb_url=sfPhotoResult.thumbUrl;flightData[idx].has_image=true;}
-    lastMapRenderCount=-1;closeSheet();renderAll();setSyncStatus('connected','SYNCED');showToast('Flight updated!');
+    var sfTagged=await saveFlightTags('sf',editingSheetFlightId);
+    lastMapRenderCount=-1;closeSheet();renderAll();setSyncStatus('connected','SYNCED');showToast('Flight updated!'+tagSavedSuffix(sfTagged));
   } else {
     var nextN=flightData.length?Math.max.apply(null,flightData.map(function(f){return f.n;}))+1:1;
     flightObj.n=nextN;
@@ -3572,7 +3662,8 @@ document.getElementById('sheetSubmitBtn').addEventListener('click',async functio
     if(hasPendingPhoto&&saveBtn2) saveBtn2.textContent='Saving... uploading photo';
     if(hasPendingPhoto){var sfNewResult=await uploadFlightPhoto('sf',savedFlight.id,currentUser.id);if(sfNewResult){savedFlight.image_url=sfNewResult.imageUrl;savedFlight.thumb_url=sfNewResult.thumbUrl;savedFlight.has_image=true;}}
     flightData.push(savedFlight);
-    closeSheet();renderAll();setSyncStatus('connected','SYNCED');showToast('Flight added!');
+    var sfTagged2=await saveFlightTags('sf',savedFlight.id);
+    closeSheet();renderAll();setSyncStatus('connected','SYNCED');showToast('Flight added!'+tagSavedSuffix(sfTagged2));
   }
 });
 document.getElementById('sheetDeleteBtn').addEventListener('click',function(){
@@ -3669,8 +3760,9 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
     var idx=flightData.findIndex(function(f){return String(f.id)===String(editingFlightId);});
     if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
     if(idx!==-1&&fPhotoResult){flightData[idx].image_url=fPhotoResult.imageUrl;flightData[idx].thumb_url=fPhotoResult.thumbUrl;flightData[idx].has_image=true;}
+    var fTagged=await saveFlightTags('f',editingFlightId);
     lastMapRenderCount=-1;clearModalFields();closeEditMode();closeModal();renderAll();
-    setSyncStatus('connected','SYNCED');showToast('Flight updated!');
+    setSyncStatus('connected','SYNCED');showToast('Flight updated!'+tagSavedSuffix(fTagged));
   } else {
     var nextN=flightData.length?Math.max.apply(null,flightData.map(function(f){return f.n;}))+1:1;
     flightObj.n=nextN;
@@ -3681,8 +3773,9 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
     if(hasPendingPhotoF&&saveBtn) saveBtn.textContent='Saving... uploading photo';
     if(hasPendingPhotoF){var fNewResult=await uploadFlightPhoto('f',savedFlight2.id,currentUser.id);if(fNewResult){savedFlight2.image_url=fNewResult.imageUrl;savedFlight2.thumb_url=fNewResult.thumbUrl;savedFlight2.has_image=true;}}
     flightData.push(savedFlight2);
+    var fTagged2=await saveFlightTags('f',savedFlight2.id);
     clearModalFields();closeModal();renderAll();
-    setSyncStatus('connected','SYNCED');showToast('Flight added and saved to cloud!');
+    setSyncStatus('connected','SYNCED');showToast('Flight added!'+tagSavedSuffix(fTagged2));
   }
 });
 
@@ -3694,6 +3787,7 @@ function openEdit(id){
   var f=flightData.find(function(x){return String(x.id)===String(id);});
   if(!f) return;
   editingFlightId=id;
+  tagPickerInit('f',id);
 
   // Pre-fill all fields
   document.getElementById('f-date').value=f.date||'';
@@ -3755,6 +3849,7 @@ function openSheetEdit(id){
   var f=flightData.find(function(x){return String(x.id)===String(id);});
   if(!f) return;
   editingSheetFlightId=id;
+  tagPickerInit('sf',id);
 
   // Pre-fill all sf- fields
   document.getElementById('sf-date').value=f.date||'';
@@ -4808,6 +4903,12 @@ async function loadFeed(){
 
   var allFlights=[].concat(ownRes.data||[]).concat(friendRes.data||[]);
 
+  // Joint flights: who flew together, and hide a tagged person's copy when the original is already in the feed
+  var companions={withMap:{},copyOf:{}};
+  try{companions=await loadFlightCompanions(allFlights);}catch(e){console.warn('companions',e);}
+  var _feedIds=new Set(allFlights.map(function(f){return f.id;}));
+  allFlights=allFlights.filter(function(f){var orig=companions.copyOf[f.id];return !(orig&&_feedIds.has(orig));});
+
   // Cap each user to max 3 flights in feed (focus on others)
   var perUserCount={};
   allFlights=allFlights.filter(function(f){
@@ -4825,6 +4926,7 @@ async function loadFeed(){
 
   // Fetch profiles
   var userIds=[...new Set(allFlights.map(function(f){return f.user_id;}))];
+  allFlights.forEach(function(f){(companions.withMap[f.id]||[]).forEach(function(u){if(userIds.indexOf(u)===-1)userIds.push(u);});});
   var profilesRes=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',userIds);
   var profileMap={};
   (profilesRes.data||[]).forEach(function(p){profileMap[p.id]=p;});
@@ -4883,6 +4985,7 @@ async function loadFeed(){
       '<div class="feed-user-info">'+
         '<div class="feed-display-name" onclick="loadProfile(\''+profile.id+'\')" style="cursor:pointer">'+name+'</div>'+
         '<div class="feed-username">@'+username+(isOwn?' · <span style="color:var(--coral)">You</span>':'')+'</div>'+
+        companionsLine(companions.withMap[f.id],profileMap,f.user_id)+
       '</div>'+
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+
         '<div class="feed-time">'+timeAgo(f.created_at||f.date)+'</div>'+
@@ -5791,13 +5894,14 @@ var FD_ICON_PATHS={
   comment:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
   person:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/>',
+  plane:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'
 };
 function fdIcon(name,size,filled){
   return '<svg class="fd-icon fd-icon-'+name+'" width="'+(size||16)+'" height="'+(size||16)+'" viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FD_ICON_PATHS[name]+'</svg>';
 }
 function fdNotifIcon(type){
-  var m={like:['heart',1],'like-batch':['heart',1],comment:['comment',0],mention:['at',0],follow:['person',0],follow_request:['person',0]}[type]||['person',0];
+  var m={like:['heart',1],'like-batch':['heart',1],comment:['comment',0],mention:['at',0],follow:['person',0],follow_request:['person',0],flight_tag:['plane',0],tag_accepted:['plane',0]}[type]||['person',0];
   return '<span class="fd-nic fd-nic-'+m[0]+'">'+fdIcon(m[0],11,m[1])+'</span>';
 }
 // ── FROSTED v2: dashboard tiles, flight list, trends ─────────────────
@@ -6614,80 +6718,379 @@ async function declineFollowReqFromNotif(followerId,notifId,btn){
   loadFollowRequests();
 }
 
-// ── FOLLOWERS / FOLLOWING LIST ────────────────────────────────────────
-var _followListProfiles=[],_followListIsOwn=false,_followListType='';
-function _renderFollowListRows(profiles){
-  var body=document.getElementById('followListBody');
-  if(!body) return;
-  if(!profiles.length){
-    body.innerHTML='<div style="padding:24px;text-align:center;font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-light)">No results</div>';
-    return;
+// ── FLIGHT TAGS: "who flew with you" (joint flights) ─────────────────
+// Owner tags followers on a flight; each gets a notification and can add
+// the flight to their own log (accept_flight_tag RPC copies it).
+var _tagFollowerCache=null;
+var _tagState={};
+async function tagLoadFollowers(){
+  if(_tagFollowerCache) return _tagFollowerCache;
+  var r=await sb.from('follows').select('follower_id').eq('following_id',currentUser.id).eq('status','accepted');
+  var ids=(r.data||[]).map(function(x){return x.follower_id;});
+  if(!ids.length){_tagFollowerCache=[];return _tagFollowerCache;}
+  var p=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',ids);
+  _tagFollowerCache=(p.data||[]).sort(function(a,b){return (a.display_name||a.username||'').localeCompare(b.display_name||b.username||'');});
+  return _tagFollowerCache;
+}
+async function tagPickerInit(prefix,flightId){
+  var st={flightId:flightId||null,selected:[],removed:[],open:false,loading:!!flightId};
+  _tagState[prefix]=st;
+  tagPickerRender(prefix);
+  tagLoadFollowers();
+  if(!flightId||!currentUser) return;
+  var r=await sb.from('flight_tags').select('id,tagged_user_id,status').eq('flight_id',parseInt(flightId)).eq('owner_id',currentUser.id);
+  if(_tagState[prefix]!==st) return;
+  var rows=r.data||[];
+  if(rows.length){
+    var p=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',rows.map(function(x){return x.tagged_user_id;}));
+    var pm={};(p.data||[]).forEach(function(x){pm[x.id]=x;});
+    st.selected=rows.map(function(t){return {user:pm[t.tagged_user_id]||{id:t.tagged_user_id,username:'user'},tagId:t.id,status:t.status};});
   }
-  body.innerHTML=profiles.map(function(u){
-    var canRemove=_followListIsOwn&&u.id!==currentUser.id;
-    return '<div style="display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--accent-tint)">'+
-      '<span style="cursor:pointer;flex-shrink:0" onclick="closeFollowList();loadProfile(\''+u.id+'\')">'+renderAvatar(u,40,'')+'</span>'+
-      '<div style="flex:1;min-width:0;cursor:pointer" onclick="closeFollowList();loadProfile(\''+u.id+'\')">'+
-        '<div style="font-family:var(--font-display);font-size:0.92rem;font-weight:600;color:var(--ink)">'+(u.display_name||u.username)+'</div>'+
-        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+(u.username||'user')+'</div>'+
+  st.loading=false;
+  tagPickerRender(prefix);
+}
+function _tagChip(prefix,s){
+  var u=s.user;
+  var badge=s.status==='accepted'?'<span class="fd-tp-badge ok">On their log</span>':
+            s.status==='pending'?'<span class="fd-tp-badge">Pending</span>':
+            s.status==='declined'?'<span class="fd-tp-badge no">Declined</span>':'';
+  return '<span class="fd-tp-chip">'+renderAvatar(u,22,'flex-shrink:0')+
+    '<span class="fd-tp-chip-name">'+escHtmlFD(u.display_name||u.username||'User')+'</span>'+badge+
+    '<button type="button" class="fd-tp-x" aria-label="Remove" data-prefix="'+prefix+'" data-uid="'+u.id+'" onclick="tagPickerRemove(this.dataset.prefix,this.dataset.uid)">×</button></span>';
+}
+function tagPickerRender(prefix){
+  var st=_tagState[prefix];if(!st) return;
+  document.querySelectorAll('.fd-tagpick[data-prefix="'+prefix+'"]').forEach(function(box){
+    var chips=st.selected.map(function(s){return _tagChip(prefix,s);}).join('');
+    box.innerHTML='<div class="fd-tp">'+
+      '<div class="fd-tp-label">Who flew with you? <span class="af-opt">(optional)</span></div>'+
+      '<div class="fd-tp-hint">Tagged followers get a request to add this flight to their own log.</div>'+
+      '<div class="fd-tp-chips">'+chips+
+        (st.open?'':'<button type="button" class="fd-tp-add" data-prefix="'+prefix+'" onclick="tagPickerOpen(this.dataset.prefix,this)">'+
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+(st.selected.length?'Add':'Tag people')+'</button>')+
       '</div>'+
-      (canRemove?'<button data-uid="'+u.id+'" data-type="'+_followListType+'" onclick="removeFromList(this.dataset.uid,this.dataset.type,this)" style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);background:var(--accent-tint);border:1px solid var(--accent-sep);border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;flex-shrink:0">'+(_followListType==='following'?'Unfollow':'Remove')+'</button>':'')+
+      (st.open?'<div class="fd-tp-search"><div class="fd-search-field"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'+
+        '<input type="search" class="fd-tp-input" placeholder="Search your followers" autocomplete="off" data-prefix="'+prefix+'" oninput="tagPickerResults(this.dataset.prefix,this)">'+
+        '<button type="button" class="fd-tp-done" data-prefix="'+prefix+'" onclick="tagPickerClose(this.dataset.prefix)">Done</button></div>'+
+        '<div class="fd-tp-results"></div></div>':'')+
     '</div>';
+    if(st.open){var inp=box.querySelector('.fd-tp-input');tagPickerResults(prefix,inp);}
+  });
+}
+async function tagPickerOpen(prefix,btn){
+  var st=_tagState[prefix];if(!st) return;
+  st.open=true;
+  var box=btn&&btn.closest('.fd-tagpick');
+  tagPickerRender(prefix);
+  await tagLoadFollowers();
+  tagPickerRender(prefix);
+  var inp=box&&box.querySelector('.fd-tp-input');if(inp) inp.focus();
+}
+function tagPickerClose(prefix){var st=_tagState[prefix];if(!st)return;st.open=false;tagPickerRender(prefix);}
+function tagPickerResults(prefix,inp){
+  var st=_tagState[prefix];if(!st||!inp) return;
+  var res=inp.closest('.fd-tp-search').querySelector('.fd-tp-results');
+  if(!_tagFollowerCache){res.innerHTML='<div class="fd-tp-empty">Loading…</div>';return;}
+  if(!_tagFollowerCache.length){res.innerHTML='<div class="fd-tp-empty">Only people who follow you can be tagged. No one follows you yet.</div>';return;}
+  var q=(inp.value||'').trim().toLowerCase();
+  var chosen=new Set(st.selected.map(function(s){return s.user.id;}));
+  var list=_tagFollowerCache.filter(function(u){
+    return !chosen.has(u.id)&&(!q||(u.display_name||'').toLowerCase().includes(q)||(u.username||'').toLowerCase().includes(q));
+  }).slice(0,30);
+  if(!list.length){res.innerHTML='<div class="fd-tp-empty">'+(q?'No followers match':'Everyone’s tagged')+'</div>';return;}
+  res.innerHTML=list.map(function(u){
+    return '<button type="button" class="fd-tp-row" data-prefix="'+prefix+'" data-uid="'+u.id+'" onclick="tagPickerAdd(this.dataset.prefix,this.dataset.uid)">'+
+      renderAvatar(u,34,'flex-shrink:0')+
+      '<span class="fd-tp-row-txt"><span class="fd-conn-name">'+escHtmlFD(u.display_name||u.username||'User')+'</span><span class="fd-conn-user">@'+escHtmlFD(u.username||'user')+'</span></span></button>';
   }).join('');
 }
-function filterFollowList(q){
-  var s=q.trim().toLowerCase();
-  if(!s){_renderFollowListRows(_followListProfiles);return;}
-  var filtered=_followListProfiles.filter(function(u){
-    return (u.display_name||'').toLowerCase().includes(s)||(u.username||'').toLowerCase().includes(s);
+function tagPickerAdd(prefix,uid){
+  var st=_tagState[prefix];if(!st) return;
+  var u=(_tagFollowerCache||[]).find(function(x){return x.id===uid;});
+  if(!u||st.selected.some(function(s){return s.user.id===uid;})) return;
+  if(st.selected.length>=20){showToast('You can tag up to 20 people',true);return;}
+  st.selected.push({user:u});
+  var q=document.querySelector('.fd-tagpick[data-prefix="'+prefix+'"] .fd-tp-input');
+  tagPickerRender(prefix);
+}
+function tagPickerRemove(prefix,uid){
+  var st=_tagState[prefix];if(!st) return;
+  var s=st.selected.find(function(x){return x.user.id===uid;});
+  if(!s) return;
+  if(s.tagId) st.removed.push(s.tagId);
+  st.selected=st.selected.filter(function(x){return x!==s;});
+  tagPickerRender(prefix);
+}
+// Call after the flight is saved. Returns number of new people tagged.
+async function saveFlightTags(prefix,flightId){
+  var st=_tagState[prefix];
+  if(!st||!flightId||!currentUser) return 0;
+  var fid=parseInt(flightId);
+  try{
+    if(st.removed.length){
+      await sb.from('flight_tags').delete().in('id',st.removed).eq('owner_id',currentUser.id);
+      st.removed=[];
+    }
+    var fresh=st.selected.filter(function(s){return !s.tagId;});
+    if(!fresh.length) return 0;
+    var ins=await sb.from('flight_tags').insert(fresh.map(function(s){
+      return {flight_id:fid,owner_id:currentUser.id,tagged_user_id:s.user.id};
+    })).select('id,tagged_user_id');
+    if(ins.error) throw ins.error;
+    (ins.data||[]).forEach(function(row){
+      var s=fresh.find(function(x){return x.user.id===row.tagged_user_id;});
+      if(s){s.tagId=row.id;s.status='pending';}
+    });
+    return fresh.length;
+  }catch(e){
+    console.error('saveFlightTags',e);
+    showToast('Flight saved, but tagging failed: '+(e.message||'unknown error'),true);
+    return 0;
+  }
+}
+function tagSavedSuffix(n){return n?' '+n+(n===1?' person':' people')+' tagged.':'';}
+
+// ── Accepting a tag ──
+var _pendingTags={};
+async function loadMyPendingTags(){
+  var r=await sb.rpc('my_flight_tags',{p_status:'pending'});
+  _pendingTags={};
+  (r.data||[]).forEach(function(t){_pendingTags[t.flight_id+'|'+t.owner_id]=t;});
+  return _pendingTags;
+}
+function _tagFlightSummary(t,owner){
+  var mi=t.km?Math.round(t.km*0.621371).toLocaleString()+' mi':'';
+  var bits=[t.airline,t.fn,t.date,mi].filter(Boolean).map(escHtmlFD).join(' · ');
+  return '<div class="fd-tag-card">'+
+    (t.thumb_url?'<img class="fd-tag-img" src="'+escHtmlFD(t.thumb_url)+'" alt="">':'')+
+    '<div class="fd-tag-route">'+escHtmlFD(t.dep||'???')+' <span>→</span> '+escHtmlFD(t.arr||'???')+'</div>'+
+    '<div class="fd-sub" style="margin:2px 0 0">'+bits+'</div>'+
+    (t.share_note?'<div class="fd-tag-note">“'+escHtmlFD(t.share_note)+'”</div>':'')+
+  '</div>';
+}
+async function openTagRequest(flightId,ownerId){
+  if(!_pendingTags[flightId+'|'+ownerId]) await loadMyPendingTags();
+  var t=_pendingTags[flightId+'|'+ownerId];
+  if(!t){showToast('This tag is no longer available');loadNotifs();return;}
+  var pr=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').eq('id',ownerId).single();
+  var o=pr.data||{};
+  var shareDefault=!(typeof getDefaultPrivate==='function'&&getDefaultPrivate());
+  openFdSheet('Flew together?',
+    '<div class="fd-tag-who">'+renderAvatar(o,36,'flex-shrink:0')+'<div><strong>'+escHtmlFD(o.display_name||o.username||'Someone')+'</strong> says you were on this flight.</div></div>'+
+    _tagFlightSummary(t,o)+
+    '<label class="fd-tag-share"><span><span class="fd-conn-name">Share to my feed</span><span class="fd-conn-user">Off keeps it private in your log</span></span>'+
+      '<span class="share-toggle-switch"><input type="checkbox" id="tagAcceptShare"'+(shareDefault?' checked':'')+'><span class="share-toggle-slider"></span></span></label>'+
+    '<button class="btn btn-cyan fd-tag-accept" data-tag="'+t.tag_id+'" onclick="acceptFlightTag(this.dataset.tag,this)">Add to my log</button>'+
+    '<button class="btn btn-ghost fd-tag-decline" data-tag="'+t.tag_id+'" onclick="declineFlightTag(this.dataset.tag,this)">Not me</button>'+
+    '<p class="fd-sub" style="text-align:center;font-size:12px">If you already logged this flight (same date and route), it’s linked instead of added twice.</p>');
+}
+async function _copyTagPhoto(copy){
+  // The copy points at the tagger's photo; give it its own file so it survives if they delete theirs.
+  if(!copy||!copy.image_url||copy.image_url.indexOf('/'+currentUser.id+'/')!==-1) return copy;
+  try{
+    var [a,b]=await Promise.all([fetch(copy.image_url),copy.thumb_url?fetch(copy.thumb_url):Promise.resolve(null)]);
+    if(!a.ok) return copy;
+    var img=await a.blob(), th=b&&b.ok?await b.blob():img;
+    var path=currentUser.id+'/'+copy.id+'.jpg', tpath=currentUser.id+'/'+copy.id+'_thumb.jpg';
+    var [u1,u2]=await Promise.all([
+      sb.storage.from('flight-images').upload(path,img,{upsert:true,contentType:'image/jpeg'}),
+      sb.storage.from('flight-images').upload(tpath,th,{upsert:true,contentType:'image/jpeg'})
+    ]);
+    if(u1.error) return copy;
+    var ts=Date.now();
+    var iu=sb.storage.from('flight-images').getPublicUrl(path).data.publicUrl+'?t='+ts;
+    var tu=sb.storage.from('flight-images').getPublicUrl(tpath).data.publicUrl+'?t='+ts;
+    await sb.from('flights').update({image_url:iu,thumb_url:u2.error?iu:tu,has_image:true}).eq('id',copy.id);
+    copy.image_url=iu;copy.thumb_url=u2.error?iu:tu;copy.has_image=true;
+  }catch(e){console.warn('copy tag photo',e);}
+  return copy;
+}
+async function acceptFlightTag(tagId,btn){
+  if(btn){btn.disabled=true;btn.textContent='Adding…';}
+  var share=!!(document.getElementById('tagAcceptShare')||{}).checked;
+  var r=await sb.rpc('accept_flight_tag',{p_tag_id:tagId,p_share:share});
+  if(r.error){
+    if(btn){btn.disabled=false;btn.textContent='Add to my log';}
+    showToast('Could not add flight: '+r.error.message,true);return;
+  }
+  var newId=r.data;
+  var existed=flightData.some(function(f){return String(f.id)===String(newId);});
+  if(!existed){
+    var fr=await sb.from('flights').select('*').eq('id',newId).single();
+    if(fr.data){var copy=await _copyTagPhoto(fr.data);flightData.push(copy);}
+    renderAll();
+  }
+  closeFdSheet();
+  showToast(existed?'Linked to the flight already in your log':'Added to your log!');
+  loadNotifs();
+}
+async function declineFlightTag(tagId,btn){
+  if(btn) btn.disabled=true;
+  var r=await sb.rpc('decline_flight_tag',{p_tag_id:tagId});
+  if(r.error){if(btn)btn.disabled=false;showToast('Could not decline: '+r.error.message,true);return;}
+  closeFdSheet();
+  showToast('Removed');
+  loadNotifs();
+}
+async function fillFlightDetailCompanions(f){
+  try{
+    var c=await loadFlightCompanions([f]);
+    var pend=await sb.from('flight_tags').select('tagged_user_id').eq('flight_id',f.id).eq('owner_id',currentUser.id).eq('status','pending');
+    var uids=(c.withMap[f.id]||[]).slice();
+    var pids=(pend.data||[]).map(function(x){return x.tagged_user_id;});
+    if(!uids.length&&!pids.length) return;
+    var pr=await sb.from('profiles').select('id,display_name,username').in('id',uids.concat(pids));
+    var pm={};(pr.data||[]).forEach(function(p){pm[p.id]=p;});
+    var el=document.getElementById('flightDetailWith');
+    if(!el||el.dataset.fid!==String(f.id)) return;
+    el.innerHTML=companionsLine(uids,pm,f.user_id)+
+      (pids.length?'<div class="fd-with fd-with-pending">'+fdIcon('person',12)+'<span>Waiting on '+pids.map(function(u){return escHtmlFD((pm[u]||{}).display_name||'@'+((pm[u]||{}).username||'user'));}).join(', ')+'</span></div>':'');
+  }catch(e){}
+}
+// Accepted co-travellers for a set of flights: {flightId:[userId,...]}, plus copies to hide.
+async function loadFlightCompanions(flights){
+  var ids=flights.map(function(f){return f.id;});
+  var out={withMap:{},copyOf:{}};
+  if(!ids.length) return out;
+  var idList='('+ids.join(',')+')';
+  var r=await sb.from('flight_tags').select('flight_id,owner_id,tagged_user_id,copy_flight_id').eq('status','accepted')
+    .or('flight_id.in.'+idList+',copy_flight_id.in.'+idList);
+  (r.data||[]).forEach(function(t){
+    (out.withMap[t.flight_id]=out.withMap[t.flight_id]||[]).push(t.tagged_user_id);
+    if(t.copy_flight_id){
+      out.copyOf[t.copy_flight_id]=t.flight_id;
+      (out.withMap[t.copy_flight_id]=out.withMap[t.copy_flight_id]||[]).push(t.owner_id);
+    }
   });
-  _renderFollowListRows(filtered);
+  return out;
 }
-async function showFollowList(userId, type){
-  _followListIsOwn=userId===currentUser.id;
-  _followListType=type;
-  var res;
-  if(type==='followers'){
-    res=await sb.from('follows').select('follower_id').eq('following_id',userId).eq('status','accepted');
-  } else {
-    res=await sb.from('follows').select('following_id').eq('follower_id',userId).eq('status','accepted');
-  }
-  var ids=(res.data||[]).map(function(r){return type==='followers'?r.follower_id:r.following_id;});
-  if(!ids.length){showToast('No '+(type==='followers'?'followers':'following')+' yet');return;}
-  var profilesRes=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',ids);
-  _followListProfiles=profilesRes.data||[];
-  document.getElementById('followListTitle').textContent=type==='followers'?'Followers':'Following';
-  var searchEl=document.getElementById('followListSearch');
-  if(searchEl) searchEl.value='';
-  _renderFollowListRows(_followListProfiles);
-  var overlay=document.getElementById('followListOverlay');
-  var modal=document.getElementById('followListSheet');
-  overlay.style.display='flex';
-  setTimeout(function(){overlay.style.opacity='1';modal.style.transform='scale(1)';modal.style.opacity='1';},10);
+function companionsLine(uids,profileMap,ownerId){
+  var seen={};
+  var list=(uids||[]).filter(function(u){if(u===ownerId||seen[u])return false;seen[u]=1;return true;});
+  if(!list.length) return '';
+  var names=list.map(function(u){
+    var p=profileMap[u]||{};
+    var nm=u===currentUser.id?'you':escHtmlFD(p.display_name||('@'+(p.username||'user')));
+    return '<a class="fd-with-name" data-uid="'+u+'" onclick="event.stopPropagation();loadProfile(this.dataset.uid)">'+nm+'</a>';
+  });
+  var txt=names.length<=2?names.join(' and '):names[0]+' and '+(names.length-1)+' others';
+  return '<div class="fd-with">'+fdIcon('person',12)+'<span>with '+txt+'</span></div>';
 }
 
-function closeFollowList(){
-  var overlay=document.getElementById('followListOverlay');
-  var modal=document.getElementById('followListSheet');
-  overlay.style.opacity='0';
-  modal.style.transform='scale(0.95)';
-  modal.style.opacity='0';
-  setTimeout(function(){overlay.style.display='none';},300);
-}
-
-async function removeFromList(targetId, type, btn){
-  if(type==='following'){
-    await sb.from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',targetId);
-    followingIds=followingIds.filter(function(id){return id!==targetId;});
-    showToast('Unfollowed');
-  } else {
-    // Remove follower — delete where they follow us
-    await sb.from('follows').delete().eq('follower_id',targetId).eq('following_id',currentUser.id);
-    showToast('Removed follower');
+// ── FOLLOWERS / FOLLOWING PAGE ────────────────────────────────────────
+var _conn={userId:null,tab:'followers',lists:{followers:[],following:[]},returnScreen:'feed',q:''};
+function showFollowList(userId,type){return openConnections(userId,type);}
+async function openConnections(userId,type){
+  _conn.returnScreen=previousScreen||'feed';
+  _conn.userId=userId;_conn.q='';
+  _conn.lists={followers:[],following:[]};
+  var se=document.getElementById('connSearch');if(se) se.value='';
+  document.getElementById('connList').innerHTML=planeLoaderHTML(true);
+  document.getElementById('connWho').textContent='';
+  switchScreen('connections');
+  window.scrollTo(0,0);
+  setConnTab(type||'followers',true);
+  var [fr,fg,pr]=await Promise.all([
+    sb.from('follows').select('follower_id').eq('following_id',userId).eq('status','accepted'),
+    sb.from('follows').select('following_id').eq('follower_id',userId).eq('status','accepted'),
+    sb.from('profiles').select('id,username,display_name').eq('id',userId).single()
+  ]);
+  if(_conn.userId!==userId) return;
+  var frIds=(fr.data||[]).map(function(r){return r.follower_id;});
+  var fgIds=(fg.data||[]).map(function(r){return r.following_id;});
+  var all=[...new Set(frIds.concat(fgIds))];
+  var map={};
+  if(all.length){
+    var ps=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',all);
+    (ps.data||[]).forEach(function(p){map[p.id]=p;});
   }
-  btn.closest('div[style*="border-bottom"]').style.opacity='0.4';
+  if(_conn.userId!==userId) return;
+  function pick(ids){return ids.map(function(id){return map[id];}).filter(Boolean).sort(function(a,b){return (a.display_name||a.username||'').localeCompare(b.display_name||b.username||'');});}
+  _conn.lists.followers=pick(frIds);
+  _conn.lists.following=pick(fgIds);
+  var p=pr.data||{};
+  document.getElementById('connWho').textContent=userId===currentUser.id?'You':(p.display_name||('@'+(p.username||'user')));
+  document.getElementById('connTabFollowers').textContent=_conn.lists.followers.length+' Followers';
+  document.getElementById('connTabFollowing').textContent=_conn.lists.following.length+' Following';
+  renderConnections();
+}
+function setConnTab(tab,skipRender){
+  _conn.tab=tab;
+  document.getElementById('connTabFollowers').classList.toggle('active',tab==='followers');
+  document.getElementById('connTabFollowing').classList.toggle('active',tab==='following');
+  if(!skipRender) renderConnections();
+}
+function filterConnections(q){_conn.q=(q||'').trim().toLowerCase();renderConnections();}
+function closeConnections(){
+  var uid=_conn.userId||currentUser.id;
+  var ret=_conn.returnScreen;
+  loadProfile(uid);
+  previousScreen=ret==='connections'?'feed':ret;
+}
+function _connBtn(u){
+  if(u.id===currentUser.id) return '<span class="fd-conn-you">You</span>';
+  var own=_conn.userId===currentUser.id;
+  var isF=followingIds.indexOf(u.id)!==-1, isP=pendingFollowIds.indexOf(u.id)!==-1;
+  var cls=isF?'follow-pill following':isP?'follow-pill requested':'follow-pill not-following';
+  var txt=isF?'Following':isP?'Requested':(own&&_conn.tab==='followers'?'Follow back':'Follow');
+  var html='<button class="'+cls+'" data-uid="'+u.id+'" onclick="event.stopPropagation();connToggleFollow(this)">'+txt+'</button>';
+  if(own&&_conn.tab==='followers') html+='<button class="fd-conn-more" data-uid="'+u.id+'" onclick="event.stopPropagation();connRemoveFollower(this)" aria-label="Remove follower" title="Remove follower">'+fdIcon('more',18)+'</button>';
+  return html;
+}
+function renderConnections(){
+  var el=document.getElementById('connList');
+  if(!el) return;
+  var list=_conn.lists[_conn.tab]||[];
+  var q=_conn.q;
+  if(q) list=list.filter(function(u){return (u.display_name||'').toLowerCase().includes(q)||(u.username||'').toLowerCase().includes(q);});
+  if(!list.length){
+    var own=_conn.userId===currentUser.id;
+    var msg=q?'No one matches “'+escHtmlFD(q)+'”':
+      _conn.tab==='followers'?(own?'No followers yet':'No followers yet'):(own?'You’re not following anyone yet':'Not following anyone yet');
+    el.innerHTML='<div class="fd-conn-empty">'+msg+'</div>';
+    return;
+  }
+  el.innerHTML='<div class="fd-conn-card">'+list.map(function(u){
+    return '<div class="fd-conn-row" data-uid="'+u.id+'" onclick="loadProfile(this.dataset.uid)">'+
+      renderAvatar(u,44,'flex-shrink:0')+
+      '<div class="fd-conn-txt"><div class="fd-conn-name">'+escHtmlFD(u.display_name||u.username||'User')+'</div>'+
+      '<div class="fd-conn-user">@'+escHtmlFD(u.username||'user')+'</div></div>'+
+      '<div class="fd-conn-act">'+_connBtn(u)+'</div>'+
+    '</div>';
+  }).join('')+'</div>';
+}
+async function connToggleFollow(btn){
+  var uid=btn.dataset.uid;
   btn.disabled=true;
-  btn.textContent='Done';
+  try{await toggleFollow(uid,btn);}finally{btn.disabled=false;}
+  // Keep own "Following" tab in sync
+  if(_conn.userId===currentUser.id){
+    var inF=followingIds.indexOf(uid)!==-1;
+    var lst=_conn.lists.following;
+    var had=lst.some(function(u){return u.id===uid;});
+    if(!inF&&had&&_conn.tab!=='following') _conn.lists.following=lst.filter(function(u){return u.id!==uid;});
+    if(inF&&!had){var u=(_conn.lists.followers.find(function(x){return x.id===uid;}));if(u) lst.push(u);}
+    document.getElementById('connTabFollowing').textContent=followingIds.length+' Following';
+  }
+}
+function connRemoveFollower(btn){
+  var uid=btn.dataset.uid;
+  var u=_conn.lists.followers.find(function(x){return x.id===uid;})||{};
+  openFdSheet('Remove follower',
+    '<div class="fd-conn-sheet">'+renderAvatar(u,56,'')+
+    '<div class="fd-conn-name" style="margin-top:8px">'+escHtmlFD(u.display_name||u.username||'User')+'</div>'+
+    '<p class="fd-sub" style="text-align:center">They won’t be told they were removed. They can follow you again later.</p>'+
+    '<button class="btn fd-danger-btn" data-uid="'+uid+'" onclick="connRemoveFollowerConfirmed(this.dataset.uid)">Remove</button></div>');
+}
+async function connRemoveFollowerConfirmed(uid){
+  closeFdSheet();
+  var r=await sb.from('follows').delete().eq('follower_id',uid).eq('following_id',currentUser.id);
+  if(r.error){showToast('Could not remove follower',true);return;}
+  _conn.lists.followers=_conn.lists.followers.filter(function(x){return x.id!==uid;});
+  document.getElementById('connTabFollowers').textContent=_conn.lists.followers.length+' Followers';
+  _tagFollowerCache=null;
+  renderConnections();
+  showToast('Follower removed');
 }
 
 // ── NOTIFICATIONS ─────────────────────────────────────────────────────
@@ -6706,6 +7109,17 @@ async function loadNotifs(){
   var profilesRes=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',actorIds);
   var profileMap={};
   (profilesRes.data||[]).forEach(function(p){profileMap[p.id]=p;});
+
+  // Route for flight-tag requests (the tagger's flight may be private to us)
+  if(res.data.some(function(n){return n.type==='flight_tag';})){
+    try{
+      var pt=await loadMyPendingTags();
+      res.data.forEach(function(n){
+        var t=n.type==='flight_tag'&&pt[n.flight_id+'|'+n.actor_id];
+        if(t) n._route=escHtmlFD((t.dep||'')+' → '+(t.arr||'')+(t.date?' · '+t.date:''));
+      });
+    }catch(e){}
+  }
 
   // Group likes by flight_id — batch them
   var likesByFlight={};
@@ -6757,6 +7171,10 @@ async function loadNotifs(){
         '<strong>'+name+'</strong> mentioned you in a comment':
       n.type==='follow_request'?
         '<strong>'+name+'</strong> wants to follow you':
+      n.type==='flight_tag'?
+        '<strong>'+name+'</strong> tagged you on a flight'+(n._route?' <span class="fd-notif-route">'+n._route+'</span>':'')+'. Add it to your log?':
+      n.type==='tag_accepted'?
+        '<strong>'+name+'</strong> added your flight to their log':
         '<strong>'+name+'</strong> started following you';
     return {
       notif:n,
@@ -6766,7 +7184,8 @@ async function loadNotifs(){
       profile:p,
       count:1,
       latest:n.created_at,
-      isFollowReq:n.type==='follow_request'
+      isFollowReq:n.type==='follow_request',
+      isTagReq:n.type==='flight_tag'
     };
   });
 
@@ -6792,7 +7211,9 @@ async function loadNotifs(){
         '<div class="notif-text">'+item.text+'</div>'+
         '<div class="notif-time">'+timeAgo(item.latest)+'</div>'+
       '</div>'+
-      (item.isFollowReq?
+      (item.isTagReq?
+        '<button class="notif-tag-btn" data-fid="'+n.flight_id+'" data-actor-id="'+n.actor_id+'">Review</button>':
+      item.isFollowReq?
         '<div style="display:flex;gap:6px;flex-shrink:0">'+
           '<button class="notif-accept-btn" data-notif-id="'+n.id+'" data-actor-id="'+n.actor_id+'" style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none;border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;flex-shrink:0;transition:opacity 0.15s">Accept</button>'+
           '<button class="notif-decline-btn" data-notif-id="'+n.id+'" data-actor-id="'+n.actor_id+'" style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;background:rgba(255,255,255,0.6);color:var(--ink-light);border:1px solid rgba(0,0,0,0.1);border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;flex-shrink:0;transition:opacity 0.15s">Decline</button>'+
@@ -6807,6 +7228,12 @@ async function loadNotifs(){
     btn.addEventListener('click',function(e){
       e.stopPropagation();
       dismissNotif(this.dataset.notifId, this);
+    });
+  });
+  document.querySelectorAll('.notif-tag-btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      openTagRequest(this.dataset.fid,this.dataset.actorId);
     });
   });
   // Wire follow request accept/decline buttons
@@ -7466,6 +7893,10 @@ function handleNotifClick(row){
     if(actor) loadProfile(actor);
   } else if(ftype==='follow_request'){
     showFollowRequests();
+  } else if(ftype==='flight_tag'){
+    if(fid&&actor) openTagRequest(fid,actor);
+  } else if(ftype==='tag_accepted'){
+    if(actor) loadProfile(actor);
   }
 }
 
@@ -7505,12 +7936,14 @@ function openFlightDetail(id){
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">'+
         fields.join('')+
       '</div>'+
+      '<div id="flightDetailWith" data-fid="'+f.id+'" style="margin:-6px 0 14px"></div>'+
       '<div style="display:flex;gap:10px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--accent-sep)">'+
         '<button class="btn btn-ghost" onclick="closeFlightDetail();openEditFlight(\''+f.id+'\')">Edit flight</button>'+
         '<button class="btn btn-ghost" onclick="closeFlightDetail()">Close</button>'+
       '</div>'+
     '</div>';
 
+  fillFlightDetailCompanions(f);
   var overlay=document.getElementById('flightDetailOverlay');
   overlay.style.display='flex';
   requestAnimationFrame(function(){
@@ -8078,22 +8511,6 @@ function checkAccountSuspension(profile){
       <button onclick="closeFollowRequests()" style="background:none;border:none;color:var(--ink-light);cursor:pointer;font-size:1.5rem;line-height:1;padding:4px 8px;border-radius:50%">&times;</button>
     </div>
     <div id="followReqList" style="overflow-y:auto;flex:1;padding-bottom:max(20px,env(safe-area-inset-bottom))"></div>
-  </div>
-</div>
-
-<!-- FOLLOW LIST OVERLAY -->
-<div id="followListOverlay" onclick="if(event.target===this)closeFollowList()" style="display:none;position:fixed;inset:0;z-index:7000;background:rgba(30,15,40,0.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
-  <div id="followListSheet" style="width:100%;max-width:480px;background:rgba(255,255,255,0.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);position:relative;max-height:70vh;display:flex;flex-direction:column;overflow:hidden;transform:scale(0.95);opacity:0;transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px var(--accent-glow)">
-    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0;pointer-events:none"></div>
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;flex-shrink:0;border-bottom:1px solid var(--accent-sep)">
-      <div id="followListTitle" style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--ink)">Followers</div>
-      <button onclick="closeFollowList()" style="background:none;border:none;color:var(--ink-light);cursor:pointer;font-size:1.5rem;line-height:1;padding:4px 8px;border-radius:50%">&times;</button>
-    </div>
-    <div style="padding:10px 14px 12px;border-bottom:1px solid var(--accent-sep);flex-shrink:0">
-      <input id="followListSearch" type="text" placeholder="Search…" oninput="filterFollowList(this.value)"
-        style="width:100%;background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);border-radius:var(--r-pill);padding:8px 14px;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink);outline:none;box-sizing:border-box">
-    </div>
-    <div id="followListBody" style="overflow-y:auto;flex:1;padding-bottom:20px"></div>
   </div>
 </div>
 
