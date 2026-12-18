@@ -1401,6 +1401,37 @@ body.fd #addFlightStep1 :is(input.af-code,.af-field input):focus{background:tran
 body.fd #addFlightStep1 .af-field input{font-family:'Inter',sans-serif!important}
 body.fd #addFlightStep1 input.af-code{font-family:'Space Grotesk',sans-serif!important}
 body.fd #addFlightStep1 :is(.af-ap,.af-field):focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--coral) 45%,transparent);border-radius:12px}
+/* add flight: compact step 1 so it fits one screen */
+body.fd .af-route-first{padding:2px 16px 24px}
+body.fd .af-q{font-size:24px;margin:0 4px 10px}
+body.fd .af-route-card{padding:10px 14px;gap:8px}
+body.fd input.af-code,body.fd.dark-mode input.af-code{font-size:34px!important;height:40px}
+body.fd .af-swap{width:40px;height:40px}
+body.fd .af-route-info{min-height:36px;padding:7px 12px;font-size:13px}
+body.fd .af-section-label{margin:12px 4px 6px}
+body.fd .af-chip{height:36px}
+body.fd .af-date-wrap input{height:36px}
+body.fd #addFlightStep1 .af-group{margin-top:10px}
+body.fd #addFlightStep1 .af-field{padding:8px 14px}
+body.fd .af-error{min-height:0;margin:6px 4px 0}
+body.fd .af-error:empty{margin:0}
+body.fd #af-step1-photo-slot{margin-top:10px}
+body.fd #af-step2-photo-slot{margin-top:16px}
+body.fd #af-photo-area .photo-upload-btn{padding:11px}
+body.fd #addFlightStep1 .af-tagpick-s1{margin-top:10px}
+body.fd #addFlightStep1 .fd-tp{padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+body.fd #addFlightStep1 .fd-tp-label{flex:1;min-width:0}
+body.fd #addFlightStep1 .fd-tp-hint{display:none}
+body.fd #addFlightStep1 .fd-tp-search{flex-basis:100%;margin-top:4px}
+body.fd .af-primary{height:50px;margin-top:14px}
+/* required field left empty: red only after Continue / Save */
+body.fd #addFlightStep1 .af-ap.af-invalid input.af-code::placeholder{color:color-mix(in srgb,#e5484d 70%,transparent)!important}
+body.fd #addFlightStep1 .af-ap.af-invalid .af-city{border-bottom:2px solid #e5484d}
+body.fd .af-invalid label,body.fd .af-invalid .af-section-label{color:#d93025!important}
+body.fd .af-when.af-invalid .af-date-wrap input{box-shadow:0 0 0 2px #e5484d!important}
+body.fd .af-when.af-invalid .af-chip{border-color:#e5484d}
+body.fd #addFlightStep2 .field.af-invalid input{box-shadow:0 0 0 2px #e5484d!important;border-color:#e5484d!important}
+body.fd.dark-mode .af-invalid label{color:#ff8a8a!important}
 /* ── 3D globe ── */
 body.fd.dark-mode input{color-scheme:dark}
 .fd-globe-btn{position:absolute;top:12px;right:12px;z-index:1001;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0.5px solid var(--fd-line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--fd-card,#fff) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--fd-ink,#1a1020);font:600 13px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08);transition:transform .15s}
@@ -2144,25 +2175,24 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
     <div class="af-group">
       <div class="af-field">
-        <label for="af-fn-lookup">Flight number <span class="af-opt">(optional)</span></label>
+        <label for="af-fn-lookup">Flight number</label>
         <div class="af-fn-row"><input type="text" id="af-fn-lookup" placeholder="BA 268" autocomplete="off" autocapitalize="characters" oninput="afFnUpdate()"><span class="af-airline" id="afAirlineHint"></span></div>
       </div>
     </div>
 
     <div id="afLookupError" class="af-error" role="alert"></div>
 
-    <div class="photo-upload-area full" id="af-photo-area" style="margin-top:14px"></div>
+    <div id="af-step1-photo-slot"><div class="photo-upload-area full" id="af-photo-area"></div></div>
 
     <div class="af-group" id="af-share-note-wrap" style="margin-top:14px">
       <div class="af-field">
-        <label for="af-share-note">Caption <span class="af-opt">(optional, shown on your feed)</span></label>
+        <label for="af-share-note">Caption</label>
         <input type="text" id="af-share-note" placeholder="How was the flight?">
       </div>
     </div>
 
     <div class="fd-tagpick af-tagpick-s1" data-prefix="af"></div>
     <button class="btn btn-cyan af-primary" id="afLookupBtn" type="button">Continue</button>
-    <button class="af-link" id="afManualBtn" type="button">Skip to the full form</button>
   </div>
 
   <!-- Step 2: Full Form -->
@@ -2170,9 +2200,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
     <div id="af-step1-summary" style="display:none;margin-top:16px"></div>
 
-    <div id="af-step2-photo-option" style="display:none;margin:16px 0 0">
-      <div id="af-step2-add-photo" onclick="showAddFlightStep1()" class="fd-add-photo">📷 Add a photo (optional)</div>
-    </div>
+    <div id="af-step2-photo-slot"></div>
 
     <!-- Success banner -->
     <div id="afSuccessBanner" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:var(--r-md);padding:12px 16px;margin:16px 0;font-family:var(--font-mono);font-size:0.65rem;color:var(--green);letter-spacing:0.08em">✓ FLIGHT DATA FOUND — REVIEW AND SAVE</div>
@@ -2180,11 +2208,11 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
 
       <div class="field">
-        <label>Date *</label>
+        <label>Date</label>
         <input type="text" id="af-date" placeholder="Mar 15, 2026" style="font-size:16px">
       </div>
       <div class="field">
-        <label>Flight Number *</label>
+        <label>Flight Number</label>
         <input type="text" id="af-fn" placeholder="e.g. UA1234" style="font-size:16px">
       </div>
       <div class="field">
@@ -2218,7 +2246,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
 
       <div class="field">
-        <label>Distance <span id="af-dist-lbl" style="color:var(--coral)">MI</span> <span class="field-hint">(optional)</span></label>
+        <label>Distance <span id="af-dist-lbl" style="color:var(--coral)">MI</span></label>
         <div style="display:flex;gap:8px">
           <input type="text" id="af-km" placeholder="e.g. 821" style="flex:1;font-size:16px">
           <button type="button" id="af-dist-toggle" onclick="toggleDistUnit('af')" style="font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;background:var(--muted);border:1px solid var(--border);color:var(--text-dim);padding:0 12px;border-radius:4px;cursor:pointer;white-space:nowrap;flex-shrink:0">MI</button>
@@ -2226,26 +2254,26 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
 
       <div class="field">
-        <label>Aircraft Short <span class="field-hint">(optional)</span></label>
+        <label>Aircraft Short</label>
         <input type="text" id="af-acs" placeholder="e.g. 737" style="font-size:16px">
       </div>
       <div class="field">
-        <label>Aircraft <span class="field-hint">(optional)</span></label>
+        <label>Aircraft</label>
         <input type="text" id="af-ac" placeholder="e.g. 737-824" style="font-size:16px">
       </div>
 
       <div class="field">
-        <label>Manufacturer <span class="field-hint">(optional)</span></label>
+        <label>Manufacturer</label>
         <input type="text" id="af-mfr" placeholder="e.g. Boeing" style="font-size:16px">
       </div>
 
       <div class="field">
-        <label>Registration <span class="field-hint">(optional)</span></label>
+        <label>Registration</label>
         <input type="text" id="af-reg" placeholder="e.g. N814NN" style="font-size:16px;text-transform:uppercase">
       </div>
 
       <div class="field full">
-        <label>Private Notes <span class="field-hint">(optional)</span></label>
+        <label>Private Notes</label>
         <input type="text" id="af-comment" placeholder="e.g. window seat, delayed, upgrade..." style="font-size:16px">
       </div>
 
@@ -2514,7 +2542,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
             </div>
           </div>
           <div class="field">
-            <label>Miles <span class="field-hint">(optional)</span></label>
+            <label>Miles</label>
             <input type="text" id="f-km" placeholder="e.g. 821">
           </div>
           <div class="field"><label>Duration</label>
@@ -2525,7 +2553,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           </div>
           <div class="photo-upload-area full" id="f-photo-area">
             <input type="file" id="f-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('f',this.files[0])">
-            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo <span style="opacity:0.6">(optional)</span></label>
+            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo</label>
           </div>
           <div class="share-toggle-row full">
             <div>
@@ -2539,17 +2567,17 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           </div>
           <div class="fd-tagpick full" data-prefix="f"></div>
           <div class="field full" id="f-share-note-wrap" style="display:none">
-            <label>Share Caption <span class="field-hint">(optional)</span></label>
+            <label>Share Caption</label>
             <input type="text" id="f-share-note" placeholder="e.g. Amazing flight to Doha! 🇶🇦">
           </div>
-          <div class="field"><label>Aircraft Short <span class="field-hint">(optional)</span></label><input type="text" id="f-acs" placeholder="e.g. 737"></div>
-          <div class="field"><label>Aircraft <span class="field-hint">(optional)</span></label><input type="text" id="f-ac" placeholder="e.g. 737-824"></div>
-          <div class="field"><label>Manufacturer <span class="field-hint">(optional)</span></label>
+          <div class="field"><label>Aircraft Short</label><input type="text" id="f-acs" placeholder="e.g. 737"></div>
+          <div class="field"><label>Aircraft</label><input type="text" id="f-ac" placeholder="e.g. 737-824"></div>
+          <div class="field"><label>Manufacturer</label>
             <select id="f-mfr"><option value="">Select&#x2026;</option><option>Boeing</option><option>Airbus</option><option>Embraer</option><option>Bombardier</option><option>ATR</option><option value="__other">Other&#x2026;</option></select>
           </div>
           <div class="field" id="mfrOtherWrap" style="display:none"><label>Manufacturer Name</label><input type="text" id="f-mfr-other" placeholder="e.g. Cessna"></div>
-          <div class="field"><label>Registration <span class="field-hint">(optional)</span></label><input type="text" id="f-reg" placeholder="e.g. N814NN"></div>
-          <div class="field full"><label>Personal Notes <span class="field-hint">(optional)</span></label><input type="text" id="f-comment" placeholder="e.g. First Class, delayed, etc."></div>
+          <div class="field"><label>Registration</label><input type="text" id="f-reg" placeholder="e.g. N814NN"></div>
+          <div class="field full"><label>Personal Notes</label><input type="text" id="f-comment" placeholder="e.g. First Class, delayed, etc."></div>
         </div>
       </div>
 
@@ -2612,7 +2640,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           </div>
         </div>
         <div class="field">
-          <label>Miles <span class="field-hint">(optional)</span></label>
+          <label>Miles</label>
           <input type="text" id="sf-km" placeholder="e.g. 821">
         </div>
         <div class="field"><label>Duration</label>
@@ -2623,7 +2651,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         </div>
         <div class="photo-upload-area full" id="sf-photo-area">
           <input type="file" id="sf-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('sf',this.files[0])">
-          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo <span style="opacity:0.6">(optional)</span></label>
+          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo</label>
         </div>
         <div class="share-toggle-row full">
           <div>
@@ -2637,17 +2665,17 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         </div>
         <div class="fd-tagpick full" data-prefix="sf"></div>
         <div class="field full" id="sf-share-note-wrap" style="display:none">
-          <label>Share Caption <span class="field-hint">(optional)</span></label>
+          <label>Share Caption</label>
           <input type="text" id="sf-share-note" placeholder="e.g. Amazing flight! 🛫">
         </div>
-        <div class="field"><label>Aircraft Short <span class="field-hint">(optional)</span></label><input type="text" id="sf-acs" placeholder="e.g. 737"></div>
-        <div class="field"><label>Aircraft <span class="field-hint">(optional)</span></label><input type="text" id="sf-ac" placeholder="e.g. 737-824"></div>
-        <div class="field"><label>Manufacturer <span class="field-hint">(optional)</span></label>
+        <div class="field"><label>Aircraft Short</label><input type="text" id="sf-acs" placeholder="e.g. 737"></div>
+        <div class="field"><label>Aircraft</label><input type="text" id="sf-ac" placeholder="e.g. 737-824"></div>
+        <div class="field"><label>Manufacturer</label>
           <select id="sf-mfr"><option value="">Select&#x2026;</option><option>Boeing</option><option>Airbus</option><option>Embraer</option><option>Bombardier</option><option>ATR</option><option value="__other">Other&#x2026;</option></select>
         </div>
         <div class="field" id="sMfrOtherWrap" style="display:none"><label>Manufacturer Name</label><input type="text" id="sf-mfr-other" placeholder="e.g. Cessna"></div>
-        <div class="field"><label>Registration <span class="field-hint">(optional)</span></label><input type="text" id="sf-reg" placeholder="e.g. N814NN"></div>
-        <div class="field full"><label>Personal Notes <span class="field-hint">(optional)</span></label><input type="text" id="sf-comment" placeholder="e.g. First Class, delayed, etc."></div>
+        <div class="field"><label>Registration</label><input type="text" id="sf-reg" placeholder="e.g. N814NN"></div>
+        <div class="field full"><label>Personal Notes</label><input type="text" id="sf-comment" placeholder="e.g. First Class, delayed, etc."></div>
       </div>
     </div>
 
@@ -3348,17 +3376,13 @@ document.getElementById('afLookupBtn').addEventListener('click',function(){
   lookupFlightSimple('af-fn-lookup','af-date-lookup','af-','afLookupError','afSuccessBanner',showAddFlightStep2);
 });
 document.getElementById('af-fn-lookup').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('afLookupBtn').click();});
-document.getElementById('afManualBtn').addEventListener('click',function(){
-  var fn=document.getElementById('af-fn-lookup').value.trim().toUpperCase();
-  var date=document.getElementById('af-date-lookup').value;
-  if(fn) document.getElementById('af-fn').value=fn;
-  if(date) document.getElementById('af-date').value=formatDateForDisplay(date);
-  showAddFlightStep2();
-});
-document.getElementById('afBackToLookup').addEventListener('click',function(){
-  document.getElementById('addFlightStep2').style.display='none';
-  document.getElementById('addFlightStep1').style.display='block';
-  document.getElementById('afSaveBar').style.display='none';
+document.getElementById('afBackToLookup').addEventListener('click',showAddFlightStep1);
+// Typing in or tapping a field that was flagged red clears the flag (capture phase, before inline handlers)
+['input','change','click'].forEach(function(ev){
+  document.getElementById('screenAddFlight').addEventListener(ev,function(e){
+    var inv=e.target.closest&&e.target.closest('.af-invalid');
+    if(inv&&(ev!=='click'||e.target.closest('.af-chip')))inv.classList.remove('af-invalid');
+  },true);
 });
 function inferMfr(s){
   s=(s||'').toUpperCase().trim();
@@ -3408,7 +3432,10 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
   if(pendingCrop.af){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var fn=document.getElementById('af-fn').value.trim();
   var date=document.getElementById('af-date').value.trim();
-  if(!fn||!date){showToast('Flight number and date are required',true);return;}
+  afClearInvalid();
+  if(!date)afMarkInvalid(document.getElementById('af-date').closest('.field'));
+  if(!fn)afMarkInvalid(document.getElementById('af-fn').closest('.field'));
+  if(!fn||!date){showToast((!fn&&!date)?'Add the date and flight number':(!fn?'Add the flight number':'Add the date'),true);var _f=document.querySelector('#addFlightStep2 .af-invalid input');if(_f)_f.focus();return;}
   var btn=this;
   var originalText=btn.innerHTML;
   btn.textContent='Saving...';btn.disabled=true;
@@ -3493,10 +3520,18 @@ function resetAddFlightScreen(){
   resetPhotoUpload('af');
   var step1Sum=document.getElementById('af-step1-summary');
   if(step1Sum) step1Sum.style.display='none';
-  var step2PhotoOpt=document.getElementById('af-step2-photo-option');
-  if(step2PhotoOpt) step2PhotoOpt.style.display='none';
+  afClearInvalid();
+  afMovePhotoArea(1);
 }
+function afMovePhotoArea(step){
+  var area=document.getElementById('af-photo-area');
+  var slot=document.getElementById(step===2?'af-step2-photo-slot':'af-step1-photo-slot');
+  if(area&&slot&&area.parentNode!==slot) slot.appendChild(area);
+}
+function afMarkInvalid(el){if(el)el.classList.add('af-invalid');}
+function afClearInvalid(){document.querySelectorAll('#screenAddFlight .af-invalid').forEach(function(e){e.classList.remove('af-invalid');});}
 function showAddFlightStep1(){
+  afMovePhotoArea(1);
   document.getElementById('addFlightStep1').style.display='block';
   document.getElementById('addFlightStep2').style.display='none';
   document.getElementById('afSaveBar').style.display='none';
@@ -3504,7 +3539,7 @@ function showAddFlightStep1(){
 function updateStep1Summary(){
   var summary=document.getElementById('af-step1-summary');
   if(!summary) return;
-  var hasPhoto=!!(pendingPhotos&&pendingPhotos.af&&pendingPhotos.af.blob);
+  var hasPhoto=false;
   var captionEl=document.getElementById('af-share-note');
   var caption=captionEl&&captionEl.value.trim();
   if(!hasPhoto&&!caption){summary.style.display='none';return;}
@@ -3560,17 +3595,20 @@ function showAddFlightStep2(){
   document.getElementById('afSaveBar').style.display='block';
   document.getElementById('screenAddFlight').scrollTop=0;
   updateStep1Summary();
-  var step2PhotoOpt=document.getElementById('af-step2-photo-option');
-  if(step2PhotoOpt) step2PhotoOpt.style.display=(pendingPhotos&&pendingPhotos.af&&pendingPhotos.af.blob)?'none':'block';
+  afMovePhotoArea(2);
 }
 async function lookupFlightSimple(fnInputId,dateInputId,prefix,errorId,successBannerId,onSuccess){
   var fn=document.getElementById(fnInputId).value.trim().toUpperCase();
   var date=document.getElementById(dateInputId).value;
   if(prefix==='af-'){
     var _dep=(document.getElementById('af-dep-search').value||'').trim(),_arr=(document.getElementById('af-arr-search').value||'').trim();
-    if(_dep.length<3||_arr.length<3){document.getElementById(errorId).textContent='Enter where you flew from and to';return;}
-    if(_dep===_arr){document.getElementById(errorId).textContent='From and To are the same airport';return;}
-    if(!date){document.getElementById(errorId).textContent='Pick the date you flew';return;}
+    afClearInvalid();
+    var _miss=[];
+    if(_dep.length<3){afMarkInvalid(document.getElementById('af-dep-search').closest('.af-ap'));_miss.push('from');}
+    if(_arr.length<3){afMarkInvalid(document.getElementById('af-arr-search').closest('.af-ap'));_miss.push('to');}
+    if(!date){afMarkInvalid(document.querySelector('#addFlightStep1 .af-when'));_miss.push('date');}
+    if(_miss.length){document.getElementById(errorId).textContent='Fill in the fields in red';return;}
+    if(_dep===_arr){document.querySelectorAll('#addFlightStep1 .af-ap').forEach(afMarkInvalid);document.getElementById(errorId).textContent='From and To are the same airport';return;}
   } else if(!fn||!date){document.getElementById(errorId).textContent='Please enter a flight number and date';return;}
   var btn=document.getElementById('afLookupBtn');
   btn.textContent=prefix==='af-'?'One moment…':'Looking up...';btn.disabled=true;
@@ -5678,7 +5716,7 @@ function afApName(code){
   }).catch(function(){});
   return '…';
 }
-function afClearErr(){var e=document.getElementById('afLookupError');if(e)e.textContent='';}
+function afClearErr(){var e=document.getElementById('afLookupError');if(e&&!document.querySelector('#addFlightStep1 .af-invalid'))e.textContent='';}
 function afRouteUpdate(){
   afClearErr();
   var dep=(document.getElementById('af-dep-search').value||'').trim(),arr=(document.getElementById('af-arr-search').value||'').trim();
@@ -6867,7 +6905,7 @@ function tagPickerRender(prefix){
   document.querySelectorAll('.fd-tagpick[data-prefix="'+prefix+'"]').forEach(function(box){
     var chips=st.selected.map(function(s){return _tagChip(prefix,s);}).join('');
     box.innerHTML='<div class="fd-tp">'+
-      '<div class="fd-tp-label">Who flew with you? <span class="af-opt">(optional)</span></div>'+
+      '<div class="fd-tp-label">Who flew with you?</div>'+
       '<div class="fd-tp-hint">Tagged followers get a request to add this flight to their own log.</div>'+
       '<div class="fd-tp-chips">'+chips+
         (st.open?'':'<button type="button" class="fd-tp-add" data-prefix="'+prefix+'" onclick="tagPickerOpen(this.dataset.prefix,this)">'+
@@ -8656,7 +8694,7 @@ function resetPhotoUpload(prefix){
   area.innerHTML=
     '<input type="file" id="'+prefix+'-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop(\''+prefix+'\',this.files[0])">'+
     '<label for="'+prefix+'-photo-input" class="photo-upload-btn" style="cursor:pointer">'+
-    '📷 Add a photo <span style="opacity:0.6">(optional)</span></label>';
+    '📷 Add a photo</label>';
 }
 
 async function deleteStoredPhoto(flightId,userId){
@@ -8863,7 +8901,7 @@ function checkAccountSuspension(profile){
     <p class="fd-help-intro">Everything you can do in FlightDeck, your personal flight log.</p>
     <div class="fd-set-h">Logging flights</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details, or <b>Skip to the full form</b> to fill everything in yourself.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details and add anything else. If something required is missing, it turns red.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Add the aircraft type, tail number (registration), seat notes and a photo. You can find aircraft details by searching your flight on FlightRadar24.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Photos</div><div class="fd-set-s fd-help-b">Tap <b>Add a photo</b>, then drag and pinch to frame it and tap <b>Use photo</b>. The photo uploads when you save the flight.</div></div>
@@ -8929,7 +8967,7 @@ function checkAccountSuspension(profile){
       <div class="report-option"><input type="radio" name="reportReason" value="Harassment" id="rr3"><label for="rr3" style="cursor:pointer">Harassment</label></div>
       <div class="report-option"><input type="radio" name="reportReason" value="Other" id="rr4"><label for="rr4" style="cursor:pointer">Other</label></div>
       <div class="field" style="margin-top:14px">
-        <label>Additional details <span class="field-hint">(optional)</span></label>
+        <label>Additional details</label>
         <input type="text" id="reportDetails" placeholder="Describe the issue...">
       </div>
     </div>
