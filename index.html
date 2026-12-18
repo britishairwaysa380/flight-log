@@ -1764,11 +1764,11 @@ button.fd-fr-row:active{background:var(--fd-fill-2)}
 .fd-cmp-tog span{font-size:14px;line-height:1.4;color:var(--fd-ink-2)}
 .fd-cmp-chips{display:flex;flex-wrap:wrap;gap:6px}
 .fd-cmp-chips span{padding:5px 11px;border-radius:999px;background:var(--fd-fill);font:600 13px 'Inter',sans-serif;color:var(--fd-ink)}
-.screen.fd-in-r{animation:fdInR .24s cubic-bezier(.2,.8,.2,1)}
-.screen.fd-in-l{animation:fdInL .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes fdInR{from{opacity:.4;transform:translate3d(40%,0,0)}to{opacity:1;transform:none}}
-@keyframes fdInL{from{opacity:.4;transform:translate3d(-40%,0,0)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen.fd-in-r,.screen.fd-in-l{animation:none}}
+.screen.fd-peek{display:block!important;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:150;animation:none!important;background:var(--fd-bg);will-change:transform}
+.screen.fd-noanim{animation:none!important}
+/* iPhone browsers (Chrome, Safari tabs) blur whatever sits right under their top bar: give the top of each page more room there */
+body.fd.fd-ios-browser .screen-header{padding-top:calc(max(14px,env(safe-area-inset-top)) + 20px)!important}
+body.fd.fd-ios-browser .site-header{padding-top:calc(max(16px,env(safe-area-inset-top)) + 20px)!important}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1935,7 +1935,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     Social
   </button>
   <button class="bnav-btn" id="bnavMylog" onclick="switchScreen('mylog')">
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M12 2.5c.9 0 1.5 1 1.5 2.2V9l7 4v2l-7-2v4.2l2.2 1.6V20.5L12 19.6l-3.7.9v-1.7l2.2-1.6V13l-7 2v-2l7-4V4.7c0-1.2.6-2.2 1.5-2.2z"/></g></svg>
     My Log
   </button>
   <button class="bnav-btn" id="bnavTrends" onclick="switchScreen('trends')">
@@ -2425,13 +2425,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fd-card,#fff)" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </label>
-      <div class="fd-chips" role="group" aria-label="Date range">
-        <button class="date-chip active" id="chip-all" onclick="setDateChip('all',this)">All time</button>
-        <button class="date-chip" id="chip-year" onclick="setDateChip('year',this)">This year</button>
-        <button class="date-chip" id="chip-3month" onclick="setDateChip('3month',this)">Last 3 months</button>
-        <button class="date-chip" id="chip-month" onclick="setDateChip('month',this)">This month</button>
-        <button class="date-chip fd-chip-custom" id="fdCustomChip" aria-expanded="false" onclick="fdToggleCustomDates(this)">Custom dates</button>
-      </div>
       <div class="date-filter-row fd-custom-row" id="fdCustomRow" hidden>
         <label><span>From</span><input type="date" id="dateFrom"></label>
         <label><span>To</span><input type="date" id="dateTo"></label>
@@ -3103,7 +3096,7 @@ function applyFilters(){
   });
   filtered.sort(function(a,b){return (b.n||0)-(a.n||0);});
   sortAndRender();renderStats(filtered);renderAirlineBars(filtered);renderAircraftBars(filtered);renderMfrBars(filtered);renderHeaderStats(filtered);updateClearBtn();
-  trendsNeedRender=true;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
+  trendsNeedRender=true;window._fdFeedAt=0;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
   updateFilterBanner();
   syncSearchOptionsState();
   updateSearchOptionsBadge();
@@ -4279,7 +4272,7 @@ async function selectTheme(themeId){
   setTimeout(function(){
     if(typeof renderMap==='function') renderMap();
   },50);
-  trendsNeedRender=true;if(typeof renderTrends==='function'&&currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
+  trendsNeedRender=true;window._fdFeedAt=0;if(typeof renderTrends==='function'&&currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
 }
 
 function getThemeColor(varName){
@@ -4753,7 +4746,8 @@ function switchScreen(screen, _skipProfileLoad){
   } else if(_prevScreen==='addFlight'){
     document.getElementById('bottomNav').classList.remove('hidden');
   }
-  if(screen==='feed') loadFeed();
+  // Coming back to the feed within 30s keeps it as is (no reload flash); any change to your flights clears this
+  if(screen==='feed'){if(!window._fdFeedAt||Date.now()-window._fdFeedAt>30000||!document.querySelector('#feedList .feed-card')){window._fdFeedAt=Date.now();loadFeed();}}
   if(screen==='social'){loadNotifs();if(!document.getElementById('discoverSearch').value.trim())loadDiscover();}
   if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();}
   if(_prevScreen!==screen&&fdSwipeOrder.indexOf(screen)!==-1&&fdSwipeOrder.indexOf(_prevScreen)!==-1){fdScrollMem[_prevScreen]=_fdPrevScrollY;window.scrollTo(0,fdScrollMem[screen]||0);}
@@ -4939,7 +4933,8 @@ function openFlightPhotoDetail(imageUrl){
 async function loadFeed(){
   await loadFollowing();
   var el=document.getElementById('feedList');
-  el.innerHTML=planeLoaderHTML(true);
+  // Refresh in place when the feed is already showing, so coming back to it doesn't flash a loader
+  if(!el.querySelector('.feed-card'))el.innerHTML=planeLoaderHTML(true);
 
   var friendIds=followingIds.slice();
 
@@ -5408,7 +5403,8 @@ async function loadProfile(userId){
   var backBtn=document.getElementById('profileBackBtn');
   if(backBtn) backBtn.style.display=isOwn?'none':'flex';
   document.getElementById('editProfileBtn').style.display=isOwn?'block':'none';
-  document.getElementById('profileContent').innerHTML=planeLoaderHTML(true);
+  if(window._fdProfileShown!==userId||!document.getElementById('profileContent').children.length)document.getElementById('profileContent').innerHTML=planeLoaderHTML(true);
+  window._fdProfileShown=userId;
 
   // Fetch all flights for stats, public ones for display, follower counts
   var [profileRes, allFlightsRes, publicFlightsRes, followerRes, followingRes] = await Promise.all([
@@ -7434,10 +7430,11 @@ function fdSocialSections(items,row){
 }
 
 // ── SWIPE BETWEEN MAIN TABS ──────────────────────────────────────────
+// The next tab slides in beside the current one while you drag, then takes its place without a reload flash.
 var fdSwipeOrder=['feed','social','mylog','trends','profile'];
 var fdScrollMem={};
 (function(){
-  var sx=0,sy=0,st=0,dx=0,state=0,scr=null,W=1,from=null,to=null; // state: 0 idle, 1 undecided, 2 swiping
+  var sx=0,sy=0,st=0,dx=0,state=0,cur=null,nb=null,nbName=null,nbDir=0,W=1,busy=false; // state: 0 idle, 1 undecided, 2 swiping
   function blocked(t){
     if(!t||!t.closest)return true;
     if(t.closest('input,textarea,select,[contenteditable="true"],.leaflet-container,.map-section,#mapFullOverlay,[data-noswipe]'))return true;
@@ -7449,10 +7446,28 @@ var fdScrollMem={};
     return false;
   }
   function neighbour(dir){var i=fdSwipeOrder.indexOf(currentScreen);var j=i+dir;return (i<0||j<0||j>=fdSwipeOrder.length)?null:fdSwipeOrder[j];}
-  function reset(){if(scr){scr.style.transition='';scr.style.transform='';scr.style.opacity='';}scr=null;state=0;dx=0;}
+  function idFor(n){return 'screen'+n.charAt(0).toUpperCase()+n.slice(1);}
+  function dropNeighbour(){if(nb){nb.classList.remove('fd-peek');nb.style.transform='';nb.style.transition='';}nb=null;nbName=null;nbDir=0;}
+  function prepNeighbour(dir){
+    var name=neighbour(dir);
+    if(nb&&name===nbName)return;
+    dropNeighbour();
+    if(!name)return;
+    var el=document.getElementById(idFor(name));if(!el)return;
+    nb=el;nbName=name;nbDir=dir;
+    el.style.transition='none';
+    el.style.transform='translate3d('+(dir*W)+'px,0,0)';
+    el.classList.add('fd-peek');
+    el.scrollTop=fdScrollMem[name]||0;
+    if(name==='mylog'&&typeof map!=='undefined'&&map)setTimeout(function(){try{map.invalidateSize();}catch(e){}},0);
+  }
+  function place(x){
+    cur.style.transform='translate3d('+x+'px,0,0)';
+    if(nb)nb.style.transform='translate3d('+(x+nbDir*W)+'px,0,0)';
+  }
   document.addEventListener('touchstart',function(e){
     state=0;
-    if(e.touches.length!==1||fdSwipeOrder.indexOf(currentScreen)===-1)return;
+    if(busy||e.touches.length!==1||fdSwipeOrder.indexOf(currentScreen)===-1)return;
     if(document.body.style.overflow==='hidden')return;
     var bb=document.getElementById('profileBackBtn');
     if(currentScreen==='profile'&&bb&&bb.style.display!=='none')return; // someone else's profile
@@ -7461,46 +7476,48 @@ var fdScrollMem={};
     if(t.clientX<22||t.clientX>W-22)return; // leave the edges to the browser's back gesture
     var active=document.querySelector('.screen.active');
     if(!active||!active.contains(e.target)||blocked(e.target))return;
-    scr=active;sx=t.clientX;sy=t.clientY;st=Date.now();dx=0;state=1;
+    cur=active;sx=t.clientX;sy=t.clientY;st=Date.now();dx=0;state=1;
   },{passive:true});
   document.addEventListener('touchmove',function(e){
-    if(!state||!scr)return;
+    if(!state||!cur)return;
     var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
     if(state===1){
       if(Math.abs(mx)<10&&Math.abs(my)<10)return;
-      if(Math.abs(mx)>Math.abs(my)*1.4){state=2;}else{state=0;scr=null;return;}
+      if(Math.abs(mx)>Math.abs(my)*1.4){state=2;cur.style.transition='none';}else{state=0;cur=null;return;}
     }
     if(e.cancelable)e.preventDefault();
     dx=mx;
-    var has=neighbour(dx<0?1:-1);
-    var shown=has?dx:dx/4;
-    scr.style.transition='none';
-    scr.style.transform='translate3d('+shown+'px,0,0)';
-    scr.style.opacity=String(1-Math.min(Math.abs(shown)/W,1)*0.35);
+    var dir=dx<0?1:-1;
+    prepNeighbour(dir);
+    place(nb?dx:dx/4);
   },{passive:false});
   function end(){
-    if(state!==2||!scr){state=0;scr=null;return;}
-    var dir=dx<0?1:-1,target=neighbour(dir),dt=Math.max(1,Date.now()-st),v=Math.abs(dx)/dt;
-    var el=scr;
-    if(target&&(Math.abs(dx)>W*0.28||(v>0.45&&Math.abs(dx)>40))){
-      el.style.transition='transform .16s ease-out,opacity .16s ease-out';
-      el.style.transform='translate3d('+(-dir*W*0.5)+'px,0,0)';el.style.opacity='0';
-      state=0;scr=null;
+    if(state!==2||!cur){state=0;cur=null;return;}
+    state=0;
+    var dir=dx<0?1:-1,target=nb&&nbDir===dir?nbName:null,dt=Math.max(1,Date.now()-st),v=Math.abs(dx)/dt;
+    var el=cur,other=nb;cur=null;busy=true;
+    var ease='transform .22s cubic-bezier(.2,.8,.2,1)';
+    if(target&&(Math.abs(dx)>W*0.25||(v>0.4&&Math.abs(dx)>36))){
+      el.style.transition=ease;other.style.transition=ease;
+      el.style.transform='translate3d('+(-dir*W)+'px,0,0)';
+      other.style.transform='translate3d(0,0,0)';
       setTimeout(function(){
-        el.style.transition='';el.style.transform='';el.style.opacity='';
+        other.classList.add('fd-noanim');
         switchScreen(target);
-        var nx=document.querySelector('.screen.active');
-        if(nx){nx.classList.remove('fd-in-l','fd-in-r');void nx.offsetWidth;nx.classList.add(dir>0?'fd-in-r':'fd-in-l');
-          setTimeout(function(){nx.classList.remove('fd-in-l','fd-in-r');},260);}
-      },150);
+        other.classList.remove('fd-peek');
+        other.style.transition='';other.style.transform='';other.scrollTop=0;
+        el.style.transition='';el.style.transform='';
+        nb=null;nbName=null;nbDir=0;busy=false;
+        setTimeout(function(){other.classList.remove('fd-noanim');},50);
+      },230);
     }else{
-      el.style.transition='transform .2s ease,opacity .2s ease';el.style.transform='';el.style.opacity='';
-      setTimeout(function(){el.style.transition='';},220);
-      state=0;scr=null;
+      el.style.transition=ease;el.style.transform='translate3d(0,0,0)';
+      if(other){other.style.transition=ease;other.style.transform='translate3d('+(nbDir*W)+'px,0,0)';}
+      setTimeout(function(){el.style.transition='';el.style.transform='';dropNeighbour();busy=false;},230);
     }
   }
   document.addEventListener('touchend',end,{passive:true});
-  document.addEventListener('touchcancel',function(){reset();},{passive:true});
+  document.addEventListener('touchcancel',function(){if(cur){cur.style.transition='';cur.style.transform='';}cur=null;state=0;dropNeighbour();busy=false;},{passive:true});
 })();
 
 // ── TRENDS: YOU VS FRIENDS ───────────────────────────────────────────
