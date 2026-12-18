@@ -2531,7 +2531,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       <div id="modalScreen2" style="display:none">
         <div id="lookupSuccessBanner" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:5px;padding:10px 14px;margin-bottom:16px;font-family:var(--font-mono);font-size:0.65rem;color:var(--green);letter-spacing:0.08em">✓ FLIGHT DATA FOUND — REVIEW AND SAVE</div>
         <div class="form-grid">
-          <div class="field"><label>Flight Number *</label><input type="text" id="f-fn" placeholder="e.g. UA1234"></div>
+          <div class="field"><label>Flight Number</label><input type="text" id="f-fn" placeholder="e.g. UA1234"></div>
           <div class="field"><label>Date *</label><input type="text" id="f-date" placeholder="Mar 15, 2026"></div>
           <div class="field" style="position:relative"><label>Departing</label><input type="text" id="f-dep" placeholder="e.g. SFO" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="f-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
           <div class="field" style="position:relative"><label>Arriving</label><input type="text" id="f-arr" placeholder="e.g. ORD" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="f-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
@@ -2629,7 +2629,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div id="sheetScreen2" style="display:none">
       <div id="sLookupSuccessBanner" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:5px;padding:10px 14px;margin-bottom:16px;font-family:var(--font-mono);font-size:0.65rem;color:var(--green);letter-spacing:0.08em">✓ FLIGHT DATA FOUND — REVIEW AND SAVE</div>
       <div class="form-grid">
-        <div class="field"><label>Flight Number *</label><input type="text" id="sf-fn" placeholder="e.g. UA1234"></div>
+        <div class="field"><label>Flight Number</label><input type="text" id="sf-fn" placeholder="e.g. UA1234"></div>
         <div class="field"><label>Date *</label><input type="text" id="sf-date" placeholder="Mar 15, 2026"></div>
         <div class="field" style="position:relative"><label>Departing</label><input type="text" id="sf-dep" placeholder="e.g. SFO" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="sf-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
         <div class="field" style="position:relative"><label>Arriving</label><input type="text" id="sf-arr" placeholder="e.g. ORD" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="sf-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
@@ -3434,8 +3434,7 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
   var date=document.getElementById('af-date').value.trim();
   afClearInvalid();
   if(!date)afMarkInvalid(document.getElementById('af-date').closest('.field'));
-  if(!fn)afMarkInvalid(document.getElementById('af-fn').closest('.field'));
-  if(!fn||!date){showToast((!fn&&!date)?'Add the date and flight number':(!fn?'Add the flight number':'Add the date'),true);var _f=document.querySelector('#addFlightStep2 .af-invalid input');if(_f)_f.focus();return;}
+  if(!date){showToast('Add the date',true);var _f=document.querySelector('#addFlightStep2 .af-invalid input');if(_f)_f.focus();return;}
   var btn=this;
   var originalText=btn.innerHTML;
   btn.textContent='Saving...';btn.disabled=true;
@@ -3705,7 +3704,7 @@ document.getElementById('sf-fn-lookup').addEventListener('keydown',function(e){i
 document.getElementById('sheetSubmitBtn').addEventListener('click',async function(){
   if(pendingCrop.sf){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var ok=true;
-  ['sf-date','sf-fn'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
+  ['sf-date'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
   if(!ok){showToast('Please fill in date and flight number',true);return;}
   var flightObj=buildFlightObj('sf-');
   var hasPendingPhoto=!!(pendingPhotos.sf&&pendingPhotos.sf.blob);
@@ -3809,7 +3808,7 @@ function clearFormFields(prefix, fieldIds, selectIds, otherWraps){
 document.getElementById('modalSubmitBtn').addEventListener('click',async function(){
   if(pendingCrop.f){showToast('Tap "Use photo ✓" or "Remove" to confirm your photo first',true);return;}
   var ok=true;
-  ['f-date','f-fn'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
+  ['f-date'].forEach(function(id){var el=document.getElementById(id);el.classList.remove('err');if(!el.value.trim()){el.classList.add('err');ok=false;}});
   if(!ok){showToast('Please fill in date and flight number',true);return;}
   var flightObj=buildFlightObj('f-');
   var hasPendingPhotoF=!!(pendingPhotos.f&&pendingPhotos.f.blob);
@@ -3999,7 +3998,7 @@ function openConfirm(id,n){
   var f=flightData.find(function(x){return String(x.id)===String(id);});
   if(!f)return;
   pendingDeleteId=id;
-  document.getElementById('confirmMsg').textContent='Delete '+f.fn+' ('+f.dep+' → '+f.arr+') on '+f.date+'?';
+  document.getElementById('confirmMsg').textContent='Delete '+(f.fn?f.fn+' (':'the flight (')+f.dep+' → '+f.arr+') on '+f.date+'?';
   document.getElementById('confirmOverlay').classList.add('open');
 }
 function closeConfirm(){pendingDeleteId=null;document.getElementById('confirmOverlay').classList.remove('open');}
@@ -4008,7 +4007,7 @@ document.getElementById('confirmOverlay').addEventListener('click',function(e){i
 document.getElementById('confirmDeleteBtn').addEventListener('click',async function(){
   if(pendingDeleteId===null)return;
   var fn=flightData.find(function(f){return String(f.id)===String(pendingDeleteId);});
-  var fnName=fn?fn.fn:'flight';
+  var fnName=fn&&fn.fn?fn.fn:'flight';
   setSyncStatus('syncing','Deleting...');
   var res=await sb.from('flights').delete().eq('id',parseInt(pendingDeleteId)).select('id');
   if(res.error){
