@@ -1718,7 +1718,6 @@ body.fd.dark-mode .fd-tp-done{color:var(--fd-accent)}
 body.fd #screenSocial .fd-conn-search input#discoverSearch,body.fd.dark-mode #screenSocial .fd-conn-search input#discoverSearch,body.fd #screenConnections .fd-conn-search input#connSearch,body.fd .fd-tagpick .fd-search-field input.fd-tp-input,body.fd.dark-mode #screenConnections .fd-conn-search input#connSearch,body.fd.dark-mode .fd-tagpick .fd-search-field input.fd-tp-input{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%;flex:1;min-width:0;outline:none;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;-webkit-appearance:none;appearance:none}
 /* social page, trends tab, friend compare, tab swipe */
 .fd-soc-wrap{max-width:640px;margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-.fd-soc-wrap .fd-conn-tabs{margin:4px 16px 10px}
 .fd-soc-wrap .fd-conn-search{width:auto}
 .fd-soc-count{font-weight:500;color:var(--fd-dim)}
 .fd-soc-clear{background:none;border:none;cursor:pointer;padding:6px 0;font:500 15px 'Inter',sans-serif;color:var(--fd-accent-text)}
@@ -1967,19 +1966,17 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <button class="fd-soc-clear" id="socialClearBtn" onclick="markAllRead()">Clear all</button>
   </div>
   <div class="fd-soc-wrap">
-    <div class="profile-tab-bar fd-conn-tabs" role="tablist">
-      <button class="profile-tab active" id="socTabActivity" onclick="setSocialTab('activity')" role="tab" aria-selected="true">Activity<span class="fd-soc-count" id="socActivityCount"></span></button>
-      <button class="profile-tab" id="socTabPeople" onclick="setSocialTab('people')" role="tab" aria-selected="false">Find people</button>
+    <div class="fd-search-field fd-conn-search">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="discoverSearch" placeholder="Search flyers by name or username" autocomplete="off" oninput="searchUsers(this.value)" aria-label="Search people">
     </div>
-    <div id="socPaneActivity">
+    <div id="socResults" hidden>
+      <div class="fd-soc-sec">Results</div>
+      <div id="socResultsList"></div>
+    </div>
+    <div id="socActivity">
       <div id="notifList"><div class="feed-empty">No notifications yet</div></div>
-    </div>
-    <div id="socPanePeople" hidden>
-      <div class="fd-search-field fd-conn-search">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="search" id="discoverSearch" placeholder="Search by name or username" autocomplete="off" oninput="searchUsers(this.value)" aria-label="Search people">
-      </div>
-      <div class="fd-soc-sec" id="discoverLabel">Suggested flyers</div>
+      <div class="fd-soc-sec">Suggested flyers</div>
       <div id="discoverList"></div>
     </div>
   </div>
@@ -4757,7 +4754,7 @@ function switchScreen(screen, _skipProfileLoad){
     document.getElementById('bottomNav').classList.remove('hidden');
   }
   if(screen==='feed') loadFeed();
-  if(screen==='social'){loadNotifs();if(_socialTab==='people'&&!document.getElementById('discoverSearch').value.trim())loadDiscover();}
+  if(screen==='social'){loadNotifs();if(!document.getElementById('discoverSearch').value.trim())loadDiscover();}
   if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();}
   if(_prevScreen!==screen&&fdSwipeOrder.indexOf(screen)!==-1&&fdSwipeOrder.indexOf(_prevScreen)!==-1){fdScrollMem[_prevScreen]=_fdPrevScrollY;window.scrollTo(0,fdScrollMem[screen]||0);}
   // Only auto-load own profile when navigating via the bottom nav, not when loadProfile calls switchScreen internally
@@ -5331,14 +5328,15 @@ async function loadDiscover(){
 }
 
 async function searchUsers(q){
-  var _dl=document.getElementById('discoverLabel');if(_dl)_dl.textContent=q.trim()?'Results':'Suggested flyers';
-  if(!q.trim()){loadDiscover();return;}
+  var _sr=document.getElementById('socResults'),_sa=document.getElementById('socActivity');
+  if(_sr)_sr.hidden=!q.trim();if(_sa)_sa.hidden=!!q.trim();
+  if(!q.trim()){return;}
   var res=await sb.from('profiles')
     .select('id,display_name,username,avatar_color,avatar_url')
     .or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%')
     .neq('id',currentUser.id)
     .limit(10);
-  renderUserList(res.data||[],document.getElementById('discoverList'));
+  renderUserList(res.data||[],document.getElementById('socResultsList'));
 }
 
 function renderUserList(users,container){
@@ -7418,16 +7416,10 @@ function markAllNotifsRead(){ return markAllRead(); }
 
 // ── SOCIAL PAGE (Activity + Find people) ─────────────────────────────
 var _socialTab='activity';
+// Kept for old links: 'people' focuses the search box on the Social page
 function setSocialTab(t){
   _socialTab=t==='people'?'people':'activity';
-  var act=_socialTab==='activity';
-  var ta=document.getElementById('socTabActivity'),tp=document.getElementById('socTabPeople');
-  if(ta){ta.classList.toggle('active',act);ta.setAttribute('aria-selected',act?'true':'false');}
-  if(tp){tp.classList.toggle('active',!act);tp.setAttribute('aria-selected',act?'false':'true');}
-  var pa=document.getElementById('socPaneActivity'),pp=document.getElementById('socPanePeople');
-  if(pa)pa.hidden=!act;if(pp)pp.hidden=act;
-  var cb=document.getElementById('socialClearBtn');if(cb)cb.style.visibility=act?'visible':'hidden';
-  if(!act){var q=document.getElementById('discoverSearch');if(q&&!q.value.trim())loadDiscover();}
+  if(_socialTab==='people')setTimeout(function(){var q=document.getElementById('discoverSearch');if(q)q.focus();},50);
 }
 function fdSocialSections(items,row){
   var tags=[],reqs=[],week=[],older=[],wk=Date.now()-7*864e5;
@@ -8886,9 +8878,9 @@ function checkAccountSuspension(profile){
     </div>
     <div class="fd-set-h">Friends</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. On the Social tab, use <b>Find people</b> to search by name or username. Swipe left or right to move between tabs.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. On the Social tab, use the search box to find people by name or username. Swipe left or right to move between tabs.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Followers and following</div><div class="fd-set-s fd-help-b">On a profile, tap Followers or Following to see the full list with search. You can follow people back, and remove a follower with the <b>⋯</b> button. They aren’t told.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Activity</div><div class="fd-set-s fd-help-b">Social › <b>Activity</b> shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Social tab shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">@Mentions</div><div class="fd-set-s fd-help-b">Type <b>@</b> in a comment to mention someone. They get a notification.</div></div>
     </div>
     <div class="fd-set-h">Privacy</div>
