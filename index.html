@@ -1151,8 +1151,18 @@ body.fd .section-title{font-family:'Space Grotesk',sans-serif!important;font-siz
 /* screen headers: iOS large titles */
 body.fd .screen-header,body.fd.dark-mode .screen-header{background:var(--fd-bar)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:0.5px solid transparent!important;padding:max(14px,env(safe-area-inset-top)) 16px 10px!important;box-shadow:none!important}
 body.fd .screen-header::before{display:none!important}
+/* iOS browsers (Chrome, Safari tabs) put their own frosted glass over the top of the page.
+   A see-through blurred header under it reads as a hazy band, so use a solid bar there. */
+/* These are see-through in this look, so their leftover blur only smudges the top of the page. */
+body.fd .site-header,body.fd .profile-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd.fd-ios-browser .screen-header,body.fd.fd-ios-browser .discover-search{background:var(--fd-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.fd .screen-title{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-0.02em;color:var(--fd-ink)!important}
 body.fd .screen-title span{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+/* Sub-pages (Back + title): keep the title truly centered whatever the Back button's width */
+body.fd .screen-header.fd-subhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+body.fd .screen-header.fd-subhead>:first-child{justify-self:start}
+body.fd .screen-header.fd-subhead>:last-child{justify-self:end}
+body.fd .screen-header.fd-subhead .screen-title{font-size:20px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
 body.fd .site-header,body.fd.dark-mode .site-header{background:transparent!important;border:none!important;box-shadow:none!important;padding:max(16px,env(safe-area-inset-top)) 16px 8px!important}
 body.fd .site-header::before{display:none!important}
 body.fd .header-title h1{font-family:'Space Grotesk',sans-serif;font-size:34px!important;letter-spacing:-0.02em;color:var(--fd-ink)!important}
@@ -1322,7 +1332,9 @@ body.fd .fd-tappable:focus-visible{outline:2px solid var(--fd-accent);outline-of
 .fd-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 8px}
 .fd-sheet-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
 .fd-sheet-done{height:34px;padding:0 14px;border-radius:17px;border:none;background:var(--fd-fill);color:var(--fd-ink);font:600 15px Inter,sans-serif;cursor:pointer}
-.fd-sheet-body{overflow-y:auto;padding:4px 20px 28px;-webkit-overflow-scrolling:touch}
+.fd-sheet-body{overflow-y:auto;padding:4px 20px 28px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+.fd-sheet-grab,.fd-sheet-head{touch-action:none;cursor:grab}
 .fd-big{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}
 .fd-sub{font-size:14px;color:var(--fd-dim);margin:6px 0 16px}
 .fd-card{background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
@@ -1559,6 +1571,11 @@ body.dark-mode .fd-set-red{color:#ff6369!important}
 .fd-set-btn:active{background:var(--fd-fill-2)}
 .fd-set-pad{padding:14px 16px}
 .fd-set-foot{text-align:center;padding:24px 0 8px;font:400 12px/1.7 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-help-intro{margin:8px 16px 0;font:400 15px/1.45 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-help .fd-help-item{gap:4px;align-items:flex-start}
+.fd-help .fd-help-t{font-weight:600}
+.fd-help .fd-help-b{font-size:14px;line-height:1.5;margin-top:0}
+.fd-help .fd-help-b b{color:var(--fd-ink);font-weight:600}
 .fd-swatches{display:flex;flex-wrap:wrap;gap:12px}
 .fd-swatch{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;padding:0;box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)}
 .fd-swatch.active{box-shadow:0 0 0 2px var(--fd-card),0 0 0 4px var(--fd-ink)}
@@ -1811,7 +1828,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 .fd-fl-a{color:var(--coral);margin:0 6px;vertical-align:1px}
 .fd-search-field{width:100%;box-sizing:border-box}
 </style>
-<body class="fd"><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');})();</script>
+<body class="fd"><script>(function(){var t=localStorage.getItem('fd-color-theme')||'northern';if(t==='ocean'||t==='arctic'||t==='altitude')t='northern';document.body.setAttribute('data-theme',t);if(localStorage.getItem('fd-theme')==='dark')document.body.classList.add('dark-mode');var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(ios&&!sa)document.body.classList.add('fd-ios-browser');})();</script>
 
 <!-- AUTH SCREEN -->
 <div class="pw-screen" id="pwScreen">
@@ -2024,7 +2041,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
 <!-- SETTINGS SCREEN -->
 <div class="screen" id="screenSettings">
-  <div class="screen-header">
+  <div class="screen-header fd-subhead">
     <button onclick="switchScreen('profile',true)" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
@@ -2091,7 +2108,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 <div class="screen" id="screenAddFlight">
 
   <!-- Header -->
-  <div class="screen-header">
+  <div class="screen-header fd-subhead">
     <button id="addFlightBackBtn" onclick="cancelAddFlight()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
@@ -3100,23 +3117,14 @@ document.getElementById('dateFrom').addEventListener('change',function(){activeD
 document.getElementById('dateTo').addEventListener('change',function(){activeDateTo=this.value;document.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('active');});applyFilters();});
 
 // ── HELP POPUP ────────────────────────────────────────────────────────
+var _helpReturn='mylog';
 function openHelp(){
-  var overlay=document.getElementById('helpOverlay');
-  var modal=document.getElementById('helpModal');
-  overlay.style.display='flex';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    overlay.style.opacity='1';
-    modal.style.transform='scale(1)';
-    modal.style.opacity='1';
-  });});
+  if(currentScreen!=='help') _helpReturn=currentScreen||'mylog';
+  switchScreen('help',true);
+  window.scrollTo(0,0);
 }
 function closeHelp(){
-  var overlay=document.getElementById('helpOverlay');
-  var modal=document.getElementById('helpModal');
-  overlay.style.opacity='0';
-  modal.style.transform='scale(0.95)';
-  modal.style.opacity='0';
-  setTimeout(function(){overlay.style.display='none';},300);
+  switchScreen(_helpReturn==='help'?'mylog':_helpReturn,true);
 }
 
 // ── DISTANCE UNIT TOGGLE ─────────────────────────────────────────────
@@ -4715,7 +4723,19 @@ function selectAvatarColor(color,el){
 }
 
 // ── SCREEN SWITCHING ──────────────────────────────────────────────────
+// Close popups that float above screens, so a link inside one (a name, a
+// profile, "Change") lands on a visible page instead of opening underneath it.
+function closeOpenOverlays(){
+  function shown(id){var el=document.getElementById(id);return el&&el.style.display&&el.style.display!=='none';}
+  if(shown('profileStoryOverlay')) closeProfileStory();
+  if(shown('flightDetailOverlay')) closeFlightDetail();
+  if(shown('followReqOverlay')&&typeof closeFollowRequests==='function') closeFollowRequests();
+  if(shown('likesListOverlay')) document.getElementById('likesListOverlay').style.display='none';
+  var fs=document.getElementById('fdSheetOverlay');if(fs&&fs.classList.contains('open')) closeFdSheet();
+  var cs=document.getElementById('commentsSheet');if(cs&&cs.classList.contains('open')) closeComments();
+}
 function switchScreen(screen, _skipProfileLoad){
+  closeOpenOverlays();
   // Discover and Alerts now live together on the Social page
   if(screen==='notifs'||screen==='discover'){var _socTab=screen==='discover'?'people':'activity';screen='social';setSocialTab(_socTab);}
   var _prevScreen=currentScreen;var _fdPrevScrollY=window.scrollY||0;
@@ -5246,6 +5266,10 @@ function feedClearReply(){
   if(input) input.value='';
 }
 
+document.addEventListener('DOMContentLoaded',function(){
+  var cs=document.getElementById('commentsSheet');
+  if(cs) fdSwipeToDismiss(cs,cs.querySelector('.comments-list'),closeComments);
+});
 function closeComments(){
   document.getElementById('commentsOverlay').classList.remove('open');
   document.getElementById('commentsSheet').classList.remove('open');
@@ -5518,7 +5542,49 @@ function fdEnsureSheet(){
   ov.innerHTML='<div class="fd-sheet" id="fdSheet" role="dialog" aria-modal="true" aria-labelledby="fdSheetTitle"><div class="fd-sheet-grab"></div><div class="fd-sheet-head"><h2 id="fdSheetTitle"></h2><button type="button" class="fd-sheet-done" onclick="closeFdSheet()">Done</button></div><div class="fd-sheet-body" id="fdSheetBody"></div></div>';
   ov.addEventListener('click',function(e){if(e.target===ov)closeFdSheet();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeFdSheet();});
-  document.body.appendChild(ov);return ov;
+  document.body.appendChild(ov);
+  fdSwipeToDismiss(document.getElementById('fdSheet'),document.getElementById('fdSheetBody'),closeFdSheet);
+  return ov;
+}
+// Drag a bottom sheet down to close it. The drag starts on the handle/header,
+// or anywhere in the sheet when its scroll area is already at the top.
+function fdSwipeToDismiss(sheet,scroller,onClose){
+  if(!sheet||sheet._fdSwipe) return;sheet._fdSwipe=true;
+  var startY=0,startT=0,dy=0,dragging=false,armed=false;
+  sheet.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1) return;
+    var t=e.target;
+    if(t.closest&&t.closest('input,textarea,select')) return;
+    var inScroll=scroller&&scroller.contains(t);
+    armed=!inScroll||scroller.scrollTop<=0;
+    if(!armed) return;
+    startY=e.touches[0].clientY;startT=Date.now();dy=0;dragging=false;
+  },{passive:true});
+  sheet.addEventListener('touchmove',function(e){
+    if(!armed) return;
+    var d=e.touches[0].clientY-startY;
+    if(!dragging){
+      if(d<=6){if(d<-6)armed=false;return;}
+      dragging=true;sheet.style.transition='none';
+    }
+    dy=Math.max(0,d);
+    sheet.style.transform='translateY('+dy+'px)';
+    if(e.cancelable) e.preventDefault();
+  },{passive:false});
+  function end(){
+    if(!armed) return;armed=false;
+    if(!dragging) return;dragging=false;
+    sheet.style.transition='';
+    var fast=dy>40&&(Date.now()-startT)<250;
+    if(dy>Math.min(120,sheet.offsetHeight*0.25)||fast){
+      sheet.style.transform='translateY(100%)';onClose();
+      setTimeout(function(){sheet.style.transform='';},400);
+    } else {
+      sheet.style.transform='';
+    }
+  }
+  sheet.addEventListener('touchend',end);
+  sheet.addEventListener('touchcancel',end);
 }
 function openFdSheet(title,html){
   var ov=fdEnsureSheet();
@@ -6301,33 +6367,33 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     (flight.date||'')+'</div>'+
     '</div>'+
     '<div class="story-panel" style="background:'+panelBg+';padding:16px 20px 12px;flex-shrink:0">'+
-    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'+
-    '<div style="text-align:center;flex-shrink:0">'+
+    '<div class="fd-story-route" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,1.1fr) minmax(0,1fr);align-items:center;gap:8px">'+
+    '<div style="text-align:center;min-width:0">'+
     '<div style="font-family:var(--font-display);font-size:2.4rem;font-weight:800;'+
     'line-height:1;letter-spacing:-0.03em;'+
     'background:linear-gradient(135deg,var(--coral),var(--violet));'+
     '-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'+
     (flight.dep||'')+'</div>'+
     '<div style="font-family:var(--font-mono);font-size:0.5rem;color:var(--ink-light);'+
-    'letter-spacing:0.06em;text-transform:uppercase;margin-top:2px">'+
+    'letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+
     (getAirportCity(flight.dep)||'')+'</div>'+
     '</div>'+
-    '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 6px">'+
+    '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0">'+
     '<div style="display:flex;align-items:center;width:100%">'+
     '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--coral) 40%,transparent) 0,color-mix(in srgb,var(--coral) 40%,transparent) 4px,transparent 4px,transparent 9px)"></div>'+
     '<span style="font-size:0.9rem;color:var(--coral);padding:0 4px;flex-shrink:0">✈</span>'+
     '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--coral) 40%,transparent) 0,color-mix(in srgb,var(--coral) 40%,transparent) 4px,transparent 4px,transparent 9px)"></div>'+
     '</div>'+
-    (statsLine.length?'<div style="font-family:var(--font-mono);font-size:0.52rem;color:var(--ink-light);text-align:center">'+statsLine.join(' · ')+'</div>':'')+
+    (statsLine.length?'<div style="font-family:var(--font-mono);font-size:0.52rem;color:var(--ink-light);text-align:center;line-height:1.5">'+statsLine.map(function(x){return '<span style="display:inline-block;white-space:nowrap">'+x+'</span>';}).join(' · ')+'</div>':'')+
     '</div>'+
-    '<div style="text-align:center;flex-shrink:0">'+
+    '<div style="text-align:center;min-width:0">'+
     '<div style="font-family:var(--font-display);font-size:2.4rem;font-weight:800;'+
     'line-height:1;letter-spacing:-0.03em;'+
     'background:linear-gradient(135deg,var(--coral),var(--violet));'+
     '-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">'+
     (flight.arr||'')+'</div>'+
     '<div style="font-family:var(--font-mono);font-size:0.5rem;color:var(--ink-light);'+
-    'letter-spacing:0.06em;text-transform:uppercase;margin-top:2px">'+
+    'letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+
     (getAirportCity(flight.arr)||'')+'</div>'+
     '</div>'+
     '</div>'+
@@ -8173,7 +8239,7 @@ function openFlightDetail(id){
     '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>'+
     '<button onclick="closeFlightDetail()" aria-label="Close" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-glow);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.15s" onmouseover="this.style.background=\'var(--accent-sep)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.7)\'">×</button>'+
     '<div style="padding:22px 22px 8px">'+
-      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-right:34px">'+
+      '<div style="display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:12px;margin:8px 0 16px;padding:0 34px">'+
         '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+(f.dep||'???')+'</div>'+
         '<div style="flex:1;display:flex;align-items:center">'+
           '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--accent-line) 0,var(--accent-line) 4px,transparent 4px,transparent 9px)"></div>'+
@@ -8270,8 +8336,21 @@ function closeTermsPopup(){
 }
 
 // ── CHANGE DISPLAY NAME ───────────────────────────────────────────────
+// Name can be changed from Settings or from Edit profile. Edit profile is a
+// fixed overlay above every .screen, so hide it while the name screen is open
+// and bring it back when the user leaves the name screen.
+var _changeNameReturn=null;
 function openChangeName(){
+  var setup=document.getElementById('setupScreen');
+  if(setup&&setup.style.display!=='none'&&setup.style.display!==''){
+    _changeNameReturn={screen:currentScreen};
+    setup.style.display='none';
+  } else {
+    _changeNameReturn=null;
+  }
   document.getElementById('changeNameInput').value='';
+  document.getElementById('changeNameInput').disabled=false;
+  document.getElementById('changeNameConfirm').disabled=false;
   document.getElementById('changeNameConfirm').value='';
   document.getElementById('changeNameRateMsg').style.display='none';
   var saveBtn=document.getElementById('changeNameSaveBtn');
@@ -8315,7 +8394,19 @@ async function saveDisplayName(){
   var res=await sb.from('profiles').update({display_name:name,last_name_change:new Date().toISOString()}).eq('id',currentUser.id);
   if(res.error){showToast('Could not update name: '+res.error.message,true);btn.textContent='Save display name';btn.style.pointerEvents='auto';return;}
   showToast('Name updated');
-  switchScreen('settings',true);
+  btn.textContent='Save display name';btn.style.pointerEvents='auto';
+  if(currentProfile) currentProfile.display_name=name;
+  var dnVal=document.getElementById('setupDisplayNameVal');if(dnVal)dnVal.textContent=name;
+  closeChangeName();
+}
+function closeChangeName(){
+  var ret=_changeNameReturn;_changeNameReturn=null;
+  if(ret){
+    switchScreen(ret.screen||'profile',true);
+    document.getElementById('setupScreen').style.display='flex';
+  } else {
+    switchScreen('settings',true);
+  }
 }
 
 // ── DELETE ACCOUNT ────────────────────────────────────────────────────
@@ -8766,101 +8857,54 @@ function checkAccountSuspension(profile){
 </div>
 
 <!-- HELP POPUP -->
-<div id="helpOverlay" onclick="if(event.target===this)closeHelp()"
-  style="display:none;position:fixed;inset:0;z-index:7000;background:rgba(30,15,40,0.55);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;
-  opacity:0;transition:opacity 0.3s;padding:20px">
-  <div id="helpModal" style="width:100%;max-width:600px;background:rgba(255,255,255,0.96);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);
-    position:relative;max-height:88vh;overflow-y:auto;transform:scale(0.95);opacity:0;
-    transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px var(--accent-tint)">
-    <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>
-    <button onclick="closeHelp()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-sep);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.15s">×</button>
-    <div style="padding:24px 24px 8px">
-      <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--ink);letter-spacing:-0.01em;margin-bottom:4px">How to use <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">FlightDeck</span></div>
-      <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px">Your personal aviation logbook</div>
+<!-- HELP SCREEN -->
+<div class="screen" id="screenHelp">
+  <div class="screen-header fd-subhead">
+    <button onclick="closeHelp()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back
+    </button>
+    <div class="screen-title">Help</div>
+    <div style="width:48px"></div>
+  </div>
+  <div class="fd-settings fd-help">
+    <p class="fd-help-intro">Everything you can do in FlightDeck, your personal flight log.</p>
+    <div class="fd-set-h">Logging flights</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details, or <b>Skip to the full form</b> to fill everything in yourself.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Add the aircraft type, tail number (registration), seat notes and a photo. You can find aircraft details by searching your flight on FlightRadar24.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Photos</div><div class="fd-set-s fd-help-b">Tap <b>Add a photo</b>, then drag and pinch to frame it and tap <b>Use photo</b>. The photo uploads when you save the flight.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Edit or delete</div><div class="fd-set-s fd-help-b">Tap any flight in My Log to open it, then tap <b>Edit flight</b> to change or delete it.</div></div>
     </div>
-    <div style="padding:0 24px 24px;display:flex;flex-direction:column;gap:12px">
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✈ Step 1 — Add a flight</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">Tap the <strong style="color:var(--ink)">+</strong> button on the Feed or My Log screen. Enter where you flew <strong style="color:var(--ink)">from</strong> and <strong style="color:var(--ink)">to</strong> and pick the <strong style="color:var(--ink)">date</strong>. FlightDeck fills in the distance and time for you, and the airline if you add a flight number. Tap <strong style="color:var(--coral)">Continue</strong> to check the details and save, or <strong style="color:var(--ink)">Skip to the full form</strong> to fill everything yourself.</p>
-      </div>
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">✏️ Step 2 — Add optional details</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">After the lookup, you can add <strong style="color:var(--ink)">aircraft type</strong> (e.g. Boeing 737-824), <strong style="color:var(--ink)">tail number</strong> (registration), and personal <strong style="color:var(--ink)">notes</strong>. Find these on <strong style="color:var(--coral)">FlightRadar24.com</strong> — search your flight and scroll down for the aircraft details.</p>
-      </div>
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📷 Adding Photos</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">In the add or edit flight form, tap <strong style="color:var(--ink)">Add a photo</strong> at the bottom. After selecting a photo, use the <strong style="color:var(--ink)">crop tool</strong> to frame your shot — drag to reposition and use the slider to zoom. Tap <strong style="color:var(--coral)">Use photo ✓</strong> to confirm. The photo uploads when you save the flight.</p>
-      </div>
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">🗺️ Map &amp; Filters</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">Tap any <strong style="color:var(--ink)">airport dot</strong> on the map to filter all stats and charts to that airport. Tap the <strong style="color:var(--ink)">Clear</strong> button in the tab bar to reset. Use the <strong style="color:var(--ink)">date chips</strong> (30d, 90d, 1y) or pick a custom date range in the Flights tab.</p>
-      </div>
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">👥 Social Features</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)">The <strong style="color:var(--ink)">Feed</strong> shows flights from people you follow. Use <strong style="color:var(--ink)">Discover</strong> to find other flyers. <strong style="color:var(--ink)">Follow requests require approval</strong> before someone can see your flights — you control who follows you. Set visibility per-flight when adding or editing a flight.<br><br><strong style="color:var(--ink)">Public Account:</strong> Enable in Settings &rarr; Privacy to let anyone follow you without a request.<br><strong style="color:var(--ink)">@Mentions:</strong> Type <strong style="color:var(--coral)">@</strong> in comments to mention users — they get notified.<br><strong style="color:var(--ink)">Profile Photos:</strong> Tap your avatar in Setup or Edit Profile to add a profile picture.</p>
-      </div>
-
-      <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📱 Install as an App</div>
-        <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display)"><strong style="color:var(--ink)">iPhone:</strong> Safari → Share → Add to Home Screen.<br><strong style="color:var(--ink)">Android:</strong> Chrome → three dots → Add to Home Screen.<br>FlightDeck opens full-screen like a native app with offline support.</p>
-      </div>
-
-      <div style="padding:12px 14px;background:var(--accent-tint);border:1px solid var(--accent-glow);border-radius:var(--r-md);font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-mid);line-height:1.7">
-        💡 <strong style="color:var(--coral)">Tip:</strong> Only your flight number and date are required. Everything else is optional — the more you fill in, the richer your Dashboard and Trends become. Add a photo to make your flight cards stand out in the Feed.
-      </div>
-
-      <!-- TIPS & TRICKS -->
-      <div style="margin-top:8px;background:linear-gradient(135deg,var(--coral),var(--violet));border-radius:var(--r-md);padding:14px 16px">
-        <div style="font-family:var(--font-mono);font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#fff;margin-bottom:2px">✨ Tips &amp; Tricks</div>
-        <div style="font-family:var(--font-display);font-size:0.78rem;color:rgba(255,255,255,0.85)">Hidden features &amp; power user moves</div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:10px">
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">🗺️ Interactive Map</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">Tap any <strong style="color:var(--ink)">airport dot</strong> on the My Log map to instantly filter your entire dashboard to that airport — stats, charts, and flight list all update. Bigger dots mean more visits. Tap <strong style="color:var(--coral)">Clear</strong> in the top bar to reset. On the Full Map, you can see your entire route network at once.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">🔍 Filtering &amp; Search</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">On the Dashboard, tap the <strong style="color:var(--ink)">Airline</strong>, <strong style="color:var(--ink)">Aircraft Type</strong>, or <strong style="color:var(--ink)">Manufacturer</strong> section headers to expand them — then tap any bar to filter your entire log to just that airline or plane. In the Flights tab, use the <strong style="color:var(--ink)">search bar</strong> to find any flight, and the <strong style="color:var(--ink)">date chips</strong> (30d, 90d, 1y) for quick time ranges.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📷 Photo Pro Tips</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">In the crop tool, you can <strong style="color:var(--ink)">pinch to zoom</strong> on touch screens — it syncs with the zoom slider. Drag to reposition. You must tap <strong style="color:var(--coral)">Use photo ✓</strong> before saving or the photo won't be included. Add a <strong style="color:var(--ink)">Share Caption</strong> to give your photo context in the feed.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">👥 Following &amp; Privacy</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">By default your account is <strong style="color:var(--ink)">private</strong> — followers need approval. Go to <strong style="color:var(--coral)">Settings → Privacy</strong> to switch to public. When logging a flight, toggle <strong style="color:var(--ink)">Share to Feed</strong> to control whether that specific flight appears in your followers' feeds — some flights can stay private even on a public account. In comments, type <strong style="color:var(--coral)">@username</strong> to mention someone.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">🎨 Themes</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">FlightDeck has <strong style="color:var(--ink)">9 color themes</strong> — go to <strong style="color:var(--coral)">Settings → Appearance</strong> and tap the palette button to expand the theme picker. Themes include Coral, Northern Lights, Horizon, Sunset, Midnight, Forest, Crimson, Aurora, and Glacier. Combine any theme with <strong style="color:var(--ink)">Dark Mode</strong> for a totally different look.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📊 Trends Tab</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">The <strong style="color:var(--ink)">Trends</strong> tab shows your flying patterns over time — monthly activity charts, your busiest routes, top airports, and streaks. It updates automatically as you log more flights. Great for spotting patterns like which month you fly most or your most-used aircraft.</p>
-        </div>
-
-        <div style="background:var(--blush);border:1px solid var(--blush-border);border-radius:var(--r-md);padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;font-weight:700">📤 Export Your Log</div>
-          <p style="font-size:0.88rem;line-height:1.6;color:var(--ink-mid);font-family:var(--font-display);margin:0">Tap the <strong style="color:var(--ink)">Export</strong> button in Settings to download your entire flight log as a <strong style="color:var(--coral)">CSV file</strong> — opens in Excel, Numbers, or Google Sheets. Great for keeping a backup or doing your own analysis.</p>
-        </div>
-
-      </div>
-
+    <div class="fd-set-h">Your log</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Map and 3D globe</div><div class="fd-set-s fd-help-b">Your routes are drawn on the My Log map. Tap an airport to filter everything to it, tap <b>Expand</b> for a full screen map, or <b>3D globe</b> to spin your route network.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Dashboard and Flights</div><div class="fd-set-s fd-help-b">Dashboard shows your totals. Tap a stat card for a breakdown by year, airline and more. Flights lists every flight with search and date filters.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Trends</div><div class="fd-set-s fd-help-b">The Trends tab shows your flying over time, your top routes and airports, and how you rank against friends by miles, flights, hours and airports. Tap a friend to compare head to head.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Filters</div><div class="fd-set-s fd-help-b">Tap a bar in Airline, Aircraft or Manufacturer to filter your log. Tap <b>Clear</b> in the tab bar to reset.</div></div>
+    </div>
+    <div class="fd-set-h">Friends</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. On the Social tab, use <b>Find people</b> to search by name or username. Swipe left or right to move between tabs.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Followers and following</div><div class="fd-set-s fd-help-b">On a profile, tap Followers or Following to see the full list with search. You can follow people back, and remove a follower with the <b>⋯</b> button. They aren’t told.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Activity</div><div class="fd-set-s fd-help-b">Social › <b>Activity</b> shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">@Mentions</div><div class="fd-set-s fd-help-b">Type <b>@</b> in a comment to mention someone. They get a notification.</div></div>
+    </div>
+    <div class="fd-set-h">Privacy</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Private or public account</div><div class="fd-set-s fd-help-b">Accounts are private by default, so people need your approval to follow you. Turn on <b>Public account</b> in Settings to let anyone follow you.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Per-flight sharing</div><div class="fd-set-s fd-help-b">Use <b>Share to Feed</b> on each flight to choose whether followers see it. Turn on <b>Private by default</b> in Settings to keep new flights to yourself.</div></div>
+    </div>
+    <div class="fd-set-h">Make it yours</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Profile</div><div class="fd-set-s fd-help-b">Tap <b>Edit profile</b> to change your photo, avatar color, username, bio, home airport and favorites. You can change your display name once every 30 days.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Themes</div><div class="fd-set-s fd-help-b">Pick one of 9 color themes and dark mode in Settings, under Appearance.</div></div>
+    </div>
+    <div class="fd-set-h">Good to know</div>
+    <div class="fd-set-group">
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">FlightDeck is free</div><div class="fd-set-s fd-help-b">Every feature is free. There’s no subscription.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Install it</div><div class="fd-set-s fd-help-b">iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, tap ⋮, then Add to Home screen. It opens full screen like an app.</div></div>
     </div>
   </div>
 </div>
@@ -8915,7 +8959,7 @@ function checkAccountSuspension(profile){
     <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>
     <button onclick="closePrivacyPopup()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-sep);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1">×</button>
     <div style="padding:24px 24px 20px">
-      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Privacy &amp; <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Acknowledgements</span></div>
+      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px;padding-right:36px">Privacy &amp; <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Acknowledgements</span></div>
       <div class="privacy-popup-body">
         <h3>What we collect</h3>
         <p>Your email address, display name, username, and the flights you log including routes, airlines, dates, and any photos you choose to add.</p>
@@ -9031,8 +9075,8 @@ function checkAccountSuspension(profile){
 
 <!-- CHANGE DISPLAY NAME SCREEN -->
 <div class="screen" id="screenChangeName">
-  <div class="screen-header">
-    <button onclick="switchScreen('settings',true)" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+  <div class="screen-header fd-subhead">
+    <button onclick="closeChangeName()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
     </button>
@@ -9074,7 +9118,7 @@ function checkAccountSuspension(profile){
 
 <!-- DELETE ACCOUNT CONFIRMATION SCREEN -->
 <div class="screen" id="screenDeleteAccount">
-  <div class="screen-header">
+  <div class="screen-header fd-subhead">
     <button onclick="switchScreen('settings',true)" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
