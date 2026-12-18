@@ -1715,7 +1715,60 @@ body.fd.dark-mode .fd-tp-done{color:var(--fd-accent)}
 .fd-tag-note{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin-top:8px}
 .fd-tag-share{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 16px;cursor:pointer}
 .fd-tag-accept,.fd-tag-decline{width:100%;margin-bottom:8px;padding:14px!important}
-body.fd #screenConnections .fd-conn-search input#connSearch,body.fd .fd-tagpick .fd-search-field input.fd-tp-input,body.fd.dark-mode #screenConnections .fd-conn-search input#connSearch,body.fd.dark-mode .fd-tagpick .fd-search-field input.fd-tp-input{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%;flex:1;min-width:0;outline:none;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;-webkit-appearance:none;appearance:none}
+body.fd #screenSocial .fd-conn-search input#discoverSearch,body.fd.dark-mode #screenSocial .fd-conn-search input#discoverSearch,body.fd #screenConnections .fd-conn-search input#connSearch,body.fd .fd-tagpick .fd-search-field input.fd-tp-input,body.fd.dark-mode #screenConnections .fd-conn-search input#connSearch,body.fd.dark-mode .fd-tagpick .fd-search-field input.fd-tp-input{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%;flex:1;min-width:0;outline:none;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;-webkit-appearance:none;appearance:none}
+/* social page, trends tab, friend compare, tab swipe */
+.fd-soc-wrap{max-width:640px;margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.fd-soc-wrap .fd-conn-search{width:auto}
+.fd-soc-count{font-weight:500;color:var(--fd-dim)}
+.fd-soc-clear{background:none;border:none;cursor:pointer;padding:6px 0;font:500 15px 'Inter',sans-serif;color:var(--fd-accent-text)}
+body.fd.dark-mode .fd-soc-clear{color:var(--fd-accent)}
+.fd-soc-sec{margin:14px 20px 8px;font:600 13px 'Inter',sans-serif;color:var(--fd-dim)}
+#notifList>.fd-soc-sec:first-child{margin-top:6px}
+.fd-trends-wrap{max-width:640px;margin:0 auto;padding:8px 16px calc(110px + env(safe-area-inset-bottom))}
+.fd-fr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fd-fr-tabs button{height:32px;padding:0 13px;border-radius:999px;border:none;background:var(--fd-fill);color:var(--fd-ink);font:600 13px 'Inter',sans-serif;cursor:pointer}
+.fd-fr-tabs button.active{background:var(--fd-ink);color:var(--fd-card)}
+.fd-fr-list{display:flex;flex-direction:column;gap:2px}
+.fd-fr-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 8px;margin:0 -8px;box-sizing:content-box;border:none;background:none;border-radius:12px;text-align:left;cursor:pointer;color:var(--fd-ink);font:inherit}
+button.fd-fr-row:active{background:var(--fd-fill-2)}
+.fd-fr-row.me{background:color-mix(in srgb,var(--coral) 9%,var(--fd-card));cursor:default}
+.fd-fr-rank{width:18px;flex-shrink:0;font:600 13px 'Inter',sans-serif;color:var(--fd-dim);text-align:center}
+.fd-fr-row.me .fd-fr-rank{color:var(--fd-accent-text)}
+.fd-fr-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.fd-fr-name{font:500 14px 'Inter',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-fr-row.me .fd-fr-name{font-weight:700}
+.fd-fr-track{height:6px;border-radius:3px;background:var(--fd-fill-2);overflow:hidden}
+.fd-fr-fill{display:block;height:100%;border-radius:3px;background:var(--fd-dim);opacity:.55}
+.fd-fr-row.me .fd-fr-fill{background:var(--coral);opacity:1}
+.fd-fr-val{flex-shrink:0;min-width:44px;text-align:right;font:700 14px 'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.fd-fr-empty{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--fd-dim)}
+.fd-fr-cta{margin-top:8px;height:36px;padding:0 16px;border:none;border-radius:999px;background:var(--fd-grad);color:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer}
+.fd-cmp-head{display:flex;align-items:center;justify-content:center;gap:20px;padding:12px 0 4px}
+.fd-cmp-who{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;padding:0;cursor:pointer;font:600 14px 'Inter',sans-serif;color:var(--fd-ink);max-width:120px}
+.fd-cmp-who span{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-cmp-vs{font:700 18px 'Space Grotesk',sans-serif;color:var(--fd-dim)}
+.fd-cmp-year{text-align:center;font-size:13px;color:var(--fd-dim);margin-bottom:12px}
+.fd-cmp-card{display:flex;flex-direction:column;gap:14px}
+.fd-cmp-row{display:grid;grid-template-columns:56px minmax(0,1fr) 64px minmax(0,1fr) 56px;align-items:center;gap:6px}
+.fd-cmp-v{font:700 15px 'Space Grotesk',sans-serif;color:var(--fd-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fd-cmp-v.r{text-align:right}
+.fd-cmp-v.win{color:var(--fd-ink)}
+.fd-cmp-l{text-align:center;font-size:12px;color:var(--fd-dim)}
+.fd-cmp-bar{display:flex;height:8px}
+.fd-cmp-bar.l{justify-content:flex-end}
+.fd-cmp-bar span{display:block;height:8px;border-radius:4px;min-width:3px}
+.fd-cmp-bar.l span{background:var(--coral)}
+.fd-cmp-bar.r span{background:var(--violet)}
+.fd-cmp-tog{display:flex;align-items:baseline;gap:10px;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;color:var(--fd-ink)}
+.fd-cmp-tog b{font:700 28px 'Space Grotesk',sans-serif}
+.fd-cmp-tog span{font-size:14px;line-height:1.4;color:var(--fd-ink-2)}
+.fd-cmp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fd-cmp-chips span{padding:5px 11px;border-radius:999px;background:var(--fd-fill);font:600 13px 'Inter',sans-serif;color:var(--fd-ink)}
+.screen.fd-in-r{animation:fdInR .24s cubic-bezier(.2,.8,.2,1)}
+.screen.fd-in-l{animation:fdInL .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes fdInR{from{opacity:.4;transform:translate3d(40%,0,0)}to{opacity:1;transform:none}}
+@keyframes fdInL{from{opacity:.4;transform:translate3d(-40%,0,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.fd-in-r,.screen.fd-in-l{animation:none}}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1876,18 +1929,18 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     Feed
   </button>
-  <button class="bnav-btn" id="bnavDiscover" onclick="switchScreen('discover')">
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-    Discover
+  <button class="bnav-btn" id="bnavSocial" onclick="switchScreen('social')">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 015.5 5.8"/></svg>
+    <span class="bnav-badge" id="notifBadge">0</span>
+    Social
   </button>
   <button class="bnav-btn" id="bnavMylog" onclick="switchScreen('mylog')">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
     My Log
   </button>
-  <button class="bnav-btn" id="bnavNotifs" onclick="switchScreen('notifs')">
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-    <span class="bnav-badge" id="notifBadge">0</span>
-    Alerts
+  <button class="bnav-btn" id="bnavTrends" onclick="switchScreen('trends')">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    Trends
   </button>
   <button class="bnav-btn" id="bnavProfile" onclick="switchScreen('profile')">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1906,28 +1959,47 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
   </div>
 </div>
 
-<!-- DISCOVER SCREEN -->
-<div class="screen" id="screenDiscover">
+<!-- SOCIAL SCREEN (activity + find people) -->
+<div class="screen" id="screenSocial">
   <div class="screen-header">
-    <div class="screen-title">Dis<span>cover</span></div>
+    <div class="screen-title">Social</div>
+    <button class="fd-soc-clear" id="socialClearBtn" onclick="markAllRead()">Clear all</button>
   </div>
-  <div class="discover-search">
-    <div style="position:relative">
-      <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--coral);opacity:0.7" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input type="text" id="discoverSearch" placeholder="Search by username or name..." oninput="searchUsers(this.value)" style="font-family:var(--font-mono);font-size:16px;padding:10px 14px 10px 40px;width:100%;outline:none">
+  <div class="fd-soc-wrap">
+    <div class="fd-search-field fd-conn-search">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="discoverSearch" placeholder="Search flyers by name or username" autocomplete="off" oninput="searchUsers(this.value)" aria-label="Search people">
+    </div>
+    <div id="socResults" hidden>
+      <div class="fd-soc-sec">Results</div>
+      <div id="socResultsList"></div>
+    </div>
+    <div id="socActivity">
+      <div id="notifList"><div class="feed-empty">No notifications yet</div></div>
+      <div class="fd-soc-sec">Suggested flyers</div>
+      <div id="discoverList"></div>
     </div>
   </div>
-  <div style="padding:14px 20px 4px;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase">Suggested flyers</div>
-  <div id="discoverList"></div>
 </div>
 
-<!-- NOTIFICATIONS SCREEN -->
-<div class="screen" id="screenNotifs">
+<!-- TRENDS SCREEN -->
+<div class="screen" id="screenTrends">
   <div class="screen-header">
-    <div class="screen-title">Notifi<span>cations</span></div>
-    <button onclick="markAllRead()" style="font-family:var(--font-mono);font-size:0.58rem;color:var(--text-dim);background:none;border:none;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase">Mark all read</button>
+    <div class="screen-title">Trends</div>
   </div>
-  <div id="notifList"><div class="feed-empty">No notifications yet</div></div>
+  <div class="fd-trends-wrap">
+    <div id="panelTrends"></div>
+  </div>
+</div>
+
+<!-- COMPARE WITH A FRIEND -->
+<div class="screen" id="screenCompare">
+  <div class="screen-header fd-conn-header">
+    <button class="fd-back-btn" onclick="switchScreen('trends')" aria-label="Back to Trends"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Trends</button>
+    <div class="fd-conn-who">Compare</div>
+    <span style="width:60px"></span>
+  </div>
+  <div class="fd-trends-wrap" id="compareBody"></div>
 </div>
 
 <!-- PROFILE SCREEN -->
@@ -2296,10 +2368,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
     Flights
   </button>
-  <button class="tab-btn" id="tabTrends" onclick="switchTab('trends')">
-    <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    Trends
-  </button>
   <div style="flex:1"></div>
   <button class="tab-btn" id="clearAllBtn" onclick="clearAllFilters()" style="color:var(--coral);opacity:0;pointer-events:none;transition:opacity 0.2s">
     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -2399,41 +2467,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     </div>
   </div><!-- end panelFlights -->
 
-  <!-- ── TRENDS TAB ── -->
-  <div class="tab-panel" id="panelTrends">
-    <div class="trend-section">
-      <div class="section-title">Flights per month</div>
-      <div class="chart-wrap"><div class="bar-chart" id="chartMonthly"></div></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Miles flown over time</div>
-      <div class="chart-wrap"><div class="line-chart" id="chartMiles"><svg id="svgMiles"></svg></div></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Airline loyalty</div>
-      <div class="chart-wrap"><div class="donut-wrap"><svg class="donut-svg" id="svgDonut" width="140" height="140" viewBox="0 0 140 140"></svg><div class="donut-legend" id="donutLegend"></div></div></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Busiest travel months</div>
-      <div class="chart-wrap"><div class="heatmap" id="heatmap"></div></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Year-over-year</div>
-      <div class="yoy-grid" id="yoyGrid"></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Longest flights</div>
-      <div class="leaderboard" id="lbLongest"></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Shortest flights</div>
-      <div class="leaderboard" id="lbShortest"></div>
-    </div>
-    <div class="trend-section">
-      <div class="section-title">Most visited airports</div>
-      <div class="leaderboard" id="lbAirports"></div>
-    </div>
-  </div><!-- end panelTrends -->
 
 </main>
 
@@ -2794,7 +2827,6 @@ function switchTab(tab){
   document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
   document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
   document.getElementById('panel'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
-  if(tab==='trends'&&trendsNeedRender){renderTrends(filtered);trendsNeedRender=false;}
 }
 
 // ── CLEAR ALL FILTERS ─────────────────────────────────────────────────
@@ -3071,7 +3103,7 @@ function applyFilters(){
   });
   filtered.sort(function(a,b){return (b.n||0)-(a.n||0);});
   sortAndRender();renderStats(filtered);renderAirlineBars(filtered);renderAircraftBars(filtered);renderMfrBars(filtered);renderHeaderStats(filtered);updateClearBtn();
-  trendsNeedRender=true;if(document.getElementById('panelTrends').classList.contains('active')){renderTrends(filtered);trendsNeedRender=false;}
+  trendsNeedRender=true;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
   updateFilterBanner();
   syncSearchOptionsState();
   updateSearchOptionsBadge();
@@ -4247,7 +4279,7 @@ async function selectTheme(themeId){
   setTimeout(function(){
     if(typeof renderMap==='function') renderMap();
   },50);
-  trendsNeedRender=true;if(typeof renderTrends==='function'&&filtered.length&&document.getElementById('panelTrends').classList.contains('active')){renderTrends(filtered);trendsNeedRender=false;}
+  trendsNeedRender=true;if(typeof renderTrends==='function'&&currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
 }
 
 function getThemeColor(varName){
@@ -4701,7 +4733,9 @@ function closeOpenOverlays(){
 }
 function switchScreen(screen, _skipProfileLoad){
   closeOpenOverlays();
-  var _prevScreen=currentScreen;
+  // Discover and Alerts now live together on the Social page
+  if(screen==='notifs'||screen==='discover'){var _socTab=screen==='discover'?'people':'activity';screen='social';setSocialTab(_socTab);}
+  var _prevScreen=currentScreen;var _fdPrevScrollY=window.scrollY||0;
   if(currentScreen!==screen) previousScreen=currentScreen;
   currentScreen=screen;
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
@@ -4720,8 +4754,9 @@ function switchScreen(screen, _skipProfileLoad){
     document.getElementById('bottomNav').classList.remove('hidden');
   }
   if(screen==='feed') loadFeed();
-  if(screen==='discover') loadDiscover();
-  if(screen==='notifs') loadNotifs();
+  if(screen==='social'){loadNotifs();if(!document.getElementById('discoverSearch').value.trim())loadDiscover();}
+  if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();}
+  if(_prevScreen!==screen&&fdSwipeOrder.indexOf(screen)!==-1&&fdSwipeOrder.indexOf(_prevScreen)!==-1){fdScrollMem[_prevScreen]=_fdPrevScrollY;window.scrollTo(0,fdScrollMem[screen]||0);}
   // Only auto-load own profile when navigating via the bottom nav, not when loadProfile calls switchScreen internally
   if(screen==='profile' && !_skipProfileLoad) loadProfile(currentUser.id);
   if(screen==='profile'){
@@ -5293,13 +5328,15 @@ async function loadDiscover(){
 }
 
 async function searchUsers(q){
-  if(!q.trim()){loadDiscover();return;}
+  var _sr=document.getElementById('socResults'),_sa=document.getElementById('socActivity');
+  if(_sr)_sr.hidden=!q.trim();if(_sa)_sa.hidden=!!q.trim();
+  if(!q.trim()){return;}
   var res=await sb.from('profiles')
     .select('id,display_name,username,avatar_color,avatar_url')
     .or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%')
     .neq('id',currentUser.id)
     .limit(10);
-  renderUserList(res.data||[],document.getElementById('discoverList'));
+  renderUserList(res.data||[],document.getElementById('socResultsList'));
 }
 
 function renderUserList(users,container){
@@ -6078,7 +6115,7 @@ function fdRenderFlightList(data){
 
 // Trends
 var _fdTrendYear='all';
-function fdTrendYear(y){_fdTrendYear=y;renderTrends(filtered);}
+function fdTrendYear(y){_fdTrendYear=y;renderTrends(flightData);}
 function fdAgg(d){var mi=0,h=0,ap=new Set();d.forEach(function(f){mi+=fdMi(f.km);h+=(f.h||0);if(f.dep)ap.add(f.dep);if(f.arr)ap.add(f.arr);});return {n:d.length,mi:mi,h:h,ap:ap.size};}
 function fdDelta(cur,prev,unit){if(prev==null)return '';var d=cur-prev;if(!d)return '<span class="fd-delta">no change</span>';return '<span class="fd-delta '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d)).toLocaleString()+(unit||'')+'</span>';}
 function fdBadge(name,i){var pal=['var(--coral)','var(--violet)','#10b981','#f59e0b','#3b82f6','#ec4899'];var ini=String(name||'?').split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();return '<span class="fd-badge" style="background:'+pal[i%pal.length]+'">'+escHtmlFD(ini)+'</span>';}
@@ -6163,6 +6200,7 @@ function renderTrends(all){
       (aps.length?rec('Home base',aps[0][0],aps[0][1].length+' visits',"fdOpenSet('tra')"):'')+'</div>';
   }
   panel.innerHTML='<div class="fd-trends">'+seg+summary+months+miles+records+routesW+airlinesW+aircraftW+yrs+airportsW+'</div>';
+  if(typeof fdRenderFriendsCard==='function')fdRenderFriendsCard();
 }
 
 // ── FROSTED UI helpers ────────────────────────────────────────────────
@@ -7168,7 +7206,7 @@ async function loadNotifs(){
     .limit(50);
 
   var el=document.getElementById('notifList');
-  if(!res.data||!res.data.length){el.innerHTML='<div class="feed-empty">No notifications yet</div>';return;}
+  if(!res.data||!res.data.length){el.innerHTML='<div class="feed-empty">No activity yet. Likes, comments, follows and flights you were tagged on show up here.</div>';var _sac0=document.getElementById('socActivityCount');if(_sac0)_sac0.textContent='';return;}
 
   // Get all unique actor IDs
   var actorIds=[...new Set(res.data.map(function(n){return n.actor_id;}))];
@@ -7261,8 +7299,9 @@ async function loadNotifs(){
 
   var unread=res.data.filter(function(n){return!n.read;}).length;
   updateNotifBadge(unread);
+  var _sac=document.getElementById('socActivityCount');if(_sac)_sac.textContent=unread?' · '+(unread>99?'99+':unread):'';
 
-  el.innerHTML=allFormatted.map(function(item){
+  var _fdRow=function(item){
     if(item.isStrike) return buildStrikeNotifHtml(item.notif);
     var n=item.notif;
     var _fa=n.flight_id?' data-fid="'+n.flight_id+'"':'';
@@ -7287,7 +7326,8 @@ async function loadNotifs(){
         '<button class="dismiss-notif-btn" data-notif-id="'+n.id+'" style="background:none;border:none;color:var(--ink-light);cursor:pointer;font-size:1rem;padding:4px 6px;border-radius:var(--r-pill);transition:all 0.15s;flex-shrink:0" title="Dismiss" onclick="event.stopPropagation()">×</button>'
       )+
     '</div>';
-  }).join('');
+  };
+  el.innerHTML=fdSocialSections(allFormatted,_fdRow);
 
   // Wire dismiss buttons via delegation (avoids UUID-in-onclick issues)
   document.querySelectorAll('.dismiss-notif-btn').forEach(function(btn){
@@ -7373,6 +7413,209 @@ async function markAllRead(){
 }
 // Alias
 function markAllNotifsRead(){ return markAllRead(); }
+
+// ── SOCIAL PAGE (Activity + Find people) ─────────────────────────────
+var _socialTab='activity';
+// Kept for old links: 'people' focuses the search box on the Social page
+function setSocialTab(t){
+  _socialTab=t==='people'?'people':'activity';
+  if(_socialTab==='people')setTimeout(function(){var q=document.getElementById('discoverSearch');if(q)q.focus();},50);
+}
+function fdSocialSections(items,row){
+  var tags=[],reqs=[],week=[],older=[],wk=Date.now()-7*864e5;
+  items.forEach(function(it){
+    if(it.isTagReq)tags.push(it);
+    else if(it.isFollowReq)reqs.push(it);
+    else if(new Date(it.latest).getTime()>=wk)week.push(it);
+    else older.push(it);
+  });
+  var sec=function(t,arr){return arr.length?'<div class="fd-soc-sec">'+t+'</div>'+arr.map(row).join(''):'';};
+  return sec('Flew with you',tags)+sec('Requests',reqs)+sec('This week',week)+sec('Earlier',older);
+}
+
+// ── SWIPE BETWEEN MAIN TABS ──────────────────────────────────────────
+var fdSwipeOrder=['feed','social','mylog','trends','profile'];
+var fdScrollMem={};
+(function(){
+  var sx=0,sy=0,st=0,dx=0,state=0,scr=null,W=1,from=null,to=null; // state: 0 idle, 1 undecided, 2 swiping
+  function blocked(t){
+    if(!t||!t.closest)return true;
+    if(t.closest('input,textarea,select,[contenteditable="true"],.leaflet-container,.map-section,#mapFullOverlay,[data-noswipe]'))return true;
+    for(var n=t;n&&n!==document.body;n=n.parentElement){
+      var cs=getComputedStyle(n);
+      if(cs.position==='fixed')return true; // sheets, overlays, modals
+      if(n.scrollWidth>n.clientWidth+2&&(cs.overflowX==='auto'||cs.overflowX==='scroll'))return true;
+    }
+    return false;
+  }
+  function neighbour(dir){var i=fdSwipeOrder.indexOf(currentScreen);var j=i+dir;return (i<0||j<0||j>=fdSwipeOrder.length)?null:fdSwipeOrder[j];}
+  function reset(){if(scr){scr.style.transition='';scr.style.transform='';scr.style.opacity='';}scr=null;state=0;dx=0;}
+  document.addEventListener('touchstart',function(e){
+    state=0;
+    if(e.touches.length!==1||fdSwipeOrder.indexOf(currentScreen)===-1)return;
+    if(document.body.style.overflow==='hidden')return;
+    var bb=document.getElementById('profileBackBtn');
+    if(currentScreen==='profile'&&bb&&bb.style.display!=='none')return; // someone else's profile
+    var nav=document.getElementById('bottomNav');if(nav&&nav.classList.contains('hidden'))return;
+    var t=e.touches[0];W=window.innerWidth||1;
+    if(t.clientX<22||t.clientX>W-22)return; // leave the edges to the browser's back gesture
+    var active=document.querySelector('.screen.active');
+    if(!active||!active.contains(e.target)||blocked(e.target))return;
+    scr=active;sx=t.clientX;sy=t.clientY;st=Date.now();dx=0;state=1;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!state||!scr)return;
+    var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
+    if(state===1){
+      if(Math.abs(mx)<10&&Math.abs(my)<10)return;
+      if(Math.abs(mx)>Math.abs(my)*1.4){state=2;}else{state=0;scr=null;return;}
+    }
+    if(e.cancelable)e.preventDefault();
+    dx=mx;
+    var has=neighbour(dx<0?1:-1);
+    var shown=has?dx:dx/4;
+    scr.style.transition='none';
+    scr.style.transform='translate3d('+shown+'px,0,0)';
+    scr.style.opacity=String(1-Math.min(Math.abs(shown)/W,1)*0.35);
+  },{passive:false});
+  function end(){
+    if(state!==2||!scr){state=0;scr=null;return;}
+    var dir=dx<0?1:-1,target=neighbour(dir),dt=Math.max(1,Date.now()-st),v=Math.abs(dx)/dt;
+    var el=scr;
+    if(target&&(Math.abs(dx)>W*0.28||(v>0.45&&Math.abs(dx)>40))){
+      el.style.transition='transform .16s ease-out,opacity .16s ease-out';
+      el.style.transform='translate3d('+(-dir*W*0.5)+'px,0,0)';el.style.opacity='0';
+      state=0;scr=null;
+      setTimeout(function(){
+        el.style.transition='';el.style.transform='';el.style.opacity='';
+        switchScreen(target);
+        var nx=document.querySelector('.screen.active');
+        if(nx){nx.classList.remove('fd-in-l','fd-in-r');void nx.offsetWidth;nx.classList.add(dir>0?'fd-in-r':'fd-in-l');
+          setTimeout(function(){nx.classList.remove('fd-in-l','fd-in-r');},260);}
+      },150);
+    }else{
+      el.style.transition='transform .2s ease,opacity .2s ease';el.style.transform='';el.style.opacity='';
+      setTimeout(function(){el.style.transition='';},220);
+      state=0;scr=null;
+    }
+  }
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',function(){reset();},{passive:true});
+})();
+
+// ── TRENDS: YOU VS FRIENDS ───────────────────────────────────────────
+var _fdFriends=null,_fdFriendsAt=0,_fdFriendsBusy=false,_fdFriendMetric='mi';
+var FD_FRIEND_METRICS=[['mi','Miles'],['n','Flights'],['h','Hours'],['ap','Airports']];
+async function fdLoadFriendStats(force){
+  if(!currentUser)return;
+  if(!force&&_fdFriends&&Date.now()-_fdFriendsAt<120000){fdRenderFriendsCard();return;}
+  if(_fdFriendsBusy)return;_fdFriendsBusy=true;
+  try{
+    var ids=followingIds.slice(0,300),profs={},by={};
+    if(ids.length){
+      var pr=await sb.from('profiles').select('id,username,display_name,avatar_color,avatar_url').in('id',ids);
+      (pr.data||[]).forEach(function(p){profs[p.id]=p;by[p.id]=[];});
+      for(var page=0;page<20;page++){
+        var r=await sb.from('flights').select('user_id,dep,arr,h,km,date,visibility')
+          .in('user_id',ids).or('visibility.is.null,visibility.neq.private')
+          .order('id',{ascending:true}).range(page*1000,page*1000+999);
+        if(r.error){console.warn('friend flights',r.error);break;}
+        (r.data||[]).forEach(function(f){(by[f.user_id]=by[f.user_id]||[]).push(f);});
+        if(!r.data||r.data.length<1000)break;
+      }
+    }
+    _fdFriends={profs:profs,by:by};_fdFriendsAt=Date.now();
+  }catch(e){console.warn('fdLoadFriendStats',e);}
+  _fdFriendsBusy=false;
+  fdRenderFriendsCard();
+}
+function fdYearSlice(list){
+  if(_fdTrendYear==='all')return list;
+  return list.filter(function(f){var d=fdT(f);return d&&String(d.getFullYear())===String(_fdTrendYear);});
+}
+function fdStatsOf(list){
+  var a=fdAgg(list),lg=0;list.forEach(function(f){if((f.km||0)>lg)lg=f.km;});
+  return {n:a.n,mi:a.mi,h:Math.round(a.h),ap:a.ap,lg:fdMi(lg)};
+}
+function fdCompact(v){v=Math.round(v||0);if(v>=100000)return Math.round(v/1000)+'k';if(v>=10000)return (v/1000).toFixed(1).replace(/\.0$/,'')+'k';return v.toLocaleString();}
+function fdFriendMetric(m){_fdFriendMetric=m;fdRenderFriendsCard();}
+function fdRenderFriendsCard(){
+  var panel=document.getElementById('panelTrends');if(!panel)return;
+  var old=document.getElementById('fdFriendsCard');if(old)old.remove();
+  var anchor=panel.querySelector('.fd-sum-card');
+  var host=anchor?null:panel.querySelector('.fd-trends');
+  var yl=_fdTrendYear==='all'?'All time':String(_fdTrendYear);
+  var html;
+  if(!followingIds.length){
+    html='<div class="fd-card fd-ins" id="fdFriendsCard"><div class="fd-ins-h"><h3>You vs friends</h3></div>'+
+      '<p class="fd-fr-empty">Follow friends to see how your flying stacks up against theirs.</p>'+
+      '<button type="button" class="fd-fr-cta" onclick="switchScreen(\'discover\')">Find people</button></div>';
+  }else if(!_fdFriends){
+    html='<div class="fd-card fd-ins" id="fdFriendsCard"><div class="fd-ins-h"><h3>You vs friends</h3><span>'+yl+'</span></div><p class="fd-fr-empty">Loading friends…</p></div>';
+  }else{
+    var m=_fdFriendMetric,rows=[];
+    var me=fdStatsOf(fdYearSlice(flightData));
+    rows.push({id:currentUser.id,me:true,p:currentProfile||{},v:me[m]});
+    Object.keys(_fdFriends.profs).forEach(function(id){
+      rows.push({id:id,p:_fdFriends.profs[id],v:fdStatsOf(fdYearSlice(_fdFriends.by[id]||[]))[m]});
+    });
+    rows.sort(function(a,b){return b.v-a.v||(a.me?-1:b.me?1:0);});
+    var myRank=rows.findIndex(function(r){return r.me;});
+    var shown=rows.slice(0,8);if(myRank>=8)shown.push(rows[myRank]);
+    var mx=Math.max(1,rows[0].v);
+    var tabs='<div class="fd-fr-tabs" role="group" aria-label="Rank by">'+FD_FRIEND_METRICS.map(function(x){
+      return '<button type="button" class="'+(x[0]===m?'active':'')+'" aria-pressed="'+(x[0]===m)+'" onclick="fdFriendMetric(\''+x[0]+'\')">'+x[1]+'</button>';}).join('')+'</div>';
+    var list=shown.map(function(r){
+      var rank=rows.indexOf(r)+1,name=r.me?'You':escHtmlFD(r.p.display_name||r.p.username||'Flyer');
+      var val=m==='h'?fdCompact(r.v)+'h':fdCompact(r.v);
+      var inner='<span class="fd-fr-rank">'+rank+'</span>'+renderAvatar(r.me?(currentProfile||{}):r.p,30,'flex-shrink:0')+
+        '<span class="fd-fr-mid"><span class="fd-fr-name">'+name+'</span><span class="fd-fr-track"><span class="fd-fr-fill" style="width:'+Math.max(2,Math.round(r.v/mx*100))+'%"></span></span></span>'+
+        '<span class="fd-fr-val">'+val+'</span>';
+      return r.me?'<div class="fd-fr-row me">'+inner+'</div>':'<button type="button" class="fd-fr-row" onclick="fdOpenCompare(\''+r.id+'\')" aria-label="Compare with '+name+'">'+inner+'</button>';
+    }).join('');
+    html='<div class="fd-card fd-ins" id="fdFriendsCard"><div class="fd-ins-h"><h3>You vs friends</h3><span>'+yl+'</span></div>'+tabs+
+      '<div class="fd-fr-list">'+list+'</div><div class="fd-ins-foot">Tap a friend to compare head to head. Counts their flights you can see.</div></div>';
+  }
+  if(anchor)anchor.insertAdjacentHTML('afterend',html);
+  else if(host)host.insertAdjacentHTML('afterbegin',html);
+  else panel.insertAdjacentHTML('beforeend',html);
+}
+function fdOpenCompare(uid){
+  if(!_fdFriends||!_fdFriends.profs[uid])return;
+  var p=_fdFriends.profs[uid],name=escHtmlFD(p.display_name||p.username||'Flyer');
+  var mineAll=flightData,theirsAll=_fdFriends.by[uid]||[];
+  var mine=fdYearSlice(mineAll),theirs=fdYearSlice(theirsAll);
+  var A=fdStatsOf(mine),B=fdStatsOf(theirs);
+  var yl=_fdTrendYear==='all'?'All time':String(_fdTrendYear);
+  var row=function(label,a,b,unit){
+    var mx=Math.max(a,b,1);
+    return '<div class="fd-cmp-row"><span class="fd-cmp-v'+(a>b?' win':'')+'">'+fdCompact(a)+(unit||'')+'</span>'+
+      '<span class="fd-cmp-bar l"><span style="width:'+Math.round(a/mx*100)+'%"></span></span><span class="fd-cmp-l">'+label+'</span>'+
+      '<span class="fd-cmp-bar r"><span style="width:'+Math.round(b/mx*100)+'%"></span></span><span class="fd-cmp-v r'+(b>a?' win':'')+'">'+fdCompact(b)+(unit||'')+'</span></div>';
+  };
+  // flown together: same date + same route
+  var key=function(f){return (f.date||'')+'|'+(f.dep||'')+'|'+(f.arr||'');};
+  var tk={};theirs.forEach(function(f){tk[key(f)]=1;});
+  var together=mine.filter(function(f){return tk[key(f)];});
+  together.sort(function(a,b){return fdNewest(a,b);});
+  var apA={},apB={};mine.forEach(function(f){if(f.dep)apA[f.dep]=1;if(f.arr)apA[f.arr]=1;});theirs.forEach(function(f){if(f.dep)apB[f.dep]=1;if(f.arr)apB[f.arr]=1;});
+  var both=Object.keys(apA).filter(function(c){return apB[c];}).sort();
+  var onlyB=Object.keys(apB).filter(function(c){return !apA[c];}).length,onlyA=Object.keys(apA).filter(function(c){return !apB[c];}).length;
+  _fdListSets.cmpTog={t:'Flown with '+(p.display_name||p.username||'friend'),f:together};
+  var html='<div class="fd-cmp-head"><div class="fd-cmp-who">'+renderAvatar(currentProfile||{},60,'')+'<span>You</span></div><span class="fd-cmp-vs">vs</span>'+
+    '<button type="button" class="fd-cmp-who" onclick="loadProfile(\''+uid+'\')">'+renderAvatar(p,60,'')+'<span>'+name+'</span></button></div>'+
+    '<div class="fd-cmp-year">'+yl+'</div>'+
+    '<div class="fd-card fd-ins fd-cmp-card">'+row('Flights',A.n,B.n)+row('Miles',A.mi,B.mi)+row('Hours',A.h,B.h,'h')+row('Airports',A.ap,B.ap)+row('Longest mi',A.lg,B.lg)+'</div>'+
+    '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Flown together</h3></div>'+
+      (together.length?'<button type="button" class="fd-cmp-tog" onclick="fdOpenSet(\'cmpTog\')"><b>'+together.length+'</b><span>flight'+(together.length===1?'':'s')+' on the same day and route · last '+escHtmlFD(together[0].dep+' → '+together[0].arr)+', '+escHtmlFD(fdDateStr(together[0]))+'</span></button>'
+        :'<p class="fd-fr-empty">No shared flights yet. Tag '+name+' when you add a flight you took together.</p>')+'</div>'+
+    '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Airports you\'ve both been to</h3><span>'+both.length+'</span></div>'+
+      (both.length?'<div class="fd-cmp-chips">'+both.slice(0,18).map(function(c){return '<span>'+escHtmlFD(c)+'</span>';}).join('')+(both.length>18?'<span>+'+(both.length-18)+'</span>':'')+'</div>':'<p class="fd-fr-empty">None in common yet.</p>')+
+      '<div class="fd-ins-foot">'+name+' has '+onlyB+' you haven\'t · you have '+onlyA+' they haven\'t</div></div>';
+  document.getElementById('compareBody').innerHTML=html;
+  switchScreen('compare');window.scrollTo(0,0);
+  var _bt=document.getElementById('bnavTrends');if(_bt)_bt.classList.add('active');
+}
 
 // ── EDIT PROFILE ──────────────────────────────────────────────────────
 async function showEditProfile(){
@@ -8629,14 +8872,15 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Your log</div>
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Map and 3D globe</div><div class="fd-set-s fd-help-b">Your routes are drawn on the My Log map. Tap an airport to filter everything to it, tap <b>Expand</b> for a full screen map, or <b>3D globe</b> to spin your route network.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Dashboard, Flights and Trends</div><div class="fd-set-s fd-help-b">Dashboard shows your totals. Tap a stat card for a breakdown by year, airline and more. Flights lists every flight with search and date filters. Trends shows your flying over time and your top routes and airports.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Dashboard and Flights</div><div class="fd-set-s fd-help-b">Dashboard shows your totals. Tap a stat card for a breakdown by year, airline and more. Flights lists every flight with search and date filters.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Trends</div><div class="fd-set-s fd-help-b">The Trends tab shows your flying over time, your top routes and airports, and how you rank against friends by miles, flights, hours and airports. Tap a friend to compare head to head.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Filters</div><div class="fd-set-s fd-help-b">Tap a bar in Airline, Aircraft or Manufacturer to filter your log. Tap <b>Clear</b> in the tab bar to reset.</div></div>
     </div>
     <div class="fd-set-h">Friends</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Discover</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Use Discover to search for people by name or username. Tap a post to open it, like it or comment.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. On the Social tab, use the search box to find people by name or username. Swipe left or right to move between tabs.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Followers and following</div><div class="fd-set-s fd-help-b">On a profile, tap Followers or Following to see the full list with search. You can follow people back, and remove a follower with the <b>⋯</b> button. They aren’t told.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Notifications tab shows likes, comments, @mentions, new followers, follow requests and flights you were tagged on.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Social tab shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">@Mentions</div><div class="fd-set-s fd-help-b">Type <b>@</b> in a comment to mention someone. They get a notification.</div></div>
     </div>
     <div class="fd-set-h">Privacy</div>
