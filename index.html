@@ -1807,6 +1807,10 @@ body.fd .pw-error{color:#e5484d!important;font:500 13px/1.35 'Inter',sans-serif!
 body.fd .sync-status{z-index:140!important}
 body.fd .sync-status.connected{display:none!important}
 body.fd #screenConnections .fd-conn-search{width:auto}
+/* Search boxes: the pill is the field, so the input inside it stays see-through (no darker box inside the bar) */
+body.fd .fd-search-field.fd-search-field input,body.fd .fd-search-field.fd-search-field input:focus{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:none!important}
+/* Feed's FlightDeck title colors "Deck" the same way as the My Log header */
+body.fd #screenFeed .screen-title span{color:var(--fd-accent-text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
