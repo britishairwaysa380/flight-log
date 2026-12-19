@@ -1775,6 +1775,8 @@ body.fd.fd-ios .fd-globe-bar{padding-top:var(--fd-ios-top)}
 body.fd.fd-ios .fd-swap-btn{top:var(--fd-ios-top)}
 body.fd.fd-ios #mapFull .leaflet-top.leaflet-left{top:calc(var(--fd-ios-top) + 46px)}
 body.fd.fd-ios .fd-ep-box,body.fd.fd-ios.dark-mode .fd-ep-box{padding-top:var(--fd-ios-top)!important}
+/* Login: keep the FlightDeck title clear of the iPhone status bar, and let the box scroll instead of sliding under it */
+body.fd.fd-ios .pw-screen{padding-top:var(--fd-ios-top);padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:safe center}
 /* QA pass Dec 2026 */
 body.fd .btn-danger,body.fd.dark-mode .btn-danger{background:#e5484d!important;color:#fff!important;border:none!important}
 body.fd #deleteAccountBtn{background:#e5484d!important}
