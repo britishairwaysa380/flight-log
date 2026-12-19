@@ -2139,6 +2139,11 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
     </div>
 
+    <div class="fd-set-h">Your data</div>
+    <div class="fd-set-group">
+      <button type="button" class="fd-set-row fd-set-btn" id="fdExportXlsxBtn" onclick="fdExportFlightsXlsx(this)"><span class="fd-set-txt"><span class="fd-set-l" style="display:block">Export flights to Excel</span><span class="fd-set-s" style="display:block">Every flight and every detail in one .xlsx file</span></span><svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
+    </div>
+
     <div class="fd-set-h">Account</div>
     <div class="fd-set-group" id="fdSetAccount">
       <button type="button" class="fd-set-row fd-set-btn" onclick="openChangeName()"><span class="fd-set-l">Change display name</span><svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
@@ -4666,40 +4671,177 @@ sb.auth.onAuthStateChange(function(event,session){
   }
 })();
 
-// ── EXPORT ────────────────────────────────────────────────────────────
-document.getElementById('exportBtn').addEventListener('click',function(){
-  if(!flightData.length){showToast('No flights to export',true);return;}
-
-  // Build CSV
-  var headers=['#','Date','Airline','Flight Number','Departing','Arriving','Aircraft','Aircraft Short','Manufacturer','Registration','Duration (h)','Distance (km)','Comments'];
-  var rows=flightData.map(function(f){
-    return [f.n,f.date,f.airline,f.fn,f.dep,f.arr,f.ac,f.acs,f.mfr,f.reg,f.h,f.km,'"'+(f.comment||'').replace(/"/g,'""')+'"'].join(',');
+// ── EXPORT: all of your flights as an Excel (.xlsx) file ─────────────
+// Settings > Your data > Export flights to Excel. Builds a real .xlsx in the
+// browser (no library): a tiny ZIP writer plus the minimum SpreadsheetML parts.
+var FD_XLSX_CRC=null;
+function fdCrc32(bytes){
+  if(!FD_XLSX_CRC){FD_XLSX_CRC=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;FD_XLSX_CRC[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=FD_XLSX_CRC[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+// Stored (uncompressed) ZIP. files: [{name, data:Uint8Array}]
+function fdZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],offset=0;
+  var d=new Date(),dosTime=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dosDate=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=f.data,crc=fdCrc32(data);
+    var h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dosTime,true);h.setUint16(12,dosDate,true);h.setUint32(14,crc,true);
+    h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),name,data);
+    var c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,dosTime,true);c.setUint16(14,dosDate,true);c.setUint32(16,crc,true);
+    c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);
+    c.setUint32(42,offset,true);
+    central.push(new Uint8Array(c.buffer),name);
+    offset+=30+name.length+data.length;
   });
-  var csv=[headers.join(',')].concat(rows).join('\n');
+  var cdSize=central.reduce(function(s,p){return s+p.length;},0);
+  var e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+  e.setUint32(12,cdSize,true);e.setUint32(16,offset,true);
+  return new Blob(parts.concat(central,[new Uint8Array(e.buffer)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function fdXmlEsc(v){
+  return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').slice(0,32767)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fdXlsxCol(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+// columns: [{h:'Header', w:width, t:'s'|'n'|'d'|'dt'}]; rows: arrays of values (null/'' = blank)
+function fdBuildXlsx(columns,rows){
+  var enc=new TextEncoder();
+  var EPOCH=Date.UTC(1899,11,30);
+  function serial(v,withTime){
+    if(v==null||v==='')return null;
+    if(!withTime){
+      // Flight dates are stored as text: "Mar 21, 2026" (most) or "2026-03-21".
+      var str=String(v).trim(),m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(str);
+      if(m)return (Date.UTC(+m[1],+m[2]-1,+m[3])-EPOCH)/86400000;
+      m=/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/.exec(str);
+      var mi=m?['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].toLowerCase()):-1;
+      if(mi>=0)return (Date.UTC(+m[3],mi,+m[2])-EPOCH)/86400000;
+      return null;
+    }
+    var d=new Date(v);if(isNaN(d))return null;
+    // local wall-clock time, so the sheet shows the time the user would recognise
+    return (Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())-EPOCH)/86400000;
+  }
+  var lastCol=fdXlsxCol(columns.length-1),lastRow=rows.length+1;
+  var x=['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'];
+  x.push('<dimension ref="A1:'+lastCol+lastRow+'"/>');
+  x.push('<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>');
+  x.push('<sheetFormatPr defaultRowHeight="15"/><cols>');
+  columns.forEach(function(c,i){x.push('<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(c.w||14)+'" customWidth="1"/>');});
+  x.push('</cols><sheetData>');
+  x.push('<row r="1">'+columns.map(function(c,i){return '<c r="'+fdXlsxCol(i)+'1" s="1" t="inlineStr"><is><t>'+fdXmlEsc(c.h)+'</t></is></c>';}).join('')+'</row>');
+  rows.forEach(function(row,ri){
+    var r=ri+2,cells=[];
+    columns.forEach(function(c,i){
+      var v=row[i],ref=fdXlsxCol(i)+r;
+      if(v==null||v==='')return;
+      if(c.t==='n'){var n=Number(v);if(isFinite(n)){cells.push('<c r="'+ref+'"><v>'+n+'</v></c>');return;}}
+      if(c.t==='d'||c.t==='dt'){var sv=serial(v,c.t==='dt');if(sv!=null){cells.push('<c r="'+ref+'" s="'+(c.t==='d'?2:3)+'"><v>'+sv+'</v></c>');return;}}
+      cells.push('<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+fdXmlEsc(v)+'</t></is></c>');
+    });
+    x.push('<row r="'+r+'">'+cells.join('')+'</row>');
+  });
+  x.push('</sheetData><autoFilter ref="A1:'+lastCol+lastRow+'"/></worksheet>');
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="yyyy-mm-dd hh:mm"/></numFmts>'+
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+    '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'+
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'+
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var files=[
+    {name:'[Content_Types].xml',xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Flights" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Flights!$A$1:$'+lastCol+'$'+lastRow+'</definedName></definedNames></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',xml:styles},
+    {name:'xl/worksheets/sheet1.xml',xml:x.join('')}
+  ];
+  return fdZip(files.map(function(f){return {name:f.name,data:enc.encode(f.xml)};}));
+}
+// Supabase .in() with many ids: split into chunks so the URL stays short.
+async function fdSelectIn(table,cols,col,values,extra){
+  var out=[];
+  for(var i=0;i<values.length;i+=150){
+    var q=sb.from(table).select(cols).in(col,values.slice(i,i+150));
+    if(extra)q=extra(q);
+    var r=await q;
+    if(r.error)throw r.error;
+    out=out.concat(r.data||[]);
+  }
+  return out;
+}
+var _fdExporting=false;
+async function fdExportFlightsXlsx(btn){
+  if(_fdExporting||!currentUser)return;
+  _fdExporting=true;
+  var label=btn&&btn.querySelector('.fd-set-l'),oldLabel=label?label.textContent:'';
+  if(label)label.textContent='Preparing your file…';
+  try{
+    // Fresh copy of every flight you own, every column.
+    var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:true});
+    var flights=res.error?flightData.slice().sort(function(a,b){return (a.n||0)-(b.n||0);}):(res.data||[]);
+    if(!flights.length){showToast('No flights to export yet',true);return;}
+    var ids=flights.map(function(f){return f.id;});
 
-  // Also build JSON backup
-  var json=JSON.stringify(flightData,null,2);
+    // Extra details. Each is best-effort: if one lookup fails the columns stay blank.
+    var airports={},tagsBy={},likesBy={},commentsBy={};
+    var codes=[];flights.forEach(function(f){[f.dep,f.arr].forEach(function(c){c=(c||'').toUpperCase().trim();if(c&&codes.indexOf(c)<0)codes.push(c);});});
+    try{(await fdSelectIn('airports_db','iata,name,city,country','iata',codes)).forEach(function(a){airports[a.iata]=a;});}catch(e){}
+    try{
+      var tags=await fdSelectIn('flight_tags','flight_id,tagged_user_id,status','flight_id',ids,function(q){return q.eq('owner_id',currentUser.id);});
+      var uids=[];tags.forEach(function(t){if(uids.indexOf(t.tagged_user_id)<0)uids.push(t.tagged_user_id);});
+      var names={};
+      if(uids.length)(await fdSelectIn('profiles','id,username,display_name','id',uids)).forEach(function(p){names[p.id]=p.username?'@'+p.username:(p.display_name||'');});
+      tags.forEach(function(t){if(t.status==='declined')return;(tagsBy[t.flight_id]=tagsBy[t.flight_id]||[]).push(names[t.tagged_user_id]||'unknown');});
+    }catch(e){}
+    try{(await fdSelectIn('flight_likes','flight_id','flight_id',ids)).forEach(function(l){likesBy[l.flight_id]=(likesBy[l.flight_id]||0)+1;});}catch(e){}
+    try{(await fdSelectIn('flight_comments','flight_id','flight_id',ids)).forEach(function(c){commentsBy[c.flight_id]=(commentsBy[c.flight_id]||0)+1;});}catch(e){}
 
-  // Download CSV
-  var blob=new Blob([csv],{type:'text/csv'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='flightdeck_'+new Date().toISOString().slice(0,10)+'.csv';
-  a.click();
-  URL.revokeObjectURL(a.href);
-
-  // Download JSON after short delay
-  setTimeout(function(){
-    var blob2=new Blob([json],{type:'application/json'});
-    var a2=document.createElement('a');
-    a2.href=URL.createObjectURL(blob2);
-    a2.download='flightdeck_'+new Date().toISOString().slice(0,10)+'.json';
-    a2.click();
-    URL.revokeObjectURL(a2.href);
-  },500);
-
-  showToast('Exported '+flightData.length+' flights as CSV + JSON!');
-});
+    var columns=[
+      {h:'#',w:6,t:'n'},{h:'Date',w:12,t:'d'},{h:'Airline',w:22},{h:'Flight number',w:13},
+      {h:'From',w:7},{h:'From airport',w:34},{h:'From city',w:18},{h:'From country',w:16},
+      {h:'To',w:7},{h:'To airport',w:34},{h:'To city',w:18},{h:'To country',w:16},
+      {h:'Aircraft',w:26},{h:'Aircraft (short)',w:14},{h:'Manufacturer',w:14},{h:'Registration',w:13},
+      {h:'Duration (h)',w:12,t:'n'},{h:'Distance (km)',w:13,t:'n'},{h:'Distance (mi)',w:13,t:'n'},
+      {h:'Notes',w:40},{h:'Share caption',w:30},{h:'Visibility',w:11},{h:'Flew with',w:24},
+      {h:'Likes',w:7,t:'n'},{h:'Comments',w:10,t:'n'},{h:'Photo',w:40},{h:'Logged at',w:17,t:'dt'},{h:'Flight ID',w:10,t:'n'}
+    ];
+    var rows=flights.map(function(f){
+      var dep=(f.dep||'').toUpperCase().trim(),arr=(f.arr||'').toUpperCase().trim(),da=airports[dep]||{},aa=airports[arr]||{};
+      var km=f.km==null||f.km===''?null:Number(f.km);
+      return [f.n,f.date,f.airline,f.fn,f.dep,da.name,da.city,da.country,f.arr,aa.name,aa.city,aa.country,
+        f.ac,f.acs,f.mfr,f.reg,f.h,km,km==null||!isFinite(km)?null:Math.round(km*0.621371),
+        f.comment,f.share_note,f.visibility,(tagsBy[f.id]||[]).join(', '),
+        likesBy[f.id]||0,commentsBy[f.id]||0,f.image_url,f.created_at,f.id];
+    });
+    var blob=fdBuildXlsx(columns,rows);
+    var fname='FlightDeck flights '+new Date().toISOString().slice(0,10)+'.xlsx';
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=fname;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    showToast('Exported '+flights.length+' flight'+(flights.length===1?'':'s')+' to Excel');
+  }catch(err){
+    showToast('Could not export: '+(err&&err.message||err),true);
+  }finally{
+    _fdExporting=false;
+    if(label)label.textContent=oldLabel;
+  }
+}
+// The old admin-only Export button on My Log now makes the same Excel file.
+document.getElementById('exportBtn').addEventListener('click',function(){fdExportFlightsXlsx(null);});
 
 // ── INIT: Load from Supabase ──────────────────────────────────────────
 function fdHoistOverlays(){
@@ -9058,6 +9200,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Private or public account</div><div class="fd-set-s fd-help-b">Accounts are private by default, so people need your approval to follow you. Turn on <b>Public account</b> in Settings to let anyone follow you.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Per-flight sharing</div><div class="fd-set-s fd-help-b">Use <b>Share to Feed</b> on each flight to choose whether followers see it. Turn on <b>Private by default</b> in Settings to keep new flights to yourself.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Export your flights</div><div class="fd-set-s fd-help-b">Go to Settings and tap <b>Export flights to Excel</b> under Your data. You get one .xlsx file with a row for every flight and a column for every detail, ready for your own analysis.</div></div>
     </div>
     <div class="fd-set-h">Make it yours</div>
     <div class="fd-set-group">
