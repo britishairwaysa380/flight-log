@@ -18,6 +18,7 @@
 
 <!-- iOS splash/icon - inline PNG via canvas -->
 <link rel="apple-touch-icon" id="appleIcon">
+<link rel="manifest" href="manifest.webmanifest">
 
 <title>FlightDeck</title>
 <script>
@@ -39,26 +40,7 @@
   ctx.fillText('✈',256,275);
   var dataUrl=canvas.toDataURL('image/png');
   document.getElementById('appleIcon').href=dataUrl;
-  // Also inject PWA manifest
-  var manifest={
-    name:'FlightDeck',
-    short_name:'FlightDeck',
-    description:'Your personal aviation logbook',
-    start_url:window.location.pathname,
-    display:'standalone',
-    background_color:'#fff9f6',
-    theme_color:'#fff9f6',
-    orientation:'portrait-primary',
-    icons:[
-      {src:dataUrl,sizes:'512x512',type:'image/png'},
-      {src:dataUrl,sizes:'192x192',type:'image/png'}
-    ]
-  };
-  var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
-  var url=URL.createObjectURL(blob);
-  var link=document.createElement('link');
-  link.rel='manifest';link.href=url;
-  document.head.appendChild(link);
+  // The web app manifest is a real file (manifest.webmanifest) so installed copies can pick up changes
 })();
 
 // ── Service Worker for offline support ────────────────────────────
