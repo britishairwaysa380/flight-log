@@ -1767,8 +1767,8 @@ button.fd-fr-row:active{background:var(--fd-fill-2)}
    In Safari / Chrome tabs the reported safe-area inset is often 0, so give a fixed minimum that clears the tallest
    iPhone status bar (~62px) plus its blur fade. Home-screen app: the inset is real, add a little breathing room. */
 body.fd{--fd-ios-top:max(14px,env(safe-area-inset-top))}
-body.fd.fd-ios{--fd-ios-top:calc(env(safe-area-inset-top) + 12px)}
-body.fd.fd-ios-browser{--fd-ios-top:max(calc(env(safe-area-inset-top) + 26px),76px)}
+body.fd.fd-ios{--fd-ios-top:calc(env(safe-area-inset-top) + 22px)}
+body.fd.fd-ios-browser{--fd-ios-top:max(calc(env(safe-area-inset-top) + 38px),88px)}
 body.fd.fd-ios .screen-header,body.fd.fd-ios .site-header{padding-top:var(--fd-ios-top)!important}
 body.fd.fd-ios .fd-globe-head{padding-top:var(--fd-ios-top)}
 body.fd.fd-ios .fd-globe-bar{padding-top:var(--fd-ios-top)}
