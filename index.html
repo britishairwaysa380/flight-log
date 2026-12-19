@@ -4894,7 +4894,9 @@ async function saveProfile(){
     if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
     return;
   }
-  var name=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:username;
+  // Keep a display name the user already chose; only new profiles start from the sign-up name.
+  var existingName=await sb.from('profiles').select('display_name').eq('id',currentUser.id).maybeSingle();
+  var name=(existingName.data&&existingName.data.display_name)||(currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:username);
   var homeAirport=(document.getElementById('setupHomeAirport')&&document.getElementById('setupHomeAirport').value.trim().toUpperCase())||null;
   var favPlane=(document.getElementById('setupFavPlane')&&document.getElementById('setupFavPlane').value.trim())||null;
   var favAirline=(document.getElementById('setupFavAirline')&&document.getElementById('setupFavAirline').value.trim())||null;
@@ -4906,8 +4908,9 @@ async function saveProfile(){
     avatar_color:selectedAvatarColor,
     home_airport:homeAirport,
     fav_plane:favPlane,
-    fav_airline:favAirline,
-    email:currentUser.email
+    fav_airline:favAirline
+    // No email here: the email column is private, so an upsert that sets it is refused.
+    // The database fills it in from the sign-in token when the profile is created.
   };
   if(pendingAvatarBlob){
     if(saveBtn) saveBtn.textContent='Uploading photo...';
