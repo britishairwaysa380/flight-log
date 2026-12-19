@@ -16,33 +16,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FlightDeck">
 
-<!-- iOS splash/icon - inline PNG via canvas -->
-<link rel="apple-touch-icon" id="appleIcon">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 
 <title>FlightDeck</title>
 <script>
-// ── Generate PNG icon for iOS home screen ──────────────────────────
-(function(){
-  var canvas=document.createElement('canvas');
-  canvas.width=512;canvas.height=512;
-  var ctx=canvas.getContext('2d');
-  // Background
-  ctx.fillStyle='#fff5f5';
-  ctx.beginPath();ctx.roundRect(0,0,512,512,80);ctx.fill();
-  // Gradient glow
-  var grd=ctx.createRadialGradient(256,256,60,256,256,240);
-  grd.addColorStop(0,'rgba(220,38,38,0.3)');
-  grd.addColorStop(1,'rgba(220,38,38,0)');
-  ctx.fillStyle=grd;ctx.fillRect(0,0,512,512);
-  // Plane emoji
-  ctx.font='280px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('✈',256,275);
-  var dataUrl=canvas.toDataURL('image/png');
-  document.getElementById('appleIcon').href=dataUrl;
-  // The web app manifest is a real file (manifest.webmanifest) so installed copies can pick up changes
-})();
-
 // ── Service worker (sw.js): needed for Chrome to install FlightDeck as a real app ──
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
