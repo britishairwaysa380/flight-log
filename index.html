@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#dc2626">
+<meta name="theme-color" content="#fff9f6">
 
 <!-- Android PWA -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -43,8 +43,8 @@
     description:'Your personal aviation logbook',
     start_url:window.location.pathname,
     display:'standalone',
-    background_color:'#fff5f5',
-    theme_color:'#dc2626',
+    background_color:'#fff9f6',
+    theme_color:'#fff9f6',
     orientation:'portrait-primary',
     icons:[
       {src:dataUrl,sizes:'512x512',type:'image/png'},
@@ -4266,18 +4266,33 @@ var currentTheme = (function(){var t=localStorage.getItem('fd-color-theme')||'no
 (function initTheme(){
   document.body.setAttribute('data-theme', currentTheme);
   var meta = document.querySelector('meta[name="theme-color"]');
-  var themeColors = {coral:'#ff6b6b',northern:'#00d4aa',horizon:'#0d9488',sunset:'#f97316',midnight:'#6366f1',forest:'#16a34a',crimson:'#dc2626',aurora:'#9333ea',glacier:'#0891b2'};
-  if(meta) meta.setAttribute('content', themeColors[currentTheme]||'#ff6b6b');
+  fdSyncBarColors();
+  // Re-sync whenever the color theme or dark mode changes
+  try{new MutationObserver(fdSyncBarColors).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});}catch(e){}
 })();
+// Browser bars (Android Chrome's top bar, installed-app bars) take the page's own background color,
+// so they blend in instead of showing a colored strip. Same color goes on <html> for overscroll areas.
+function fdSyncBarColors(){
+  try{
+    var probe=document.createElement('div');probe.style.cssText='position:absolute;width:0;height:0;visibility:hidden;background-color:var(--fd-bg,#fff9f6)';
+    document.body.appendChild(probe);var c=getComputedStyle(probe).backgroundColor;probe.remove();
+    var v=null,m=/rgba?\(([^)]+)\)/.exec(c||''),m2=/color\(srgb ([^)]+)\)/.exec(c||'');
+    if(m)v=m[1].split(/[ ,\/]+/).filter(Boolean).slice(0,3).map(function(x){return Math.round(parseFloat(x));});
+    else if(m2)v=m2[1].split(/[ \/]+/).filter(Boolean).slice(0,3).map(function(x){return Math.round(parseFloat(x)*255);});
+    if(!v||v.length<3||v.some(isNaN))return;
+    var hex='#'+v.map(function(n){return ('0'+Math.max(0,Math.min(255,n)).toString(16)).slice(-2);}).join('');
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta&&meta.getAttribute('content')!==hex)meta.setAttribute('content',hex);
+    document.documentElement.style.backgroundColor=hex;
+    window._fdBarColor=hex;
+  }catch(e){}
+}
 
 function applyTheme(theme){
   currentTheme = theme || 'northern';
   document.body.setAttribute('data-theme', currentTheme);
   var isDark = localStorage.getItem('fd-theme') === 'dark';
   document.body.classList.toggle('dark-mode', isDark);
-  var themeColors = {coral:'#ff6b6b',northern:'#00d4aa',horizon:'#0d9488',sunset:'#f97316',midnight:'#6366f1',forest:'#16a34a',crimson:'#dc2626',aurora:'#9333ea',glacier:'#0891b2'};
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', themeColors[currentTheme]||'#ff6b6b');
+  fdSyncBarColors();
   localStorage.setItem('fd-color-theme', currentTheme);
 }
 
