@@ -7876,6 +7876,14 @@ function setTrendsTab(t){
   if(p)p.hidden=f;if(q)q.hidden=!f;
   if(f)fdLoadFriendStats();
 }
+// "You've flown 13 aircraft types Abby hasn't." Drops a side that is 0; nothing when both are.
+function fdCmpDiffFoot(name,onlyA,onlyB,one,many,verb){
+  var w=function(n){return n+' '+(n===1?one:many);};
+  var you=onlyA?'You\'ve '+verb+' '+w(onlyA)+' '+name+' hasn\'t':'';
+  var them=onlyB?name+' has '+verb+' '+w(onlyB)+' you haven\'t':'';
+  var t=you&&them?you+', and '+name+' has '+verb+' '+onlyB+' you haven\'t.':(you||them)?(you||them)+'.':'';
+  return t?'<div class="fd-ins-foot">'+t+'</div>':'';
+}
 function fdCmpAircraftCard(mine,theirs,name){
   var tA={},tB={};mine.forEach(function(f){var t=fdAcType(f);if(t)tA[t]=1;});theirs.forEach(function(f){var t=fdAcType(f);if(t)tB[t]=1;});
   if(!Object.keys(tA).length&&!Object.keys(tB).length)return '';
@@ -7890,7 +7898,7 @@ function fdCmpAircraftCard(mine,theirs,name){
       '<div class="fd-cmp-cols">'+colM('You',mine)+colM(name,theirs)+'</div></div>'+
     '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Aircraft you\'ve both flown</h3><span>'+both.length+'</span></div>'+
       (both.length?'<div class="fd-cmp-chips">'+both.slice(0,18).map(function(c){return '<span>'+escHtmlFD(c)+'</span>';}).join('')+(both.length>18?'<span>+'+(both.length-18)+'</span>':'')+'</div>':'<p class="fd-fr-empty">None in common yet.</p>')+
-      '<div class="fd-ins-foot">'+name+' has flown '+onlyB+' you haven\'t · you have flown '+onlyA+' they haven\'t</div></div>';
+      fdCmpDiffFoot(name,onlyA,onlyB,'aircraft type','aircraft types','flown')+'</div>';
 }
 function fdOpenCompare(uid){
   if(!_fdFriends||!_fdFriends.profs[uid])return;
@@ -7923,7 +7931,7 @@ function fdOpenCompare(uid){
         :'<p class="fd-fr-empty">No shared flights yet. Tag '+name+' when you add a flight you took together.</p>')+'</div>'+
     '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Airports you\'ve both been to</h3><span>'+both.length+'</span></div>'+
       (both.length?'<div class="fd-cmp-chips">'+both.slice(0,18).map(function(c){return '<span>'+escHtmlFD(c)+'</span>';}).join('')+(both.length>18?'<span>+'+(both.length-18)+'</span>':'')+'</div>':'<p class="fd-fr-empty">None in common yet.</p>')+
-      '<div class="fd-ins-foot">'+name+' has '+onlyB+' you haven\'t · you have '+onlyA+' they haven\'t</div></div>'+
+      fdCmpDiffFoot(name,onlyA,onlyB,'airport','airports','been to')+'</div>'+
     fdCmpAircraftCard(mine,theirs,name);
   document.getElementById('compareBody').innerHTML=html;
   switchScreen('compare');window.scrollTo(0,0);
