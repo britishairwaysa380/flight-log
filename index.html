@@ -5700,7 +5700,7 @@ async function loadProfile(userId){
   var name=profile.display_name||profile.username||'User';
 
   document.getElementById('screenProfile').querySelector('.screen-title').innerHTML=
-    isOwn?'My <span>Profile</span>':'<span>'+escHtmlFD(name)+'</span>';
+    isOwn?'My <span>Profile</span>':''; // other profiles: the name already shows big under the photo
 
   // Aviation identity fields
   var aviationFields='';
