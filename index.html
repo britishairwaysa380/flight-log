@@ -1839,6 +1839,9 @@ body.fd #sf-date-field.af-invalid{box-shadow:inset 0 0 0 2px #e5484d;border-radi
 /* Edit flight button on profile / feed flight cards */
 .fd-story-edit{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:0.5px solid var(--fd-line,var(--accent-sep));background:var(--fd-fill,rgba(0,0,0,0.04));color:var(--fd-ink,var(--ink));font:600 13px 'Inter',sans-serif;cursor:pointer}
 .fd-story-edit:active{transform:scale(0.97)}
+/* Profile story card: "3 of 40" position pill (swipe left/right to move) */
+.fd-story-pos{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:100px;padding:4px 10px;font-family:var(--font-mono);font-size:0.58rem;pointer-events:none;white-space:nowrap}
+#profileStoryCard{touch-action:pan-y}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -6809,22 +6812,57 @@ async function openFeedFlightStory(flightId,openMode){
   },10);
 }
 
+// Profile story card: swipe left/right (or arrow keys) to step through the
+// profile grid in its on-screen order (newest first, same-day connections chained).
+var _storyIdx=-1,_storyStats={},_storyAnimating=false;
+function _storyFlights(){return window._profileGridFlights||[];}
+async function _storyLoadStats(flightId){
+  var k=String(flightId);
+  if(_storyStats[k])return _storyStats[k];
+  var id=parseInt(flightId);
+  var q=[sb.from('flight_likes').select('id',{count:'exact',head:true}).eq('flight_id',id),
+         sb.from('flight_comments').select('id',{count:'exact',head:true}).eq('flight_id',id)];
+  if(currentUser)q.push(sb.from('flight_likes').select('id').eq('flight_id',id).eq('user_id',currentUser.id).maybeSingle());
+  var r=await Promise.all(q);
+  var st={likes:r[0].count||0,comments:r[1].count||0,liked:!!(r[2]&&!r[2].error&&r[2].data)};
+  _storyStats[k]=st;return st;
+}
+// Remember what's on the card now (likes/comments may have changed while it was open)
+function _storyRememberCurrent(){
+  var f=_storyFlights()[_storyIdx];if(!f)return;
+  var lc=document.getElementById('storyLikeCount'),cc=document.getElementById('storyCommentCount'),lb=document.getElementById('storyLikeBtn');
+  if(!lc||!cc||!lb)return;
+  _storyStats[String(f.id)]={likes:parseInt(lc.textContent)||0,comments:parseInt(cc.textContent)||0,liked:lb.classList.contains('story-liked')};
+}
+function _storyPrefetch(){
+  var list=_storyFlights();
+  [_storyIdx-1,_storyIdx+1].forEach(function(i){
+    var f=list[i];if(!f)return;
+    _storyLoadStats(f.id).catch(function(){});
+    if(f.has_image&&f.image_url){var im=new Image();im.src=f.image_url;}
+  });
+}
+async function _storyRender(flight){
+  var st=await _storyLoadStats(flight.id);
+  var card=document.getElementById('profileStoryCard');
+  card.innerHTML=_buildStoryCardHTML(flight,st.likes,st.comments,st.liked);
+  var list=_storyFlights();
+  if(list.length>1){
+    var pos=document.createElement('div');
+    pos.className='fd-story-pos';
+    pos.textContent=(_storyIdx+1)+' of '+list.length;
+    card.appendChild(pos);
+  }
+}
+
 async function openProfileFlightStory(flightId){
   _storyFromFeed=false;
-  var flight=window._profileGridFlights&&
-    window._profileGridFlights.find(function(f){return String(f.id)===String(flightId);});
-  if(!flight) return;
-  var likeRes=await sb.from('flight_likes').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
-  var commentRes=await sb.from('flight_comments').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
-  var userLikedRes=null;
-  if(currentUser){
-    userLikedRes=await sb.from('flight_likes').select('id').eq('flight_id',parseInt(flightId)).eq('user_id',currentUser.id).single();
-  }
-  var likeCount=likeRes.count||0;
-  var commentCount=commentRes.count||0;
-  var userLiked=userLikedRes&&!userLikedRes.error&&userLikedRes.data;
+  var list=_storyFlights();
+  var idx=list.findIndex(function(f){return String(f.id)===String(flightId);});
+  if(idx<0) return;
+  _storyIdx=idx;_storyStats={};
+  await _storyRender(list[idx]);
   var card=document.getElementById('profileStoryCard');
-  card.innerHTML=_buildStoryCardHTML(flight,likeCount,commentCount,userLiked);
   var overlay=document.getElementById('profileStoryOverlay');
   overlay.style.display='flex';
   setTimeout(function(){
@@ -6832,7 +6870,89 @@ async function openProfileFlightStory(flightId){
     card.style.transform='scale(1)';
     card.style.opacity='1';
   },10);
+  _storyPrefetch();
 }
+
+// dir: +1 = next (older) flight, -1 = previous. fromX: where the finger left the card.
+async function fdStoryStep(dir,fromX){
+  var list=_storyFlights(),next=_storyIdx+dir;
+  var card=document.getElementById('profileStoryCard');
+  if(_storyFromFeed||_storyAnimating||!card)return;
+  if(next<0||next>=list.length){ // nothing that way: spring back
+    card.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';
+    card.style.transform='scale(1)';
+    return;
+  }
+  _storyAnimating=true;
+  _storyRememberCurrent();
+  var W=Math.min(window.innerWidth||400,520);
+  var ease='transform .2s cubic-bezier(.4,0,.2,1),opacity .2s';
+  card.style.transition=ease;
+  card.style.transform='translate3d('+(-dir*W)+'px,0,0)';
+  card.style.opacity='0';
+  var loaded=_storyLoadStats(list[next].id).catch(function(){return {likes:0,comments:0,liked:false};});
+  await new Promise(function(r){setTimeout(r,200);});
+  await loaded;
+  _storyIdx=next;
+  await _storyRender(list[next]);
+  card.style.transition='none';
+  card.style.transform='translate3d('+(dir*W*0.6)+'px,0,0)';
+  void card.offsetWidth;
+  card.style.transition=ease;
+  card.style.transform='scale(1)';
+  card.style.opacity='1';
+  setTimeout(function(){_storyAnimating=false;},210);
+  _storyPrefetch();
+}
+
+function fdInitStorySwipe(){
+  var ov=document.getElementById('profileStoryOverlay');if(!ov)return;
+  var sx=0,sy=0,st=0,dx=0,state=0; // 0 idle, 1 deciding, 2 swiping
+  function canSwipe(t){
+    if(_storyFromFeed||_storyAnimating||_storyFlights().length<2)return false;
+    var p=document.getElementById('storyOverlayPanel');
+    if(p&&p.style.display==='flex')return false; // likes/comments panel open
+    if(t&&t.closest&&t.closest('input,textarea,select'))return false;
+    return true;
+  }
+  ov.addEventListener('touchstart',function(e){
+    state=0;
+    if(e.touches.length!==1||!canSwipe(e.target))return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();dx=0;state=1;
+  },{passive:true});
+  ov.addEventListener('touchmove',function(e){
+    if(!state)return;
+    var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
+    if(state===1){
+      if(Math.abs(mx)<10&&Math.abs(my)<10)return;
+      if(Math.abs(mx)>Math.abs(my)*1.3){state=2;document.getElementById('profileStoryCard').style.transition='none';}
+      else{state=0;return;}
+    }
+    if(e.cancelable)e.preventDefault();
+    dx=mx;
+    var dir=dx<0?1:-1,n=_storyIdx+dir,list=_storyFlights();
+    var x=(n<0||n>=list.length)?dx/4:dx; // rubber-band at the ends
+    document.getElementById('profileStoryCard').style.transform='translate3d('+x+'px,0,0) rotate('+(x/40)+'deg)';
+  },{passive:false});
+  function end(){
+    if(state!==2){state=0;return;}
+    state=0;
+    var v=Math.abs(dx)/Math.max(1,Date.now()-st),W=window.innerWidth||400;
+    var card=document.getElementById('profileStoryCard');
+    if(Math.abs(dx)>W*0.22||(v>0.35&&Math.abs(dx)>30))fdStoryStep(dx<0?1:-1);
+    else{card.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';card.style.transform='scale(1)';}
+  }
+  ov.addEventListener('touchend',end,{passive:true});
+  ov.addEventListener('touchcancel',end,{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(ov.style.display!=='flex')return;
+    if(e.key==='Escape'){closeProfileStory();return;}
+    if(!canSwipe(document.activeElement))return;
+    if(e.key==='ArrowRight'){e.preventDefault();fdStoryStep(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();fdStoryStep(-1);}
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fdInitStorySwipe);else fdInitStorySwipe();
 
 function closeProfileStory(){
   var overlay=document.getElementById('profileStoryOverlay');
@@ -9270,7 +9390,7 @@ function checkAccountSuspension(profile){
     </div>
     <div class="fd-set-h">Make it yours</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Profile</div><div class="fd-set-s fd-help-b">Tap <b>Edit profile</b> to change your photo, avatar color, username, bio, home airport and favorites. You can change your display name once every 30 days.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Profile</div><div class="fd-set-s fd-help-b">Tap <b>Edit profile</b> to change your photo, avatar color, username, bio, home airport and favorites. You can change your display name once every 30 days. Tap a flight on any profile to open its card, then swipe left or right to move through the other flights.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Themes</div><div class="fd-set-s fd-help-b">Pick one of 9 color themes and dark mode in Settings, under Appearance.</div></div>
     </div>
     <div class="fd-set-h">Good to know</div>
