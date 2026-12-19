@@ -4865,7 +4865,8 @@ function switchScreen(screen, _skipProfileLoad){
 
 // ── PROFILE SETUP ─────────────────────────────────────────────────────
 async function checkProfileSetup(){
-  var res=await sb.from('profiles').select('username').eq('id',currentUser.id).single();
+  // Load the full row: currentProfile feeds your own avatar (Trends, Compare) and the admin check
+  var res=await sb.from('profiles').select(PROFILE_COLS).eq('id',currentUser.id).single();
   if(!res.data||!res.data.username){
     // Show setup screen
     var name=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:'';
