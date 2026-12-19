@@ -1820,6 +1820,10 @@ body.fd #screenFeed .screen-title span{color:var(--fd-accent-text)!important;-we
 .fd-doc p{margin:0 0 6px}.fd-doc p:last-child{margin-bottom:0}
 .fd-doc .fd-doc-list{margin:2px 0 4px;padding-left:18px}
 .fd-doc .fd-doc-list li{margin:2px 0}
+/* Add a photo: clean line camera icon in the theme color instead of the camera emoji */
+body.fd .photo-upload-btn{display:flex!important;align-items:center;justify-content:center;gap:8px}
+.photo-upload-btn .fd-cam{flex-shrink:0;color:var(--fd-accent-text,var(--coral))}
+body.fd.dark-mode .photo-upload-btn .fd-cam{color:var(--fd-accent,var(--coral))}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -2577,7 +2581,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           </div>
           <div class="photo-upload-area full" id="f-photo-area">
             <input type="file" id="f-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('f',this.files[0])">
-            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo</label>
+            <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer"><svg class="fd-cam" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Add a photo</label>
           </div>
           <div class="share-toggle-row full">
             <div>
@@ -2675,7 +2679,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         </div>
         <div class="photo-upload-area full" id="sf-photo-area">
           <input type="file" id="sf-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('sf',this.files[0])">
-          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer">📷 Add a photo</label>
+          <label for="sf-photo-input" class="photo-upload-btn" style="cursor:pointer"><svg class="fd-cam" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Add a photo</label>
         </div>
         <div class="share-toggle-row full">
           <div>
@@ -2690,7 +2694,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         <div class="fd-tagpick full" data-prefix="sf"></div>
         <div class="field full" id="sf-share-note-wrap" style="display:none">
           <label>Share Caption</label>
-          <input type="text" id="sf-share-note" placeholder="e.g. Amazing flight! 🛫">
+          <input type="text" id="sf-share-note" placeholder="e.g. Amazing flight!">
         </div>
         <div class="field"><label>Aircraft Short</label><input type="text" id="sf-acs" placeholder="e.g. 737"></div>
         <div class="field"><label>Aircraft</label><input type="text" id="sf-ac" placeholder="e.g. 737-824"></div>
@@ -3589,7 +3593,7 @@ function updateStep1Summary(){
     'border:1px solid var(--glass-border)">'+
     (hasPhoto&&window._afPhotoThumbUrl?
       '<img src="'+window._afPhotoThumbUrl+'" style="width:48px;height:48px;border-radius:var(--r-md);object-fit:cover;flex-shrink:0">':'')+(hasPhoto&&!window._afPhotoThumbUrl?
-      '<div style="width:48px;height:48px;border-radius:var(--r-md);background:var(--accent-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem">📷</div>':'')+
+      '<div style="width:48px;height:48px;border-radius:var(--r-md);background:var(--accent-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fd-accent-text,var(--coral))"><svg class="fd-cam" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>':'')+
     '<div style="flex:1;min-width:0">'+
     (caption?'<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">&ldquo;'+caption+'&rdquo;</div>':
     (hasPhoto?'<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-light)">Photo added</div>':''))+
@@ -8795,7 +8799,7 @@ function resetPhotoUpload(prefix){
   area.innerHTML=
     '<input type="file" id="'+prefix+'-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop(\''+prefix+'\',this.files[0])">'+
     '<label for="'+prefix+'-photo-input" class="photo-upload-btn" style="cursor:pointer">'+
-    '📷 Add a photo</label>';
+    '<svg class="fd-cam" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Add a photo</label>';
 }
 
 // Photo files live at <userId>/<flightId>_<random>.jpg so nobody can guess the link of a photo
