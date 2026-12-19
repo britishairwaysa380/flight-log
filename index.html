@@ -3183,6 +3183,7 @@ function renderTable(data){
 }
 
 function sortAndRender(){
+  if(sortCol==='date'){fdSortByDate(filtered,sortDir===1);renderTable(filtered);return;}
   filtered.sort(function(a,b){
     // Date sorts by the real date (not the text), newest first when sortDir is -1.
     if(sortCol==='date')return sortDir===-1?fdNewest(a,b):-fdNewest(a,b);
@@ -5688,7 +5689,7 @@ async function loadProfile(userId){
   }
   // Own profile sees all recent flights, others see only public; cap at 5 most recent for cards
   if(!isOwn) recentFlights=recentFlights.filter(function(f){return f.visibility!=='private';});
-  recentFlights=recentFlights.sort(fdNewest).slice(0,5);
+  recentFlights=fdSortByDate(recentFlights).slice(0,5);
   var followerCount=followerRes.count||0;
   var followingCount=followingRes.count||0;
 
@@ -6276,10 +6277,47 @@ function fdT(f){var d=parseFlightDate(f.date);return isNaN(d.getTime())?null:d;}
 function fdDateStr(f){var d=fdT(f);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):(f.date||'');}
 // Newest flight date first. Same day: the one logged later goes first.
 function fdNewest(a,b){var x=fdT(a),y=fdT(b);return (y?y.getTime():0)-(x?x.getTime():0)||((b.n||0)-(a.n||0))||String(b.created_at||'').localeCompare(String(a.created_at||''));}
+// Same-day connections: flights on one date are put in travel order by
+// chaining airports (SFO>ORD then ORD>MSN), whatever order they were logged
+// or shared in. Returns the list in place, newest first unless oldestFirst.
+function fdDayChain(legs){
+  // legs: same-date flights in logged order (oldest logged first)
+  var left=legs.slice(),out=[],up=function(c){return String(c||'').toUpperCase().trim();};
+  while(left.length){
+    // start at a leg nobody else in the day flies into; if none (round trip), the first logged
+    var si=0;
+    for(var i=0;i<left.length;i++){
+      var d=up(left[i].dep),fed=left.some(function(o,j){return j!==i&&up(o.arr)===d;});
+      if(!fed){si=i;break;}
+    }
+    var cur=left.splice(si,1)[0];out.push(cur);
+    for(;;){
+      var a=up(cur.arr),ni=-1;
+      for(var k=0;k<left.length;k++){if(up(left[k].dep)===a){ni=k;break;}}
+      if(ni<0)break;
+      cur=left.splice(ni,1)[0];out.push(cur);
+    }
+  }
+  return out;
+}
+function fdSortByDate(list,oldestFirst){
+  list.sort(fdNewest);
+  for(var i=0;i<list.length;){
+    var t=fdT(list[i]),key=t?t.getTime():'x:'+(list[i].date||''),j=i+1;
+    while(j<list.length){var u=fdT(list[j]);if((u?u.getTime():'x:'+(list[j].date||''))!==key)break;j++;}
+    if(j-i>1){
+      var day=fdDayChain(list.slice(i,j).reverse()).reverse();
+      for(var k=0;k<day.length;k++)list[i+k]=day[k];
+    }
+    i=j;
+  }
+  if(oldestFirst)list.reverse();
+  return list;
+}
 function fdChev(){return '<svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';}
 var _fdListSets={};
 function fdFlightsSheet(title,flights,sub){
-  var fl=flights.slice().sort(fdNewest);
+  var fl=fdSortByDate(flights.slice());
   var mi=fl.reduce(function(s,f){return s+fdMi(f.km);},0);
   openFdSheet(title,'<div class="fd-big">'+fl.length+(fl.length===1?' flight':' flights')+'</div>'+
     '<div class="fd-sub">'+escHtmlFD(sub||(mi?mi.toLocaleString()+' mi in total':''))+'</div>'+
@@ -6563,7 +6601,7 @@ async function loadProfileGrid(userId,isOwn){
     if(empty) empty.style.display='block';
     return;
   }
-  flights.sort(fdNewest);
+  fdSortByDate(flights);
   window._profileGridFlights=flights;
   container.innerHTML=flights.map(function(f){
     return f.has_image&&f.thumb_url?buildPhotoCell(f):buildRouteCell(f);
@@ -7948,7 +7986,7 @@ function fdOpenCompare(uid){
   var key=function(f){return (f.date||'')+'|'+(f.dep||'')+'|'+(f.arr||'');};
   var tk={};theirs.forEach(function(f){tk[key(f)]=1;});
   var together=mine.filter(function(f){return tk[key(f)];});
-  together.sort(function(a,b){return fdNewest(a,b);});
+  fdSortByDate(together);
   var apA={},apB={};mine.forEach(function(f){if(f.dep)apA[f.dep]=1;if(f.arr)apA[f.arr]=1;});theirs.forEach(function(f){if(f.dep)apB[f.dep]=1;if(f.arr)apB[f.arr]=1;});
   var both=Object.keys(apA).filter(function(c){return apB[c];}).sort();
   var onlyB=Object.keys(apB).filter(function(c){return !apA[c];}).length,onlyA=Object.keys(apA).filter(function(c){return !apB[c];}).length;
