@@ -2810,7 +2810,7 @@ const AIRPORTS={ACT:{lat:31.6113,lon:-97.2265,name:"Waco Regional"},ATL:{lat:33.
 
 
 (function(){var lp=document.getElementById('loadingPlane');if(lp)lp.innerHTML=planeLoaderHTML(false);})();
-var flightData=[],filtered=[],sortCol='n',sortDir=-1,activeAirline='',activeAircraft='',activeMfr='',activeAirport='',activeDateFrom='',activeDateTo='',pendingDeleteId=null,mapLayers=[];
+var flightData=[],filtered=[],sortCol='date',sortDir=-1,activeAirline='',activeAircraft='',activeMfr='',activeAirport='',activeDateFrom='',activeDateTo='',pendingDeleteId=null,mapLayers=[];
 var profileMapInstance=null,profileMapLayers=[];
 var profileActiveTab='flights';
 var _gridLazyObserver=null;
@@ -2819,11 +2819,15 @@ var trendsNeedRender=true;
 var lastMapRenderCount=-1,lastMapRenderAirport=null;
 
 // ── DATE HELPERS ──────────────────────────────────────────────────────
+// Flight dates are text, mostly "Mar 15, 2026" and sometimes "2026-03-15".
+// Parse both by hand (as local dates) so every browser, Safari included, agrees.
+var FD_MON_IDX={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
 function parseFlightDate(str){
-  var d=new Date(str);
-  // Handle "Mar 15, 2026" format
-  if(isNaN(d.getTime())) d=new Date(Date.parse(str));
-  return d;
+  var s=String(str==null?'':str).trim(),m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return new Date(+m[1],+m[2]-1,+m[3]);
+  if((m=s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/))&&FD_MON_IDX[m[1].toLowerCase()]!=null)return new Date(+m[3],FD_MON_IDX[m[1].toLowerCase()],+m[2]);
+  if((m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})/))&&FD_MON_IDX[m[2].toLowerCase()]!=null)return new Date(+m[3],FD_MON_IDX[m[2].toLowerCase()],+m[1]);
+  return new Date(s);
 }
 function fdToggleCustomDates(btn){
   var row=document.getElementById('fdCustomRow');if(!row)return;
@@ -3179,7 +3183,14 @@ function renderTable(data){
 }
 
 function sortAndRender(){
-  filtered.sort(function(a,b){var av=a[sortCol],bv=b[sortCol];if(typeof av==='string')return av.localeCompare(bv)*sortDir;return(av-bv)*sortDir;});
+  filtered.sort(function(a,b){
+    // Date sorts by the real date (not the text), newest first when sortDir is -1.
+    if(sortCol==='date')return sortDir===-1?fdNewest(a,b):-fdNewest(a,b);
+    var av=a[sortCol],bv=b[sortCol];
+    if(av==null)av=typeof bv==='string'?'':0;if(bv==null)bv=typeof av==='string'?'':0;
+    var c=typeof av==='string'?av.localeCompare(bv):(av-bv);
+    return c*sortDir||fdNewest(a,b);
+  });
   renderTable(filtered);
 }
 
@@ -3199,7 +3210,6 @@ function applyFilters(){
     var dq=(!fromDate&&!toDate)||(((!fromDate||parseFlightDate(f.date)>=fromDate)&&(!toDate||parseFlightDate(f.date)<=toDate)));
     return mq&&apq&&dq&&(!activeAirline||f.airline===activeAirline)&&(!activeAircraft||f.acs===activeAircraft)&&(!activeMfr||f.mfr===activeMfr);
   });
-  filtered.sort(function(a,b){return (b.n||0)-(a.n||0);});
   sortAndRender();renderStats(filtered);renderAirlineBars(filtered);renderAircraftBars(filtered);renderMfrBars(filtered);renderHeaderStats(filtered);updateClearBtn();
   trendsNeedRender=true;window._fdFeedAt=0;window._fdProfAt=0;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
   updateFilterBanner();
@@ -4490,7 +4500,7 @@ async function handleLogout(){
   // Reset all app state
   flightData=[];filtered=[];
   activeAirline='';activeAircraft='';activeMfr='';activeAirport='';activeDateFrom='';activeDateTo='';
-  sortCol='n';sortDir=-1;pendingDeleteId=null;
+  sortCol='date';sortDir=-1;_fdSortMode='newest';pendingDeleteId=null;
   currentUser=null;currentProfile=null;currentScreen='feed';
   followingIds=[];activeFlightId=null;
 
@@ -5678,7 +5688,7 @@ async function loadProfile(userId){
   }
   // Own profile sees all recent flights, others see only public; cap at 5 most recent for cards
   if(!isOwn) recentFlights=recentFlights.filter(function(f){return f.visibility!=='private';});
-  recentFlights=recentFlights.slice(0,5);
+  recentFlights=recentFlights.sort(fdNewest).slice(0,5);
   var followerCount=followerRes.count||0;
   var followingCount=followingRes.count||0;
 
@@ -6264,7 +6274,8 @@ function fdNotifIcon(type){
 var FD_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fdT(f){var d=parseFlightDate(f.date);return isNaN(d.getTime())?null:d;}
 function fdDateStr(f){var d=fdT(f);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):(f.date||'');}
-function fdNewest(a,b){var x=fdT(a),y=fdT(b);return (y?y.getTime():0)-(x?x.getTime():0)||((b.n||0)-(a.n||0));}
+// Newest flight date first. Same day: the one logged later goes first.
+function fdNewest(a,b){var x=fdT(a),y=fdT(b);return (y?y.getTime():0)-(x?x.getTime():0)||((b.n||0)-(a.n||0))||String(b.created_at||'').localeCompare(String(a.created_at||''));}
 function fdChev(){return '<svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';}
 var _fdListSets={};
 function fdFlightsSheet(title,flights,sub){
@@ -6337,7 +6348,7 @@ function fdRenderDash(data){
 var _fdSortMode='newest';
 function fdSetSort(mode){
   _fdSortMode=mode;
-  var m={newest:['n',-1],oldest:['n',1],longest:['km',-1],shortest:['km',1]}[mode];
+  var m={newest:['date',-1],oldest:['date',1],longest:['km',-1],shortest:['km',1]}[mode];
   sortCol=m[0];sortDir=m[1];
   document.querySelectorAll('.fd-sort button').forEach(function(b){var on=b.dataset.mode===mode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
   sortAndRender();
@@ -6552,6 +6563,7 @@ async function loadProfileGrid(userId,isOwn){
     if(empty) empty.style.display='block';
     return;
   }
+  flights.sort(fdNewest);
   window._profileGridFlights=flights;
   container.innerHTML=flights.map(function(f){
     return f.has_image&&f.thumb_url?buildPhotoCell(f):buildRouteCell(f);
