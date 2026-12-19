@@ -1774,6 +1774,12 @@ button.fd-fr-row:active{background:var(--fd-fill-2)}
 .fd-cmp-tog b{font:700 28px 'Space Grotesk',sans-serif}
 .fd-cmp-tog span{font-size:14px;line-height:1.4;color:var(--fd-ink-2)}
 .fd-cmp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fd-cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fd-cmp-col{min-width:0;display:flex;flex-direction:column;gap:8px}
+.fd-cmp-col-h{font-size:12px;color:var(--fd-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-cmp-top{display:flex;justify-content:space-between;gap:8px;font:600 14px 'Inter',sans-serif;color:var(--fd-ink)}
+.fd-cmp-top span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-cmp-top b{font-family:'Space Grotesk',sans-serif;color:var(--fd-dim);font-variant-numeric:tabular-nums}
 .fd-cmp-chips span{padding:5px 11px;border-radius:999px;background:var(--fd-fill);font:600 13px 'Inter',sans-serif;color:var(--fd-ink)}
 .screen.fd-peek{display:block!important;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:150;animation:none!important;background:var(--fd-bg);will-change:transform}
 .screen.fd-noanim{animation:none!important}
@@ -7658,7 +7664,7 @@ async function fdLoadFriendStats(force){
       var pr=await sb.from('profiles').select('id,username,display_name,avatar_color,avatar_url').in('id',ids);
       (pr.data||[]).forEach(function(p){profs[p.id]=p;by[p.id]=[];});
       for(var page=0;page<20;page++){
-        var r=await sb.from('flights').select('user_id,dep,arr,h,km,date,visibility')
+        var r=await sb.from('flights').select('user_id,dep,arr,h,km,date,visibility,ac,acs,mfr')
           .in('user_id',ids).or('visibility.is.null,visibility.neq.private')
           .order('id',{ascending:true}).range(page*1000,page*1000+999);
         if(r.error){console.warn('friend flights',r.error);break;}
@@ -7677,7 +7683,15 @@ function fdYearSlice(list){
 }
 function fdStatsOf(list){
   var a=fdAgg(list),lg=0;list.forEach(function(f){if((f.km||0)>lg)lg=f.km;});
-  return {n:a.n,mi:a.mi,h:Math.round(a.h),ap:a.ap,lg:fdMi(lg)};
+  var ty={};list.forEach(function(f){var t=fdAcType(f);if(t)ty[t]=1;});
+  return {n:a.n,mi:a.mi,h:Math.round(a.h),ap:a.ap,lg:fdMi(lg),ty:Object.keys(ty).length};
+}
+// Aircraft type for stats: short type (A380, 737-800), else the code
+function fdAcType(f){return String(f.acs||f.ac||'').trim()||null;}
+function fdCmpTopList(list,keyFn,n){
+  var g=fdGroup(list,keyFn).slice(0,n);
+  if(!g.length)return '<p class="fd-fr-empty">None logged</p>';
+  return g.map(function(e){return '<div class="fd-cmp-top"><span>'+escHtmlFD(e[0])+'</span><b>'+e[1].length+'</b></div>';}).join('');
 }
 function fdCompact(v){v=Math.round(v||0);if(v>=100000)return Math.round(v/1000)+'k';if(v>=10000)return (v/1000).toFixed(1).replace(/\.0$/,'')+'k';return v.toLocaleString();}
 function fdFriendMetric(m){_fdFriendMetric=m;fdRenderFriendsCard();}
@@ -7731,6 +7745,22 @@ function setTrendsTab(t){
   if(p)p.hidden=f;if(q)q.hidden=!f;
   if(f)fdLoadFriendStats();
 }
+function fdCmpAircraftCard(mine,theirs,name){
+  var tA={},tB={};mine.forEach(function(f){var t=fdAcType(f);if(t)tA[t]=1;});theirs.forEach(function(f){var t=fdAcType(f);if(t)tB[t]=1;});
+  if(!Object.keys(tA).length&&!Object.keys(tB).length)return '';
+  var both=Object.keys(tA).filter(function(t){return tB[t];}).sort();
+  var onlyB=Object.keys(tB).filter(function(t){return !tA[t];}).length,onlyA=Object.keys(tA).filter(function(t){return !tB[t];}).length;
+  var mfr=function(f){return String(f.mfr||'').trim()||null;};
+  var col=function(who,list){return '<div class="fd-cmp-col"><div class="fd-cmp-col-h">'+who+'</div>'+fdCmpTopList(list,fdAcType,3)+'</div>';};
+  var colM=function(who,list){return '<div class="fd-cmp-col"><div class="fd-cmp-col-h">'+who+'</div>'+fdCmpTopList(list,mfr,3)+'</div>';};
+  return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Most flown aircraft</h3></div>'+
+      '<div class="fd-cmp-cols">'+col('You',mine)+col(name,theirs)+'</div></div>'+
+    '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Top manufacturers</h3></div>'+
+      '<div class="fd-cmp-cols">'+colM('You',mine)+colM(name,theirs)+'</div></div>'+
+    '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Aircraft you\'ve both flown</h3><span>'+both.length+'</span></div>'+
+      (both.length?'<div class="fd-cmp-chips">'+both.slice(0,18).map(function(c){return '<span>'+escHtmlFD(c)+'</span>';}).join('')+(both.length>18?'<span>+'+(both.length-18)+'</span>':'')+'</div>':'<p class="fd-fr-empty">None in common yet.</p>')+
+      '<div class="fd-ins-foot">'+name+' has flown '+onlyB+' you haven\'t · you have flown '+onlyA+' they haven\'t</div></div>';
+}
 function fdOpenCompare(uid){
   if(!_fdFriends||!_fdFriends.profs[uid])return;
   var p=_fdFriends.profs[uid],name=escHtmlFD(p.display_name||p.username||'Flyer');
@@ -7756,13 +7786,14 @@ function fdOpenCompare(uid){
   var html='<div class="fd-cmp-head"><div class="fd-cmp-who">'+renderAvatar(currentProfile||{},60,'')+'<span>You</span></div><span class="fd-cmp-vs">vs</span>'+
     '<button type="button" class="fd-cmp-who" onclick="loadProfile(\''+uid+'\')">'+renderAvatar(p,60,'')+'<span>'+name+'</span></button></div>'+
     '<div class="fd-cmp-year">'+yl+'</div>'+
-    '<div class="fd-card fd-ins fd-cmp-card">'+row('Flights',A.n,B.n)+row('Miles',A.mi,B.mi)+row('Hours',A.h,B.h,'h')+row('Airports',A.ap,B.ap)+row('Longest mi',A.lg,B.lg)+'</div>'+
+    '<div class="fd-card fd-ins fd-cmp-card">'+row('Flights',A.n,B.n)+row('Miles',A.mi,B.mi)+row('Hours',A.h,B.h,'h')+row('Airports',A.ap,B.ap)+row('Longest mi',A.lg,B.lg)+row('Types',A.ty,B.ty)+'</div>'+
     '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Flown together</h3></div>'+
       (together.length?'<button type="button" class="fd-cmp-tog" onclick="fdOpenSet(\'cmpTog\')"><b>'+together.length+'</b><span>flight'+(together.length===1?'':'s')+' on the same day and route · last '+escHtmlFD(together[0].dep+' → '+together[0].arr)+', '+escHtmlFD(fdDateStr(together[0]))+'</span></button>'
         :'<p class="fd-fr-empty">No shared flights yet. Tag '+name+' when you add a flight you took together.</p>')+'</div>'+
     '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Airports you\'ve both been to</h3><span>'+both.length+'</span></div>'+
       (both.length?'<div class="fd-cmp-chips">'+both.slice(0,18).map(function(c){return '<span>'+escHtmlFD(c)+'</span>';}).join('')+(both.length>18?'<span>+'+(both.length-18)+'</span>':'')+'</div>':'<p class="fd-fr-empty">None in common yet.</p>')+
-      '<div class="fd-ins-foot">'+name+' has '+onlyB+' you haven\'t · you have '+onlyA+' they haven\'t</div></div>';
+      '<div class="fd-ins-foot">'+name+' has '+onlyB+' you haven\'t · you have '+onlyA+' they haven\'t</div></div>'+
+    fdCmpAircraftCard(mine,theirs,name);
   document.getElementById('compareBody').innerHTML=html;
   switchScreen('compare');window.scrollTo(0,0);
   var _bt=document.getElementById('bnavTrends');if(_bt)_bt.classList.add('active');
