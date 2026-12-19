@@ -1759,6 +1759,8 @@ body.fd.dark-mode .fd-soc-clear{color:var(--fd-accent)}
 .fd-soc-sec{margin:14px 20px 8px;font:600 13px 'Inter',sans-serif;color:var(--fd-dim)}
 #notifList>.fd-soc-sec:first-child{margin-top:6px}
 .fd-trends-wrap{max-width:640px;margin:0 auto;padding:8px 16px calc(110px + env(safe-area-inset-bottom))}
+.fd-tr-tabs.fd-tr-tabs{margin:0 0 12px!important}
+#panelTrends[hidden],#trendsFriendsPane[hidden]{display:none!important}
 .fd-fr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .fd-fr-tabs button{height:32px;padding:0 13px;border-radius:999px;border:none;background:var(--fd-fill);color:var(--fd-ink);font:600 13px 'Inter',sans-serif;cursor:pointer}
 .fd-fr-tabs button.active{background:var(--fd-ink);color:var(--fd-card)}
@@ -2037,7 +2039,12 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div class="screen-title">Trends</div>
   </div>
   <div class="fd-trends-wrap">
+    <div class="profile-tab-bar fd-conn-tabs fd-tr-tabs" role="tablist">
+      <button class="profile-tab active" id="trTabPersonal" onclick="setTrendsTab('personal')" role="tab" aria-selected="true">Personal</button>
+      <button class="profile-tab" id="trTabFriends" onclick="setTrendsTab('friends')" role="tab" aria-selected="false">Friends</button>
+    </div>
     <div id="panelTrends"></div>
+    <div id="trendsFriendsPane" hidden></div>
   </div>
 </div>
 
@@ -7689,10 +7696,9 @@ function fdStatsOf(list){
 function fdCompact(v){v=Math.round(v||0);if(v>=100000)return Math.round(v/1000)+'k';if(v>=10000)return (v/1000).toFixed(1).replace(/\.0$/,'')+'k';return v.toLocaleString();}
 function fdFriendMetric(m){_fdFriendMetric=m;fdRenderFriendsCard();}
 function fdRenderFriendsCard(){
-  var panel=document.getElementById('panelTrends');if(!panel)return;
-  var old=document.getElementById('fdFriendsCard');if(old)old.remove();
-  var anchor=panel.querySelector('.fd-sum-card');
-  var host=anchor?null:panel.querySelector('.fd-trends');
+  var pane=document.getElementById('trendsFriendsPane');if(!pane)return;
+  var panel=document.getElementById('panelTrends');
+  var yseg=panel&&panel.querySelector('.fd-yseg');
   var yl=_fdTrendYear==='all'?'All time':String(_fdTrendYear);
   var html;
   if(!followingIds.length){
@@ -7725,9 +7731,19 @@ function fdRenderFriendsCard(){
     html='<div class="fd-card fd-ins" id="fdFriendsCard"><div class="fd-ins-h"><h3>You vs friends</h3><span>'+yl+'</span></div>'+tabs+
       '<div class="fd-fr-list">'+list+'</div><div class="fd-ins-foot">Tap a friend to compare head to head. Counts their flights you can see.</div></div>';
   }
-  if(anchor)anchor.insertAdjacentHTML('afterend',html);
-  else if(host)host.insertAdjacentHTML('afterbegin',html);
-  else panel.insertAdjacentHTML('beforeend',html);
+  pane.innerHTML='<div class="fd-trends">'+(yseg?yseg.outerHTML:'')+html+'</div>';
+}
+// Trends: Personal (your own charts, the default) or Friends (ranking + compare)
+var _fdTrendsTab='personal';
+function setTrendsTab(t){
+  _fdTrendsTab=t==='friends'?'friends':'personal';
+  var f=_fdTrendsTab==='friends';
+  var a=document.getElementById('trTabPersonal'),b=document.getElementById('trTabFriends');
+  if(a){a.classList.toggle('active',!f);a.setAttribute('aria-selected',String(!f));}
+  if(b){b.classList.toggle('active',f);b.setAttribute('aria-selected',String(f));}
+  var p=document.getElementById('panelTrends'),q=document.getElementById('trendsFriendsPane');
+  if(p)p.hidden=f;if(q)q.hidden=!f;
+  if(f)fdLoadFriendStats();
 }
 function fdOpenCompare(uid){
   if(!_fdFriends||!_fdFriends.profs[uid])return;
