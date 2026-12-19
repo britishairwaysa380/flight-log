@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sqggnktltpodmytlvray.supabase.co https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://sqggnktltpodmytlvray.supabase.co wss://sqggnktltpodmytlvray.supabase.co https://bold-brook-0abc.jacob-c-edwin.workers.dev https://unpkg.com; worker-src 'self' blob:; manifest-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#dc2626">
+<meta name="theme-color" content="#fff9f6">
 
 <!-- Android PWA -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,8 +46,8 @@
     description:'Your personal aviation logbook',
     start_url:window.location.pathname,
     display:'standalone',
-    background_color:'#fff5f5',
-    theme_color:'#dc2626',
+    background_color:'#fff9f6',
+    theme_color:'#fff9f6',
     orientation:'portrait-primary',
     icons:[
       {src:dataUrl,sizes:'512x512',type:'image/png'},
@@ -1814,6 +1814,10 @@ body.fd #screenConnections .fd-conn-search{width:auto}
 body.fd .fd-search-field.fd-search-field input,body.fd .fd-search-field.fd-search-field input:focus{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;outline:none!important}
 /* Feed's FlightDeck title colors "Deck" the same way as the My Log header */
 body.fd #screenFeed .screen-title span{color:var(--fd-accent-text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+.fd-doc-date{font-size:13px;color:var(--fd-dim)}
+.fd-doc p{margin:0 0 6px}.fd-doc p:last-child{margin-bottom:0}
+.fd-doc .fd-doc-list{margin:2px 0 4px;padding-left:18px}
+.fd-doc .fd-doc-list li{margin:2px 0}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -4276,18 +4280,33 @@ var currentTheme = (function(){var t=localStorage.getItem('fd-color-theme')||'no
 (function initTheme(){
   document.body.setAttribute('data-theme', currentTheme);
   var meta = document.querySelector('meta[name="theme-color"]');
-  var themeColors = {coral:'#ff6b6b',northern:'#00d4aa',horizon:'#0d9488',sunset:'#f97316',midnight:'#6366f1',forest:'#16a34a',crimson:'#dc2626',aurora:'#9333ea',glacier:'#0891b2'};
-  if(meta) meta.setAttribute('content', themeColors[currentTheme]||'#ff6b6b');
+  fdSyncBarColors();
+  // Re-sync whenever the color theme or dark mode changes
+  try{new MutationObserver(fdSyncBarColors).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});}catch(e){}
 })();
+// Browser bars (Android Chrome's top bar, installed-app bars) take the page's own background color,
+// so they blend in instead of showing a colored strip. Same color goes on <html> for overscroll areas.
+function fdSyncBarColors(){
+  try{
+    var probe=document.createElement('div');probe.style.cssText='position:absolute;width:0;height:0;visibility:hidden;background-color:var(--fd-bg,#fff9f6)';
+    document.body.appendChild(probe);var c=getComputedStyle(probe).backgroundColor;probe.remove();
+    var v=null,m=/rgba?\(([^)]+)\)/.exec(c||''),m2=/color\(srgb ([^)]+)\)/.exec(c||'');
+    if(m)v=m[1].split(/[ ,\/]+/).filter(Boolean).slice(0,3).map(function(x){return Math.round(parseFloat(x));});
+    else if(m2)v=m2[1].split(/[ \/]+/).filter(Boolean).slice(0,3).map(function(x){return Math.round(parseFloat(x)*255);});
+    if(!v||v.length<3||v.some(isNaN))return;
+    var hex='#'+v.map(function(n){return ('0'+Math.max(0,Math.min(255,n)).toString(16)).slice(-2);}).join('');
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta&&meta.getAttribute('content')!==hex)meta.setAttribute('content',hex);
+    document.documentElement.style.backgroundColor=hex;
+    window._fdBarColor=hex;
+  }catch(e){}
+}
 
 function applyTheme(theme){
   currentTheme = theme || 'northern';
   document.body.setAttribute('data-theme', currentTheme);
   var isDark = localStorage.getItem('fd-theme') === 'dark';
   document.body.classList.toggle('dark-mode', isDark);
-  var themeColors = {coral:'#ff6b6b',northern:'#00d4aa',horizon:'#0d9488',sunset:'#f97316',midnight:'#6366f1',forest:'#16a34a',crimson:'#dc2626',aurora:'#9333ea',glacier:'#0891b2'};
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', themeColors[currentTheme]||'#ff6b6b');
+  fdSyncBarColors();
   localStorage.setItem('fd-color-theme', currentTheme);
 }
 
@@ -8409,58 +8428,21 @@ function closeFlightDetail(){
 }
 
 // ── PRIVACY POPUP ─────────────────────────────────────────────────────
-function openPrivacyPopup(){
-  var overlay=document.getElementById('privacyOverlay');
-  var modal=document.getElementById('privacyModal');
-  overlay.style.display='flex';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    overlay.style.opacity='1';
-    if(modal){modal.style.transform='scale(1)';modal.style.opacity='1';}
-  });});
+// Privacy policy, Terms of service, and Privacy & acknowledgements open as full pages (like Help)
+var _infoReturn='settings';
+function openInfoPage(screen){
+  var main=['screenPrivacyPolicy','screenTerms','screenAcknowledgements'];
+  if(main.indexOf('screen'+currentScreen.charAt(0).toUpperCase()+currentScreen.slice(1))===-1)_infoReturn=currentScreen||'settings';
+  switchScreen(screen,true);
+  window.scrollTo(0,0);
 }
-function closePrivacyPopup(){
-  var overlay=document.getElementById('privacyOverlay');
-  var modal=document.getElementById('privacyModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-}
-
-// ── PRIVACY POLICY POPUP ──────────────────────────────────────────────
-function openPrivacyPolicyPopup(){
-  var overlay=document.getElementById('privacyPolicyOverlay');
-  var modal=document.getElementById('privacyPolicyModal');
-  overlay.style.display='flex';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    overlay.style.opacity='1';
-    if(modal){modal.style.transform='scale(1)';modal.style.opacity='1';}
-  });});
-}
-function closePrivacyPolicyPopup(){
-  var overlay=document.getElementById('privacyPolicyOverlay');
-  var modal=document.getElementById('privacyPolicyModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-}
-
-// ── TERMS POPUP ───────────────────────────────────────────────────────
-function openTermsPopup(){
-  var overlay=document.getElementById('termsOverlay');
-  var modal=document.getElementById('termsModal');
-  overlay.style.display='flex';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    overlay.style.opacity='1';
-    if(modal){modal.style.transform='scale(1)';modal.style.opacity='1';}
-  });});
-}
-function closeTermsPopup(){
-  var overlay=document.getElementById('termsOverlay');
-  var modal=document.getElementById('termsModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-}
+function closeInfoPage(){switchScreen(_infoReturn||'settings',true);}
+function openPrivacyPopup(){openInfoPage('acknowledgements');}
+function closePrivacyPopup(){closeInfoPage();}
+function openPrivacyPolicyPopup(){openInfoPage('privacyPolicy');}
+function closePrivacyPolicyPopup(){closeInfoPage();}
+function openTermsPopup(){openInfoPage('terms');}
+function closeTermsPopup(){closeInfoPage();}
 
 // ── CHANGE DISPLAY NAME ───────────────────────────────────────────────
 // Name can be changed from Settings or from Edit profile. Edit profile is a
@@ -9096,128 +9078,110 @@ function checkAccountSuspension(profile){
   </div>
 </div>
 
-<!-- PRIVACY & ACKNOWLEDGEMENTS POPUP -->
-<div id="privacyOverlay" onclick="if(event.target===this)closePrivacyPopup()"
-  style="display:none;position:fixed;inset:0;z-index:8000;background:rgba(30,15,40,0.55);
-  backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
-  <div id="privacyModal" style="width:100%;max-width:560px;background:rgba(255,255,255,0.92);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);
-    position:relative;max-height:75vh;overflow-y:auto;transform:scale(0.95);opacity:0;
-    transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px var(--accent-glow)">
-    <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>
-    <button onclick="closePrivacyPopup()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-sep);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1">×</button>
-    <div style="padding:24px 24px 20px">
-      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px;padding-right:36px">Privacy &amp; <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Acknowledgements</span></div>
-      <div class="privacy-popup-body">
-        <h3>What we collect</h3>
-        <p>Your email address, display name, username, and the flights you log including routes, airlines, dates, and any photos you choose to add.</p>
-        <h3>Who has access</h3>
-        <ul>
+<!-- PRIVACY POLICY, TERMS, PRIVACY & ACKNOWLEDGEMENTS: full pages like Help -->
+<div class="screen" id="screenAcknowledgements">
+  <div class="screen-header fd-subhead">
+    <button onclick="closeInfoPage()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back
+    </button>
+    <div class="screen-title">Acknowledgements</div>
+    <div style="width:48px"></div>
+  </div>
+  <div class="fd-settings fd-help">
+    <p class="fd-help-intro">How your data is handled, and the open source projects FlightDeck is built on.</p>
+    <div class="fd-set-h">What we collect</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Your email address, display name, username, and the flights you log including routes, airlines, dates, and any photos you choose to add.</p></div></div></div>
+    <div class="fd-set-h">Who has access</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><ul class="fd-doc-list">
           <li>You — full access to your own data</li>
           <li>Your approved followers — can see flights and photos you mark public</li>
           <li>FlightDeck — for app functionality only, never for advertising</li>
           <li>Supabase — our database provider</li>
           <li>No one else</li>
-        </ul>
-        <h3>Your rights</h3>
-        <p>You can delete your account and all associated data at any time from Settings. Photos can be removed individually from each flight.</p>
-        <h3>Photos</h3>
-        <p>Photos you upload are stored on Supabase Storage. Public flight photos are visible to your approved followers. Private flight photos are visible to you only.</p>
-        <h3>Content policy</h3>
-        <p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p>
-        <h3>Open source attribution</h3>
-        <p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p>
-      </div>
-      <button class="btn btn-ghost" onclick="closePrivacyPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
-    </div>
+        </ul></div></div></div>
+    <div class="fd-set-h">Your rights</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>You can delete your account and all associated data at any time from Settings. Photos can be removed individually from each flight.</p></div></div></div>
+    <div class="fd-set-h">Photos</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Photos you upload are stored on Supabase Storage. Public flight photos are visible to your approved followers. Private flight photos are visible to you only.</p></div></div></div>
+    <div class="fd-set-h">Content policy</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p></div></div></div>
+    <div class="fd-set-h">Open source attribution</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p></div></div></div>
   </div>
 </div>
 
-<!-- PRIVACY POLICY POPUP -->
-<div id="privacyPolicyOverlay" onclick="if(event.target===this)closePrivacyPolicyPopup()"
-  style="display:none;position:fixed;inset:0;z-index:8000;background:rgba(30,15,40,0.55);
-  backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
-  <div id="privacyPolicyModal" style="width:100%;max-width:560px;background:rgba(255,255,255,0.92);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);
-    position:relative;max-height:75vh;overflow-y:auto;transform:scale(0.95);opacity:0;
-    transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px rgba(0,212,170,0.12)">
-    <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>
-    <button onclick="closePrivacyPolicyPopup()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-sep);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1">×</button>
-    <div style="padding:24px 24px 20px">
-      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Privacy <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Policy</span></div>
-      <div class="privacy-popup-body">
-        <h3>Last updated</h3>
-        <p>March 2025</p>
-        <h3>What we collect</h3>
-        <p>When you create an account we collect your email address, display name, and username. When you log flights we collect route information (departure/arrival airports), airline, date, seat class, duration, and any notes or photos you choose to add.</p>
-        <h3>How we use your data</h3>
-        <p>Your data is used solely to provide FlightDeck's features — your logbook, statistics, map, and social feed. We do not sell, rent, or share your personal data with third parties for advertising or any commercial purpose.</p>
-        <h3>Who can see your data</h3>
-        <ul>
+<div class="screen" id="screenPrivacyPolicy">
+  <div class="screen-header fd-subhead">
+    <button onclick="closeInfoPage()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back
+    </button>
+    <div class="screen-title">Privacy policy</div>
+    <div style="width:48px"></div>
+  </div>
+  <div class="fd-settings fd-help">
+    <p class="fd-help-intro">How FlightDeck collects, uses and protects your information.<br><span class="fd-doc-date">Last updated March 2025</span></p>
+    <div class="fd-set-h">What we collect</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>When you create an account we collect your email address, display name, and username. When you log flights we collect route information (departure/arrival airports), airline, date, seat class, duration, and any notes or photos you choose to add.</p></div></div></div>
+    <div class="fd-set-h">How we use your data</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Your data is used solely to provide FlightDeck's features — your logbook, statistics, map, and social feed. We do not sell, rent, or share your personal data with third parties for advertising or any commercial purpose.</p></div></div></div>
+    <div class="fd-set-h">Who can see your data</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><ul class="fd-doc-list">
           <li>You — full access to all your own data at all times</li>
           <li>Your approved followers — can see flights and photos you mark as public</li>
           <li>Supabase — our database and storage provider (data is stored on their servers)</li>
           <li>No advertisers, data brokers, or other third parties</li>
-        </ul>
-        <h3>Data storage</h3>
-        <p>All data is stored on Supabase infrastructure. Photos are stored in Supabase Storage. We take reasonable measures to protect your data but cannot guarantee absolute security.</p>
-        <h3>Your rights</h3>
-        <ul>
+        </ul></div></div></div>
+    <div class="fd-set-h">Data storage</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>All data is stored on Supabase infrastructure. Photos are stored in Supabase Storage. We take reasonable measures to protect your data but cannot guarantee absolute security.</p></div></div></div>
+    <div class="fd-set-h">Your rights</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><ul class="fd-doc-list">
           <li>Access — view all your logged data within the app at any time</li>
           <li>Deletion — delete your account and all associated data from Settings at any time</li>
           <li>Photo removal — remove individual photos from any flight at any time</li>
-        </ul>
-        <h3>Account deletion</h3>
-        <p>You can delete your account from the Settings screen. All flights, photos, followers, and profile data are permanently removed within 24 hours of deletion.</p>
-        <h3>Contact</h3>
-        <p>For privacy questions or data requests, contact us through the app's feedback option in Settings.</p>
-      </div>
-      <button class="btn btn-ghost" onclick="closePrivacyPolicyPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
-    </div>
+        </ul></div></div></div>
+    <div class="fd-set-h">Account deletion</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>You can delete your account from the Settings screen. All flights, photos, followers, and profile data are permanently removed within 24 hours of deletion.</p></div></div></div>
+    <div class="fd-set-h">Contact</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>For privacy questions or data requests, contact us through the app's feedback option in Settings.</p></div></div></div>
   </div>
 </div>
 
-<!-- TERMS OF SERVICE POPUP -->
-<div id="termsOverlay" onclick="if(event.target===this)closeTermsPopup()"
-  style="display:none;position:fixed;inset:0;z-index:8000;background:rgba(30,15,40,0.55);
-  backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
-  <div id="termsModal" style="width:100%;max-width:560px;background:rgba(255,255,255,0.92);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);
-    position:relative;max-height:75vh;overflow-y:auto;transform:scale(0.95);opacity:0;
-    transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px rgba(0,212,170,0.12)">
-    <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>
-    <button onclick="closeTermsPopup()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-sep);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1">×</button>
-    <div style="padding:24px 24px 20px">
-      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:16px">Terms of <span style="background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Service</span></div>
-      <div class="privacy-popup-body">
-        <h3>Last updated</h3>
-        <p>March 2025</p>
-        <h3>Acceptance</h3>
-        <p>By creating an account and using FlightDeck you agree to these terms. If you do not agree, do not use the app.</p>
-        <h3>Your account</h3>
-        <p>You are responsible for maintaining the security of your account credentials. You must provide accurate information when registering. One account per person.</p>
-        <h3>Acceptable use</h3>
-        <p>FlightDeck is a personal aviation logbook. You agree not to:</p>
-        <ul>
+<div class="screen" id="screenTerms">
+  <div class="screen-header fd-subhead">
+    <button onclick="closeInfoPage()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back
+    </button>
+    <div class="screen-title">Terms of service</div>
+    <div style="width:48px"></div>
+  </div>
+  <div class="fd-settings fd-help">
+    <p class="fd-help-intro">The rules for using FlightDeck.<br><span class="fd-doc-date">Last updated March 2025</span></p>
+    <div class="fd-set-h">Acceptance</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>By creating an account and using FlightDeck you agree to these terms. If you do not agree, do not use the app.</p></div></div></div>
+    <div class="fd-set-h">Your account</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>You are responsible for maintaining the security of your account credentials. You must provide accurate information when registering. One account per person.</p></div></div></div>
+    <div class="fd-set-h">Acceptable use</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck is a personal aviation logbook. You agree not to:</p>
+        <ul class="fd-doc-list">
           <li>Post content that is offensive, harassing, or inappropriate</li>
           <li>Impersonate other users or real-world individuals</li>
           <li>Use the app for any commercial purpose without permission</li>
           <li>Attempt to access other users' private data</li>
           <li>Abuse, scrape, or disrupt the service</li>
-        </ul>
-        <h3>Content you post</h3>
-        <p>You retain ownership of the photos and notes you post. By posting, you grant FlightDeck a limited license to store and display that content to your approved followers as part of the service. You can remove your content at any time.</p>
-        <h3>Content moderation</h3>
-        <p>FlightDeck may remove content that violates these terms. Repeated violations result in account strikes. Three strikes results in permanent suspension.</p>
-        <h3>Service availability</h3>
-        <p>FlightDeck is provided as-is. We make no guarantees of uptime or data retention. Always keep your own records of important information.</p>
-        <h3>Changes to terms</h3>
-        <p>We may update these terms. Continued use of the app after changes constitutes acceptance of the updated terms.</p>
-        <h3>Governing law</h3>
-        <p>These terms are governed by applicable law. Any disputes will be resolved in good faith.</p>
-      </div>
-      <button class="btn btn-ghost" onclick="closeTermsPopup()" style="width:100%;margin-top:18px;justify-content:center">Close</button>
-    </div>
+        </ul></div></div></div>
+    <div class="fd-set-h">Content you post</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>You retain ownership of the photos and notes you post. By posting, you grant FlightDeck a limited license to store and display that content to your approved followers as part of the service. You can remove your content at any time.</p></div></div></div>
+    <div class="fd-set-h">Content moderation</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck may remove content that violates these terms. Repeated violations result in account strikes. Three strikes results in permanent suspension.</p></div></div></div>
+    <div class="fd-set-h">Service availability</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck is provided as-is. We make no guarantees of uptime or data retention. Always keep your own records of important information.</p></div></div></div>
+    <div class="fd-set-h">Changes to terms</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>We may update these terms. Continued use of the app after changes constitutes acceptance of the updated terms.</p></div></div></div>
+    <div class="fd-set-h">Governing law</div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>These terms are governed by applicable law. Any disputes will be resolved in good faith.</p></div></div></div>
   </div>
 </div>
 
