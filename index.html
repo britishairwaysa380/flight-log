@@ -1180,6 +1180,8 @@ body.fd .bnav-badge{background:var(--fd-accent)!important;font-family:'Inter',sa
 body.fd .bottom-nav,body.fd.dark-mode .bottom-nav{background:var(--fd-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 body.fd .bnav-btn svg,body.fd .bnav-btn.active svg{filter:none!important}
 body.fd .bnav-btn{-webkit-tap-highlight-color:transparent}
+/* Closed bottom sheets sit just below the screen; their upward shadow was bleeding over the tabs as a grey haze */
+body .bottom-sheet:not(.open),body.fd.fd :is(.bottom-sheet,#commentsSheet,#bottomSheet,#followListSheet):not(.open){box-shadow:none!important}
 
 /* buttons */
 body.fd .btn{font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border-radius:12px!important}
