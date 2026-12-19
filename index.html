@@ -43,23 +43,10 @@
   // The web app manifest is a real file (manifest.webmanifest) so installed copies can pick up changes
 })();
 
-// ── Service Worker for offline support ────────────────────────────
+// ── Service worker (sw.js): needed for Chrome to install FlightDeck as a real app ──
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
-    var swCode=`
-const CACHE='flightdeck-v1';
-const ASSETS=['/', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('fetch',e=>{
-  if(e.request.url.includes('supabase')||e.request.url.includes('aviationstack')||e.request.url.includes('workers.dev')){
-    return e.respondWith(fetch(e.request));
-  }
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
-});
-    `;
-    var swBlob=new Blob([swCode],{type:'application/javascript'});
-    var swUrl=URL.createObjectURL(swBlob);
-    navigator.serviceWorker.register(swUrl).catch(function(){});
+    navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('sw',e);});
   });
 }
 </script>
@@ -1189,6 +1176,10 @@ body.fd .bnav-btn{font-family:'Inter',sans-serif!important;font-size:10px!import
 body.fd .bnav-btn.active{color:var(--fd-accent-text)!important;font-weight:600}
 body.fd.dark-mode .bnav-btn.active{color:var(--fd-accent)!important}
 body.fd .bnav-badge{background:var(--fd-accent)!important;font-family:'Inter',sans-serif!important}
+/* Bottom tabs: solid, no blur or glow (removes the haze seen on Android) */
+body.fd .bottom-nav,body.fd.dark-mode .bottom-nav{background:var(--fd-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+body.fd .bnav-btn svg,body.fd .bnav-btn.active svg{filter:none!important}
+body.fd .bnav-btn{-webkit-tap-highlight-color:transparent}
 
 /* buttons */
 body.fd .btn{font-family:'Inter',sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border-radius:12px!important}
