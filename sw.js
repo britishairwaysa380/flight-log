@@ -1,7 +1,7 @@
 // FlightDeck service worker: makes the site installable as an app and keeps a
 // copy of the page for offline launches. Always tries the network first, so
 // updates show up right away; nothing from Supabase or other APIs is cached.
-const CACHE = 'flightdeck-v2';
+const CACHE = 'flightdeck-v3';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
