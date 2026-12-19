@@ -1800,6 +1800,13 @@ button.fd-fr-row:active{background:var(--fd-fill-2)}
 /* iPhone browsers (Chrome, Safari tabs) blur whatever sits right under their top bar: give the top of each page more room there */
 body.fd.fd-ios-browser .screen-header{padding-top:calc(max(14px,env(safe-area-inset-top)) + 20px)!important}
 body.fd.fd-ios-browser .site-header{padding-top:calc(max(16px,env(safe-area-inset-top)) + 20px)!important}
+/* QA pass Dec 2026 */
+body.fd .btn-danger,body.fd.dark-mode .btn-danger{background:#e5484d!important;color:#fff!important;border:none!important}
+body.fd #deleteAccountBtn{background:#e5484d!important}
+body.fd .pw-error{color:#e5484d!important;font:500 13px/1.35 'Inter',sans-serif!important;letter-spacing:0!important;text-align:center}
+body.fd .sync-status{z-index:140!important}
+body.fd .sync-status.connected{display:none!important}
+body.fd #screenConnections .fd-conn-search{width:auto}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -2041,7 +2048,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div style="display:flex;align-items:center;gap:8px">
       <button onclick="showEditProfile()" id="editProfileBtn" style="font-family:var(--font-mono);font-size:0.58rem;color:var(--ink-mid);background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">Edit</button>
       <button id="followReqBtn" onclick="showFollowRequests()" style="display:none;position:relative;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;transition:all 0.15s" title="Follow Requests"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span id="followReqBadge" style="display:none;position:absolute;top:-3px;right:-3px;background:var(--coral);color:#fff;font-family:var(--font-mono);font-size:0.42rem;border-radius:var(--r-pill);padding:1px 4px;min-width:14px;text-align:center;line-height:1.4">0</span></button>
-      <button onclick="openSettings()" title="Settings" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.15s" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+      <button id="profileSettingsBtn" onclick="openSettings()" title="Settings" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);color:var(--ink-mid);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.15s" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     </div>
   </div>
   <div id="profileContent"></div>
@@ -2505,10 +2512,10 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       <div id="modalScreen1">
         <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);margin-bottom:20px;line-height:1.6">Enter your flight details to auto-fill airline and distance.</p>
         <div class="form-grid">
-          <div class="field"><label>Flight Number *</label><input type="text" id="f-fn-lookup" placeholder="e.g. UA1234" style="text-transform:uppercase"></div>
-          <div class="field"><label>Date *</label><input type="date" id="f-date-lookup"></div>
-          <div class="field"><label>Departing *</label><input type="text" id="f-dep-lookup" placeholder="e.g. ORD" maxlength="4" style="text-transform:uppercase"></div>
-          <div class="field"><label>Arriving *</label><input type="text" id="f-arr-lookup" placeholder="e.g. LAX" maxlength="4" style="text-transform:uppercase"></div>
+          <div class="field"><label>Flight number</label><input type="text" id="f-fn-lookup" placeholder="e.g. UA1234" style="text-transform:uppercase"></div>
+          <div class="field"><label>Date</label><input type="date" id="f-date-lookup"></div>
+          <div class="field"><label>Departing</label><input type="text" id="f-dep-lookup" placeholder="e.g. ORD" maxlength="4" style="text-transform:uppercase"></div>
+          <div class="field"><label>Arriving</label><input type="text" id="f-arr-lookup" placeholder="e.g. LAX" maxlength="4" style="text-transform:uppercase"></div>
         </div>
         <div id="lookupError" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--red);margin-top:12px;min-height:16px"></div>
         <div style="display:flex;gap:10px;margin-top:20px">
@@ -2525,7 +2532,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         <div id="lookupSuccessBanner" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:5px;padding:10px 14px;margin-bottom:16px;font-family:var(--font-mono);font-size:0.65rem;color:var(--green);letter-spacing:0.08em">✓ FLIGHT DATA FOUND — REVIEW AND SAVE</div>
         <div class="form-grid">
           <div class="field"><label>Flight Number</label><input type="text" id="f-fn" placeholder="e.g. UA1234"></div>
-          <div class="field"><label>Date *</label><input type="text" id="f-date" placeholder="Mar 15, 2026"></div>
+          <div class="field"><label>Date</label><input type="text" id="f-date" placeholder="Mar 15, 2026"></div>
           <div class="field" style="position:relative"><label>Departing</label><input type="text" id="f-dep" placeholder="e.g. SFO" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="f-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
           <div class="field" style="position:relative"><label>Arriving</label><input type="text" id="f-arr" placeholder="e.g. ORD" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="f-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
           <div class="field"><label>Airline</label>
@@ -2603,10 +2610,10 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div id="sheetScreen1">
       <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim);margin-bottom:20px;line-height:1.6">Enter your flight details to auto-fill airline and distance.</p>
       <div class="form-grid">
-        <div class="field"><label>Flight Number *</label><input type="text" id="sf-fn-lookup" placeholder="e.g. UA1234" style="text-transform:uppercase"></div>
-        <div class="field"><label>Date *</label><input type="date" id="sf-date-lookup"></div>
-        <div class="field"><label>Departing *</label><input type="text" id="sf-dep-lookup" placeholder="e.g. ORD" maxlength="4" style="text-transform:uppercase"></div>
-        <div class="field"><label>Arriving *</label><input type="text" id="sf-arr-lookup" placeholder="e.g. LAX" maxlength="4" style="text-transform:uppercase"></div>
+        <div class="field"><label>Flight number</label><input type="text" id="sf-fn-lookup" placeholder="e.g. UA1234" style="text-transform:uppercase"></div>
+        <div class="field"><label>Date</label><input type="date" id="sf-date-lookup"></div>
+        <div class="field"><label>Departing</label><input type="text" id="sf-dep-lookup" placeholder="e.g. ORD" maxlength="4" style="text-transform:uppercase"></div>
+        <div class="field"><label>Arriving</label><input type="text" id="sf-arr-lookup" placeholder="e.g. LAX" maxlength="4" style="text-transform:uppercase"></div>
       </div>
       <div id="sLookupError" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--red);margin-top:12px;min-height:16px"></div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
@@ -2623,7 +2630,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       <div id="sLookupSuccessBanner" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:5px;padding:10px 14px;margin-bottom:16px;font-family:var(--font-mono);font-size:0.65rem;color:var(--green);letter-spacing:0.08em">✓ FLIGHT DATA FOUND — REVIEW AND SAVE</div>
       <div class="form-grid">
         <div class="field"><label>Flight Number</label><input type="text" id="sf-fn" placeholder="e.g. UA1234"></div>
-        <div class="field"><label>Date *</label><input type="text" id="sf-date" placeholder="Mar 15, 2026"></div>
+        <div class="field"><label>Date</label><input type="text" id="sf-date" placeholder="Mar 15, 2026"></div>
         <div class="field" style="position:relative"><label>Departing</label><input type="text" id="sf-dep" placeholder="e.g. SFO" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="sf-dep-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
         <div class="field" style="position:relative"><label>Arriving</label><input type="text" id="sf-arr" placeholder="e.g. ORD" autocomplete="off" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"><div id="sf-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div></div>
         <div class="field"><label>Airline</label>
@@ -3021,7 +3028,7 @@ function renderProfileMap(flights){
     var ap=AIRPORTS[code];if(!ap)return;
     var c=cnt[code]||0,r=Math.max(2,Math.min(6,2+c*0.35));
     var mk=L.circleMarker([ap.lat,ap.lon],{radius:r,fillColor:getThemeColor('--coral')||'#ff6b6b',fillOpacity:0.95,color:document.body.classList.contains('dark-mode')?'#1b1920':'#fff',weight:1.5}).addTo(profileMapInstance);
-    mk.bindPopup('<div class="ap-name">'+ap.name+'</div><div class="ap-code">'+code+'</div>',{className:'airport-popup',maxWidth:200});
+    mk.bindPopup('<div class="ap-name">'+escHtmlFD(ap.name)+'</div><div class="ap-code">'+code+'</div>',{className:'airport-popup',maxWidth:200});
     profileMapLayers.push(mk);
   });
   setTimeout(function(){if(profileMapInstance)profileMapInstance.invalidateSize();},80);
@@ -3042,8 +3049,8 @@ function renderAll(){
 function renderHeaderStats(data){
   var h=data.reduce(function(a,f){return a+f.h;},0),km=data.reduce(function(a,f){return a+f.km;},0);
   var aps=new Set(data.map(function(f){return f.dep;}).concat(data.map(function(f){return f.arr;}))).size;
-  var als=new Set(data.map(function(f){return f.airline;})).size;
-  document.getElementById('headerStats').innerHTML='<div class="hstat"><div class="hstat-val">'+data.length+'</div><div class="hstat-lbl">Flights</div></div><div class="hstat"><div class="hstat-val">'+Math.round(h)+'h</div><div class="hstat-lbl">In the Air</div></div><div class="hstat"><div class="hstat-val">'+Math.round(km*0.621371/1000)+'k</div><div class="hstat-lbl">Miles</div></div><div class="hstat"><div class="hstat-val">'+aps+'</div><div class="hstat-lbl">Airports</div></div><div class="hstat"><div class="hstat-val">'+als+'</div><div class="hstat-lbl">Airlines</div></div>';
+  var als=new Set(data.map(function(f){return f.airline;}).filter(function(a){return a&&a!=='Unknown';})).size;
+  document.getElementById('headerStats').innerHTML='<div class="hstat"><div class="hstat-val">'+data.length+'</div><div class="hstat-lbl">Flights</div></div><div class="hstat"><div class="hstat-val">'+Math.round(h)+'h</div><div class="hstat-lbl">In the Air</div></div><div class="hstat"><div class="hstat-val">'+fdCompact(km*0.621371)+'</div><div class="hstat-lbl">Miles</div></div><div class="hstat"><div class="hstat-val">'+aps+'</div><div class="hstat-lbl">Airports</div></div><div class="hstat"><div class="hstat-val">'+als+'</div><div class="hstat-lbl">Airlines</div></div>';
 }
 
 function renderStats(data){fdRenderDash(data);}
@@ -3097,7 +3104,7 @@ function renderTable(data){
   fdRenderFlightList(data);
   if(!data.length){body.innerHTML='';noR.style.display='block';return;}
   noR.style.display='none';
-  body.innerHTML=data.map(function(f,i){return '<tr data-id="'+f.id+'" onclick="openFlightDetail(\''+f.id+'\')" style="cursor:pointer"><td class="td-num">'+f.n+'</td><td class="td-date">'+f.date+'</td><td><div class="route-cell"><strong>'+f.dep+'</strong><span class="route-arrow">&rarr;</span><strong>'+f.arr+'</strong></div></td><td>'+f.airline+'</td><td class="fn-cell col-fn">'+f.fn+'</td><td class="ac-cell">'+f.ac+'</td><td class="ac-cell col-mfr" style="font-size:0.78rem">'+f.mfr+'</td><td class="km-cell">'+Math.round(f.km*0.621371).toLocaleString()+' mi</td><td class="h-cell">'+fmtH(f.h)+'</td>'+(guestMode?'':'<td style="white-space:nowrap"><button class="btn-edit" data-id="'+f.id+'" title="Edit" onclick="event.stopPropagation();openEditFlight(\''+f.id+'\')">✏️</button></td>')+'</tr>';}).join('');
+  body.innerHTML=data.map(function(f,i){return '<tr data-id="'+f.id+'" onclick="openFlightDetail(\''+f.id+'\')" style="cursor:pointer"><td class="td-num">'+f.n+'</td><td class="td-date">'+escHtmlFD(f.date)+'</td><td><div class="route-cell"><strong>'+escHtmlFD(f.dep)+'</strong><span class="route-arrow">&rarr;</span><strong>'+escHtmlFD(f.arr)+'</strong></div></td><td>'+escHtmlFD(f.airline)+'</td><td class="fn-cell col-fn">'+escHtmlFD(f.fn)+'</td><td class="ac-cell">'+escHtmlFD(f.ac)+'</td><td class="ac-cell col-mfr" style="font-size:0.78rem">'+escHtmlFD(f.mfr)+'</td><td class="km-cell">'+Math.round(f.km*0.621371).toLocaleString()+' mi</td><td class="h-cell">'+fmtH(f.h)+'</td>'+(guestMode?'':'<td style="white-space:nowrap"><button class="btn-edit" data-id="'+f.id+'" title="Edit" onclick="event.stopPropagation();openEditFlight(\''+f.id+'\')">✏️</button></td>')+'</tr>';}).join('');
   document.querySelectorAll('.btn-edit').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();openEditFlight(this.dataset.id);});});
 }
 
@@ -3489,6 +3496,7 @@ function resetAddFlightScreen(){
   document.getElementById('af-h-hrs').value='';
   document.getElementById('af-h-min').value='';
   document.getElementById('af-km').value='';
+  document.getElementById('af-km').dataset.route='';
   document.getElementById('af-acs').value='';
   document.getElementById('af-ac').value='';
   document.getElementById('af-mfr').value='';
@@ -3558,10 +3566,18 @@ function showAddFlightStep2(){
   // Trigger distance + airline lookup now that dep/arr are set
   var dep=document.getElementById('af-dep').value.trim().toUpperCase();
   var arr=document.getElementById('af-arr').value.trim().toUpperCase();
+  // Route changed since the last Continue (Back, edit From/To): drop the old distance and estimated time
+  var _kmEl=document.getElementById('af-km'),_rk=dep+'-'+arr;
+  if(_kmEl.dataset.route&&_kmEl.dataset.route!==_rk){
+    _kmEl.value='';
+    ['af-h-hrs','af-h-min'].forEach(function(id){var e=document.getElementById(id);if(e.dataset.est==='1')e.value='';});
+  }
+  _kmEl.dataset.route=_rk;
   if(dep.length===3&&arr.length===3&&!document.getElementById('af-km').value){
     var staticDist=calcDistanceFromAirports(dep,arr);
     if(staticDist){
       document.getElementById('af-km').value=staticDist;
+      afFillEstimatedTime(staticDist);
       distUnit['af']='mi';
       var lbl=document.getElementById('af-dist-lbl');
       var tog=document.getElementById('af-dist-toggle');
@@ -3571,6 +3587,7 @@ function showAddFlightStep2(){
     fetch(WORKER_URL+'?dep='+dep+'&arr='+arr).then(function(r){return r.json();}).then(function(data){
       if(data.distanceMi){
         document.getElementById('af-km').value=data.distanceMi;
+        afFillEstimatedTime(data.distanceMi);
         distUnit['af']='mi';
         var lbl2=document.getElementById('af-dist-lbl');
         var tog2=document.getElementById('af-dist-toggle');
@@ -3613,7 +3630,7 @@ async function lookupFlightSimple(fnInputId,dateInputId,prefix,errorId,successBa
       if(airlineRes.data) airlineName=airlineRes.data.name;
     }
     document.getElementById(prefix+'date').value=formatDateForDisplay(date);
-    if(fn) document.getElementById(prefix+'fn').value=fn;
+    if(fn||prefix==='af-') document.getElementById(prefix+'fn').value=fn;
     if(airlineName) document.getElementById(prefix+'airline').value=airlineName;
     var _sb=document.getElementById(successBannerId);if(_sb&&fn)_sb.style.display='block';
     onSuccess();
@@ -3762,6 +3779,8 @@ function buildFlightObj(prefix){
   var h=Math.round((hrs+(mins/60))*1000)/1000;
   var km_mi=getDistanceMiles(prefix.replace('-',''));
   var km=km_mi?Math.round(km_mi/0.621371):0;
+  var _eid=prefix==='sf-'?editingSheetFlightId:prefix==='f-'?editingFlightId:null;
+  if(_eid&&km_mi&&typeof flightData!=='undefined'){var _of=flightData.find(function(x){return String(x.id)===String(_eid);});if(_of&&_of.km&&Math.round(_of.km*0.621371)===Math.round(km_mi))km=_of.km;}
   var alEl=document.getElementById(prefix+'airline');
   var alV=(alEl&&alEl.value.trim())||'Unknown';
   var mfrS=document.getElementById(prefix+'mfr').value;
@@ -4166,11 +4185,11 @@ async function showMentionDropdown(query,inputEl){
   }
   if(!results.length){hideMentionDropdown();return;}
   dd.innerHTML=results.map(function(u){
-    return '<div class="mention-row" onmousedown="insertMention(\''+u.username+'\')">'+
+    return '<div class="mention-row" onmousedown="insertMention(\''+fdEscJs(u.username)+'\')">'+
       renderAvatar(u,28,'')+
       '<div>'+
-        '<div style="font-family:var(--font-display);font-size:0.82rem;font-weight:600;color:var(--ink)">'+(u.display_name||u.username)+'</div>'+
-        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+u.username+'</div>'+
+        '<div style="font-family:var(--font-display);font-size:0.82rem;font-weight:600;color:var(--ink)">'+escHtmlFD((u.display_name||u.username))+'</div>'+
+        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+escHtmlFD(u.username)+'</div>'+
       '</div>'+
     '</div>';
   }).join('');
@@ -4533,7 +4552,7 @@ function renderFullMap(){
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
           '<div>'+
             '<div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--ink)">'+code+'</div>'+
-            '<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">'+ap.name+'</div>'+
+            '<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">'+escHtmlFD(ap.name)+'</div>'+
           '</div>'+
           '<button onclick="document.getElementById(\'mapAirportCard\').style.display=\'none\'" style="background:none;border:none;font-size:1.2rem;color:var(--ink-light);cursor:pointer">×</button>'+
         '</div>'+
@@ -4647,7 +4666,11 @@ document.getElementById('exportBtn').addEventListener('click',function(){
 });
 
 // ── INIT: Load from Supabase ──────────────────────────────────────────
+function fdHoistOverlays(){
+  ['modalOverlay','sheetOverlay','bottomSheet','confirmOverlay'].forEach(function(id){var el=document.getElementById(id);if(el&&el.parentElement!==document.body)document.body.appendChild(el);});
+}
 async function init(){
+  fdHoistOverlays();
   setLoading(20,'Connecting to database...');
   setSyncStatus('syncing','CONNECTING');
   try{
@@ -4935,10 +4958,12 @@ function drawRouteCard(dep,arr,h,km){
 function renderAvatar(profile,size,extraStyle){
   size=size||38;
   if(profile&&profile.avatar_url){
-    return '<img src="'+profile.avatar_url+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.8);flex-shrink:0;'+(extraStyle||'')+'">';
+    return '<img src="'+escHtmlFD(profile.avatar_url)+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.8);flex-shrink:0;'+(extraStyle||'')+'">';
   }
   var initial=((profile&&(profile.display_name||profile.username))||'U').charAt(0).toUpperCase();
   var color=(profile&&profile.avatar_color)||'var(--coral)';
+  color=fdColor(color,'var(--coral)');
+  initial=escHtmlFD(initial);
   return '<div class="feed-avatar" style="background:'+color+';width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.5)+'px;'+(extraStyle||'')+'">'+initial+'</div>';
 }
 
@@ -5035,7 +5060,7 @@ async function loadFeed(){
     var profile=profileMap[f.user_id]||{};
     var name=profile.display_name||'Unknown';
     var username=profile.username||'user';
-    var color=profile.avatar_color||'#ff6b6b';
+    var color=fdColor(profile.avatar_color,'#ff6b6b');
     var initial=name.charAt(0).toUpperCase();
     var liked=likedSet.has(f.id);
     var likeCount=likeCounts[f.id]||0;
@@ -5057,7 +5082,7 @@ async function loadFeed(){
                '<span>'+p+'</span>';
       }).join('');
       aircraftRow='<div class="feed-aircraft-row">'+
-        (f.airline?'<div class="feed-airline-name">'+f.airline+'</div>':'')+
+        (f.airline?'<div class="feed-airline-name">'+escHtmlFD(f.airline)+'</div>':'')+
         (detailHtml?'<div class="feed-flight-details">'+detailHtml+'</div>':'')+
       '</div>';
     }
@@ -5070,8 +5095,8 @@ async function loadFeed(){
     var cardHeader='<div class="feed-card-header">'+
       '<span style="cursor:pointer" onclick="loadProfile(\''+profile.id+'\')" class="avatar-link">'+renderAvatar(profile,38,'')+'</span>'+
       '<div class="feed-user-info">'+
-        '<div class="feed-display-name" onclick="loadProfile(\''+profile.id+'\')" style="cursor:pointer">'+name+'</div>'+
-        '<div class="feed-username">@'+username+(isOwn?' · <span style="color:var(--coral)">You</span>':'')+'</div>'+
+        '<div class="feed-display-name" onclick="loadProfile(\''+profile.id+'\')" style="cursor:pointer">'+escHtmlFD(name)+'</div>'+
+        '<div class="feed-username">@'+escHtmlFD(username)+(isOwn?' · <span style="color:var(--coral)">You</span>':'')+'</div>'+
         companionsLine(companions.withMap[f.id],profileMap,f.user_id)+
       '</div>'+
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+
@@ -5103,11 +5128,11 @@ async function loadFeed(){
       if(durStr) detailParts2.push(durStr);
       if(distStr) detailParts2.push(distStr);
       compactAircraftRow='<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-light);margin-top:6px">'+
-        (f.airline?'<div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--coral);margin-bottom:2px">'+f.airline+'</div>':'')+
+        (f.airline?'<div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--coral);margin-bottom:2px">'+escHtmlFD(f.airline)+'</div>':'')+
         detailParts2.join(' · ')+
       '</div>';
       cardInner=
-        (f.share_note?'<div class="feed-share-note-caption">'+f.share_note+'</div>':'')+
+        (f.share_note?'<div class="feed-share-note-caption">'+escHtmlFD(f.share_note)+'</div>':'')+
         '<img class="feed-card-img" data-src="'+f.image_url+'" src="" alt="Flight photo" loading="lazy" onclick="openFlightPhotoDetail(\''+f.image_url+'\')">'+
         drawRouteCard(f.dep,f.arr,f.h,f.km).replace('class="feed-route-card"','class="feed-route-card feed-route-card--compact"')+
         compactAircraftRow+
@@ -5115,7 +5140,7 @@ async function loadFeed(){
     } else {
       // Standard card
       cardInner=
-        (f.share_note?'<div class="feed-share-note">'+f.share_note+'</div>':'')+
+        (f.share_note?'<div class="feed-share-note">'+escHtmlFD(f.share_note)+'</div>':'')+
         drawRouteCard(f.dep,f.arr,f.h,f.km)+
         aircraftRow+
         actionsRow;
@@ -5256,9 +5281,9 @@ async function openComments(flightId){
         '<div style="display:flex;gap:10px;align-items:flex-start">'+
         '<span style="cursor:pointer;flex-shrink:0" onclick="closeComments();loadProfile(\''+c.user_id+'\')">'+renderAvatar(p,28,'')+'</span>'+
         '<div class="comment-bubble" style="flex:1">'+
-          '<div class="comment-name" style="cursor:pointer" onclick="closeComments();loadProfile(\''+c.user_id+'\')">@'+(p.username||'user')+'</div>'+
+          '<div class="comment-name" style="cursor:pointer" onclick="closeComments();loadProfile(\''+c.user_id+'\')">@'+escHtmlFD((p.username||'user'))+'</div>'+
           '<div class="comment-text">'+formatCommentText(c.content||'')+'</div>'+
-          '<button onclick="feedSetReply(\''+c.id+'\',\''+(p.username||'user')+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0;margin-top:2px">Reply</button>'+
+          '<button onclick="feedSetReply(\''+c.id+'\',\''+fdEscJs((p.username||'user'))+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0;margin-top:2px">Reply</button>'+
         '</div></div>'+
         (cReplies.length?
           '<div style="margin-left:38px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:4px">'+
@@ -5267,7 +5292,7 @@ async function openComments(flightId){
             return '<div style="display:flex;gap:8px;align-items:flex-start;padding:5px 0">'+
               '<span style="cursor:pointer;flex-shrink:0" onclick="closeComments();loadProfile(\''+r.user_id+'\')">'+renderAvatar(rp,22,'')+'</span>'+
               '<div style="flex:1;min-width:0">'+
-                '<span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);cursor:pointer" onclick="closeComments();loadProfile(\''+r.user_id+'\')">@'+(rp.username||'user')+'</span>'+
+                '<span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--coral);cursor:pointer" onclick="closeComments();loadProfile(\''+r.user_id+'\')">@'+escHtmlFD((rp.username||'user'))+'</span>'+
                 '<span style="font-size:0.8rem;color:var(--ink);margin-left:5px;line-height:1.4">'+formatCommentText(r.content||'')+'</span>'+
               '</div></div>';
           }).join('')+'</div>' : '')+
@@ -5381,8 +5406,8 @@ function renderUserList(users,container){
     return '<div class="user-list-item" onclick="loadProfile(\''+u.id+'\')">'+
       renderAvatar(u,42,'')+
       '<div class="user-list-info">'+
-        '<div class="user-list-name">'+(u.display_name||u.username)+'</div>'+
-        '<div class="user-list-handle">@'+(u.username||'user')+'</div>'+
+        '<div class="user-list-name">'+escHtmlFD((u.display_name||u.username))+'</div>'+
+        '<div class="user-list-handle">@'+escHtmlFD((u.username||'user'))+'</div>'+
       '</div>'+
       '<button class="'+btnClass+'" onclick="event.stopPropagation();toggleFollow(\''+u.id+'\',this)">'+btnText+'</button>'+
     '</div>';
@@ -5440,6 +5465,7 @@ async function loadProfile(userId){
   var backBtn=document.getElementById('profileBackBtn');
   if(backBtn) backBtn.style.display=isOwn?'none':'flex';
   document.getElementById('editProfileBtn').style.display=isOwn?'block':'none';
+  var _psb=document.getElementById('profileSettingsBtn');if(_psb)_psb.style.display=isOwn?'flex':'none';
   if(window._fdProfileShown!==userId||!document.getElementById('profileContent').children.length)document.getElementById('profileContent').innerHTML=planeLoaderHTML(true);
   window._fdProfileShown=userId;
 
@@ -5468,11 +5494,7 @@ async function loadProfile(userId){
   // Determine if viewed user follows current user back (for "Follow Back" button)
   var theyFollowMe=false;
   if(!isOwn&&currentUser){
-    var theyFollowRes=await sb.from('follows').select('id').eq('follower_id',userId).eq('followee_id',currentUser.id).eq('status','accepted');
-    // fallback: try following_id column name
-    if(theyFollowRes.error){
-      theyFollowRes=await sb.from('follows').select('id').eq('follower_id',userId).eq('following_id',currentUser.id).eq('status','accepted');
-    }
+    var theyFollowRes=await sb.from('follows').select('id').eq('follower_id',userId).eq('following_id',currentUser.id).eq('status','accepted');
     theyFollowMe=!!(theyFollowRes.data&&theyFollowRes.data.length>0);
   }
   // Own profile sees all recent flights, others see only public; cap at 5 most recent for cards
@@ -5485,11 +5507,11 @@ async function loadProfile(userId){
   var totalMiles=allFlights.reduce(function(a,f){return a+(f.km?Math.round(f.km*0.621371):0);},0);
   var totalFlights=allFlights.length;
 
-  var color=profile.avatar_color||'#ff6b6b';
+  var color=fdColor(profile.avatar_color,'#ff6b6b');
   var name=profile.display_name||profile.username||'User';
 
   document.getElementById('screenProfile').querySelector('.screen-title').innerHTML=
-    isOwn?'My <span>Profile</span>':'<span>'+name+'</span>';
+    isOwn?'My <span>Profile</span>':'<span>'+escHtmlFD(name)+'</span>';
 
   // Aviation identity fields
   var aviationFields='';
@@ -5501,20 +5523,20 @@ async function loadProfile(userId){
     '</div>';
   }
 
-  var milesStr=totalMiles>999?(Math.round(totalMiles/1000)+'k'):totalMiles;
+  var milesStr=fdCompact(totalMiles);
 
 
   document.getElementById('profileContent').innerHTML=
     '<div class="profile-header">'+
       '<div class="profile-avatar-ring">'+renderAvatar(profile,84,'')+'</div>'+
-      '<div class="profile-display-name">'+name+'</div>'+
-      '<div class="profile-username">@'+(profile.username||'user')+'</div>'+
-      (profile.bio?'<div class="profile-bio">'+profile.bio+'</div>':'')+
+      '<div class="profile-display-name">'+escHtmlFD(name)+'</div>'+
+      '<div class="profile-username">@'+escHtmlFD((profile.username||'user'))+'</div>'+
+      (profile.bio?'<div class="profile-bio">'+escHtmlFD(profile.bio)+'</div>':'')+
       aviationFields+
       '<div class="profile-stats-row">'+
         '<div class="profile-stat"><div class="profile-stat-val">'+totalFlights+'</div><div class="profile-stat-lbl">Flights</div></div>'+
         '<div class="profile-stat"><div class="profile-stat-val">'+milesStr+'</div><div class="profile-stat-lbl">Miles</div></div>'+
-        '<div class="profile-stat" onclick="showFollowList(\''+userId+'\',\'followers\')" style="cursor:pointer"><div class="profile-stat-val">'+followerCount+'</div><div class="profile-stat-lbl">Followers</div></div>'+
+        '<div class="profile-stat" onclick="showFollowList(\''+userId+'\',\'followers\')" style="cursor:pointer"><div class="profile-stat-val">'+followerCount+'</div><div class="profile-stat-lbl">'+(followerCount===1?'Follower':'Followers')+'</div></div>'+
         '<div class="profile-stat" onclick="showFollowList(\''+userId+'\',\'following\')" style="cursor:pointer"><div class="profile-stat-val">'+followingCount+'</div><div class="profile-stat-lbl">Following</div></div>'+
       '</div>'+
       (!isOwn?(function(){
@@ -5731,6 +5753,16 @@ function afRouteUpdate(){
   info.classList.add('af-ok');
   info.innerHTML='<span class="af-ok-dot" aria-hidden="true"></span><span><b>'+Number(mi).toLocaleString()+' mi</b> · about '+hh+'h '+String(mm).padStart(2,'0')+'m</span>';
 }
+// Fill the duration with the same estimate step 1 shows, unless the user typed one
+function afFillEstimatedTime(mi){
+  var hEl=document.getElementById('af-h-hrs'),mEl=document.getElementById('af-h-min');
+  if(!hEl||!mEl||!mi)return;
+  if(hEl.value&&hEl.dataset.est!=='1')return;
+  if(mEl.value&&mEl.dataset.est!=='1')return;
+  var h=mi/500+0.5,hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0;}
+  hEl.value=hh;mEl.value=mm;hEl.dataset.est='1';mEl.dataset.est='1';
+}
+['af-h-hrs','af-h-min'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){document.getElementById('af-h-hrs').dataset.est='';document.getElementById('af-h-min').dataset.est='';});});
 function afSwapRoute(){
   var d=document.getElementById('af-dep-search'),a=document.getElementById('af-arr-search');var t=d.value;d.value=a.value;a.value=t;afRouteUpdate();
 }
@@ -6237,6 +6269,10 @@ function renderTrends(all){
 }
 
 // ── FROSTED UI helpers ────────────────────────────────────────────────
+// Copy of a flight with every text field HTML-escaped, for functions that only build markup
+function fdEscFlight(f){if(!f)return f;var o={};for(var k in f){o[k]=typeof f[k]==='string'?escHtmlFD(f[k]):f[k];}return o;}
+function fdColor(c,fb){return /^#[0-9a-fA-F]{3,8}$/.test(String(c||''))?c:fb;}
+function fdEscJs(v){return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function escHtmlFD(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function profileSeg(which,btn){
   var bar=btn.parentNode;Array.prototype.forEach.call(bar.children,function(b){b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
@@ -6264,6 +6300,7 @@ function getAirportCity(iata){
 }
 
 function buildPhotoCell(flight){
+  flight=fdEscFlight(flight);
   return '<div class="profile-grid-cell" data-flight-id="'+flight.id+'" '+
     'onclick="openProfileFlightStory('+flight.id+')" '+
     'style="aspect-ratio:1/1;position:relative;overflow:hidden;cursor:pointer;background:var(--blush-dark)">'+
@@ -6284,6 +6321,7 @@ function buildPhotoCell(flight){
 }
 
 function buildRouteCell(flight){
+  flight=fdEscFlight(flight);
   return '<div class="profile-grid-cell" data-flight-id="'+flight.id+'" '+
     'onclick="openProfileFlightStory('+flight.id+')" '+
     'style="aspect-ratio:1/1;position:relative;overflow:hidden;cursor:pointer;'+
@@ -6361,6 +6399,7 @@ function initGridLazyLoad(){
 }
 
 function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
+  flight=fdEscFlight(flight);
   var flightId=flight.id;
   var hasPhoto=flight.has_image&&flight.image_url;
   var durationStr='';
@@ -6612,8 +6651,8 @@ async function openStoryOverlay(mode,flightId){
     if(content) content.innerHTML='<div style="padding:6px 0">'+(pRes.data||[]).map(function(p){
       return '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer" onclick="closeStoryOverlay();setTimeout(function(){loadProfile(\''+p.id+'\')},60)">'+
         renderAvatar(p,36,'')+
-        '<div><div style="font-family:var(--font-display);font-size:0.88rem;font-weight:600;color:var(--ink)">'+(p.display_name||p.username||'User')+'</div>'+
-        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+(p.username||'user')+'</div></div></div>';
+        '<div><div style="font-family:var(--font-display);font-size:0.88rem;font-weight:600;color:var(--ink)">'+escHtmlFD((p.display_name||p.username||'User'))+'</div>'+
+        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+escHtmlFD((p.username||'user'))+'</div></div></div>';
     }).join('')+'</div>';
   } else {
     await renderStoryComments(parseInt(flightId));
@@ -6645,9 +6684,9 @@ async function renderStoryComments(flightId){
       '<div style="display:flex;gap:8px;align-items:flex-start">'+
       renderAvatar(p,34,'flex-shrink:0')+
       '<div style="flex:1;min-width:0">'+
-      '<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--coral);cursor:pointer" onclick="closeStoryOverlay();loadProfile(\''+c.user_id+'\')">@'+(p.username||'user')+'</span>'+
+      '<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--coral);cursor:pointer" onclick="closeStoryOverlay();loadProfile(\''+c.user_id+'\')">@'+escHtmlFD((p.username||'user'))+'</span>'+
       '<span style="font-size:0.82rem;color:var(--ink);margin-left:6px;line-height:1.4">'+formatCommentText(c.content||'')+'</span>'+
-      '<div><button onclick="storySetReply(\''+c.id+'\',\''+(p.username||'user')+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0">Reply</button></div>'+
+      '<div><button onclick="storySetReply(\''+c.id+'\',\''+fdEscJs((p.username||'user'))+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0">Reply</button></div>'+
       '</div></div>'+
       (cReplies.length?'<div style="margin-left:34px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:2px">'+
       cReplies.map(function(r){
@@ -6655,7 +6694,7 @@ async function renderStoryComments(flightId){
         return '<div style="display:flex;gap:6px;align-items:flex-start;padding:5px 0">'+
           renderAvatar(rp,26,'flex-shrink:0')+
           '<div style="flex:1;min-width:0">'+
-          '<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--coral)">@'+(rp.username||'user')+'</span>'+
+          '<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--coral)">@'+escHtmlFD((rp.username||'user'))+'</span>'+
           '<span style="font-size:0.78rem;color:var(--ink);margin-left:5px;line-height:1.4">'+formatCommentText(r.content||'')+'</span>'+
           '</div></div>';
       }).join('')+'</div>':'')+'</div>';
@@ -6688,11 +6727,15 @@ async function submitStoryOverlayComment(flightId){
   input.value='';
   var obj={user_id:currentUser.id,flight_id:parseInt(flightId),content:content};
   if(_storyReplyToId) obj.parent_comment_id=_storyReplyToId;
-  storyClearReply();
   var insertRes=await sb.from('flight_comments').insert(obj).select('id').single();
+  if(insertRes.error){input.value=content;showToast('Couldn\u2019t post your comment. Try again.',true);return;}
+  storyClearReply();
   var commentId=insertRes.data&&insertRes.data.id;
   var flightOwnerRes=await sb.from('flights').select('user_id').eq('id',parseInt(flightId)).single();
   var flightOwnerId=flightOwnerRes.data?flightOwnerRes.data.user_id:null;
+  if(flightOwnerId&&flightOwnerId!==currentUser.id){
+    sb.from('notifications').insert({user_id:flightOwnerId,actor_id:currentUser.id,type:'comment',flight_id:parseInt(flightId),comment_id:commentId||null}).then(function(){});
+  }
   await notifyMentions(content,commentId,flightId,flightOwnerId);
   var countEl=document.getElementById('storyCommentCount');
   if(countEl) countEl.textContent=(parseInt(countEl.textContent)||0)+1;
@@ -6731,8 +6774,8 @@ async function openLikesListPopup(flightId){
     profiles.map(function(p){
       return '<div style="display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer" onclick="document.getElementById(\'likesListOverlay\').style.display=\'none\';loadProfile(\''+p.id+'\')">'+
         renderAvatar(p,36,'')+
-        '<div><div style="font-family:var(--font-display);font-size:0.88rem;font-weight:600;color:var(--ink)">'+(p.display_name||p.username||'User')+'</div>'+
-        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+(p.username||'user')+'</div></div></div>';
+        '<div><div style="font-family:var(--font-display);font-size:0.88rem;font-weight:600;color:var(--ink)">'+escHtmlFD((p.display_name||p.username||'User'))+'</div>'+
+        '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+escHtmlFD((p.username||'user'))+'</div></div></div>';
     }).join('')+
     '</div></div>';
   overlay.style.display='flex';
@@ -6766,7 +6809,7 @@ async function showFollowRequests(){
   listEl.innerHTML=profiles.map(function(u){
     return '<div style="display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--accent-tint)">'+
       '<span style="flex-shrink:0;cursor:pointer" onclick="closeFollowRequests();loadProfile(\''+u.id+'\')">'+renderAvatar(u,40,'')+'</span>'+
-      '<div style="flex:1;min-width:0;cursor:pointer" onclick="closeFollowRequests();loadProfile(\''+u.id+'\')"><div style="font-family:var(--font-display);font-size:0.92rem;font-weight:600;color:var(--ink)">'+(u.display_name||u.username)+'</div><div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+(u.username||'user')+'</div></div>'+
+      '<div style="flex:1;min-width:0;cursor:pointer" onclick="closeFollowRequests();loadProfile(\''+u.id+'\')"><div style="font-family:var(--font-display);font-size:0.92rem;font-weight:600;color:var(--ink)">'+escHtmlFD((u.display_name||u.username))+'</div><div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light)">@'+escHtmlFD((u.username||'user'))+'</div></div>'+
       '<div style="display:flex;gap:6px;flex-shrink:0">'+
         '<button data-uid="'+u.id+'" onclick="acceptFollowReq(this.dataset.uid,this)" style="font-family:var(--font-mono);font-size:0.6rem;color:#fff;background:linear-gradient(135deg,var(--coral),var(--violet));border:none;border-radius:var(--r-pill);padding:5px 14px;cursor:pointer">Accept</button>'+
         '<button data-uid="'+u.id+'" onclick="declineFollowReq(this.dataset.uid,this)" style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);background:rgba(255,255,255,0.6);border:1px solid rgba(0,0,0,0.1);border-radius:var(--r-pill);padding:5px 14px;cursor:pointer">Decline</button>'+
@@ -7278,7 +7321,7 @@ async function loadNotifs(){
   var likeNotifs=Object.values(likesByFlight).map(function(group){
     var count=group.actors.length;
     var firstProfile=profileMap[group.actors[0]]||{};
-    var firstName=firstProfile.display_name||'Someone';
+    var firstName=escHtmlFD(firstProfile.display_name||'Someone');
     var text=count===1?
       '<strong>'+firstName+'</strong> liked your flight':
       '<strong>'+firstName+'</strong> and <strong>'+(count-1)+' other'+(count-1>1?'s':'')+
@@ -7286,7 +7329,7 @@ async function loadNotifs(){
     return {
       notif:group.notif,
       text:fdNotifIcon('like')+text,
-      color:firstProfile.avatar_color||'#ef4444',
+      color:fdColor(firstProfile.avatar_color,'#ef4444'),
       initial:firstName.charAt(0).toUpperCase(),
       profile:firstProfile,
       count:count,
@@ -7300,7 +7343,7 @@ async function loadNotifs(){
       return {notif:n,isStrike:true,latest:n.created_at};
     }
     var p=profileMap[n.actor_id]||{};
-    var name=p.display_name||'Someone';
+    var name=escHtmlFD(p.display_name||'Someone');
     var icon=fdNotifIcon(n.type);
     var text=n.type==='comment'?
       '<strong>'+name+'</strong> commented on your flight':
@@ -7316,7 +7359,7 @@ async function loadNotifs(){
     return {
       notif:n,
       text:icon+text,
-      color:p.avatar_color||'#ff6b6b',
+      color:fdColor(p.avatar_color,'#ff6b6b'),
       initial:name.charAt(0).toUpperCase(),
       profile:p,
       count:1,
@@ -7342,7 +7385,7 @@ async function loadNotifs(){
     var _actor=n.actor_id?' data-actor="'+n.actor_id+'"':'';
     return '<div class="notif-item'+(n.read?'':' unread')+'" id="notif-row-'+n.id+'"'+_fa+_ft+_actor+' style="cursor:pointer" onclick="handleNotifClick(this)">'+
       (item.count>1?
-        '<div class="notif-avatar" style="background:'+(item.profile&&item.profile.avatar_color||item.color||'var(--coral)')+'"><span style="font-size:0.7rem;font-weight:700">'+item.count+'</span></div>':
+        '<div class="notif-avatar" style="background:'+fdColor(item.profile&&item.profile.avatar_color||item.color,'var(--coral)')+'"><span style="font-size:0.7rem;font-weight:700">'+item.count+'</span></div>':
         renderAvatar(item.profile||{avatar_color:item.color},34,'flex-shrink:0')
       )+
       '<div style="flex:1;min-width:0">'+
@@ -8048,8 +8091,8 @@ async function loadAdminUsers(query){
     return '<div class="admin-user-row">'
       +renderAvatar(u,40,'flex-shrink:0')
       +'<div class="admin-user-info">'
-        +'<div class="admin-user-name">'+(u.display_name||u.username||'Unknown')+adminBadge+'</div>'
-        +'<div class="admin-user-meta">@'+(u.username||'')+(joined?' \u00b7 Joined '+joined:'')+'</div>'
+        +'<div class="admin-user-name">'+escHtmlFD((u.display_name||u.username||'Unknown'))+adminBadge+'</div>'
+        +'<div class="admin-user-meta">@'+escHtmlFD((u.username||''))+(joined?' \u00b7 Joined '+joined:'')+'</div>'
         +'<div class="admin-user-meta">'+statusBadge+' '+(u.strikes||0)+' strike'+(u.strikes===1?'':'s')+'</div>'
         +actions
       +'</div>'
@@ -8214,7 +8257,7 @@ async function loadAdminActivity(){
 
   var signupRows='';
   (signupsRes.data||[]).forEach(function(u){
-    signupRows+='<div class="admin-activity-row" style="padding:10px 16px">'+renderAvatar(u,28,'flex-shrink:0')+'<div style="flex:1"><span style="font-weight:600">'+(u.display_name||u.username)+'</span> <span style="color:var(--ink-light)">@'+(u.username||'')+'</span></div><div style="color:var(--ink-light);font-size:0.58rem">'+timeAgo(u.created_at)+'</div></div>';
+    signupRows+='<div class="admin-activity-row" style="padding:10px 16px">'+renderAvatar(u,28,'flex-shrink:0')+'<div style="flex:1"><span style="font-weight:600">'+escHtmlFD((u.display_name||u.username))+'</span> <span style="color:var(--ink-light)">@'+escHtmlFD((u.username||''))+'</span></div><div style="color:var(--ink-light);font-size:0.58rem">'+timeAgo(u.created_at)+'</div></div>';
   });
   if(!signupRows) signupRows='<div style="padding:12px 16px;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light)">None yet.</div>';
 
@@ -8270,14 +8313,14 @@ function openFlightDetail(id){
   var card=document.getElementById('flightDetailCard');
   var fields=[];
   if(f.date) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Date</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.date+'</span></div>');
-  if(f.fn) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Flight</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.fn+'</span></div>');
-  if(f.airline) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Airline</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.airline+'</span></div>');
-  if(f.ac) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Aircraft</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.ac+(f.acs?' \u2014 '+f.acs:'')+'</span></div>');
-  if(f.mfr) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Manufacturer</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.mfr+'</span></div>');
-  if(f.reg) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Registration</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.reg+'</span></div>');
+  if(f.fn) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Flight</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.fn)+'</span></div>');
+  if(f.airline) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Airline</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.airline)+'</span></div>');
+  if(f.ac) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Aircraft</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.ac)+(f.acs?' \u2014 '+f.acs:'')+'</span></div>');
+  if(f.mfr) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Manufacturer</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.mfr)+'</span></div>');
+  if(f.reg) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Registration</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.reg)+'</span></div>');
   if(f.h) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Duration</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+Math.floor(f.h)+'h '+Math.round((f.h-Math.floor(f.h))*60)+'m</span></div>');
   if(f.km) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Distance</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+Math.round(f.km*0.621371).toLocaleString()+' mi</span></div>');
-  if(f.comment) fields.push('<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Notes</span><span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-mid);line-height:1.5">'+f.comment+'</span></div>');
+  if(f.comment) fields.push('<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Notes</span><span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-mid);line-height:1.5">'+escHtmlFD(f.comment)+'</span></div>');
   var visLabel=f.visibility==='public'?'Public':f.visibility==='followers'?'Followers Only':'Private';
   fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Visibility</span><span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink-mid)">'+visLabel+'</span></div>');
 
@@ -8286,13 +8329,13 @@ function openFlightDetail(id){
     '<button onclick="closeFlightDetail()" aria-label="Close" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.7);border:1px solid var(--accent-glow);color:var(--ink-mid);font-size:1.1rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.15s" onmouseover="this.style.background=\'var(--accent-sep)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.7)\'">×</button>'+
     '<div style="padding:22px 22px 8px">'+
       '<div style="display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:12px;margin:8px 0 16px;padding:0 34px">'+
-        '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+(f.dep||'???')+'</div>'+
+        '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+escHtmlFD((f.dep||'???'))+'</div>'+
         '<div style="flex:1;display:flex;align-items:center">'+
           '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--accent-line) 0,var(--accent-line) 4px,transparent 4px,transparent 9px)"></div>'+
           '<span style="font-size:1.2rem;color:var(--coral);padding:0 8px;flex-shrink:0">✈</span>'+
           '<div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--accent-line) 0,var(--accent-line) 4px,transparent 4px,transparent 9px)"></div>'+
         '</div>'+
-        '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+(f.arr||'???')+'</div>'+
+        '<div style="font-family:var(--font-display);font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">'+escHtmlFD((f.arr||'???'))+'</div>'+
       '</div>'+
     '</div>'+
     '<div style="padding:0 22px 22px">'+
