@@ -3131,7 +3131,7 @@ function applyFilters(){
   });
   filtered.sort(function(a,b){return (b.n||0)-(a.n||0);});
   sortAndRender();renderStats(filtered);renderAirlineBars(filtered);renderAircraftBars(filtered);renderMfrBars(filtered);renderHeaderStats(filtered);updateClearBtn();
-  trendsNeedRender=true;window._fdFeedAt=0;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
+  trendsNeedRender=true;window._fdFeedAt=0;window._fdProfAt=0;if(currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
   updateFilterBanner();
   syncSearchOptionsState();
   updateSearchOptionsBadge();
@@ -4328,7 +4328,7 @@ async function selectTheme(themeId){
   setTimeout(function(){
     if(typeof renderMap==='function') renderMap();
   },50);
-  trendsNeedRender=true;window._fdFeedAt=0;if(typeof renderTrends==='function'&&currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
+  trendsNeedRender=true;window._fdFeedAt=0;window._fdProfAt=0;if(typeof renderTrends==='function'&&currentScreen==='trends'){renderTrends(flightData);trendsNeedRender=false;}
 }
 
 function getThemeColor(varName){
@@ -4791,7 +4791,7 @@ function switchScreen(screen, _skipProfileLoad){
   var _prevScreen=currentScreen;var _fdPrevScrollY=window.scrollY||0;
   if(currentScreen!==screen) previousScreen=currentScreen;
   currentScreen=screen;
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');if(s.id!=='screen'+screen.charAt(0).toUpperCase()+screen.slice(1))s.classList.remove('fd-noanim');});
   document.querySelectorAll('.bnav-btn').forEach(function(b){b.classList.remove('active');});
   var screenId='screen'+screen.charAt(0).toUpperCase()+screen.slice(1);
   var navId='bnav'+screen.charAt(0).toUpperCase()+screen.slice(1);
@@ -4812,7 +4812,8 @@ function switchScreen(screen, _skipProfileLoad){
   if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();}
   if(_prevScreen!==screen&&fdSwipeOrder.indexOf(screen)!==-1&&fdSwipeOrder.indexOf(_prevScreen)!==-1){fdScrollMem[_prevScreen]=_fdPrevScrollY;window.scrollTo(0,fdScrollMem[screen]||0);}
   // Only auto-load own profile when navigating via the bottom nav, not when loadProfile calls switchScreen internally
-  if(screen==='profile' && !_skipProfileLoad) loadProfile(currentUser.id);
+  // Own profile: keep what's showing if it was loaded in the last 30s (any change to your flights clears this)
+  if(screen==='profile' && !_skipProfileLoad){if(window._fdProfileShown!==currentUser.id||!window._fdProfAt||Date.now()-window._fdProfAt>30000||!document.getElementById('profileContent').children.length){window._fdProfAt=Date.now();loadProfile(currentUser.id);}}
   if(screen==='profile'){
     setTimeout(updateThemeIcon, 0);
     setTimeout(function(){if(profileMapInstance)profileMapInstance.invalidateSize();},150);
@@ -7403,7 +7404,13 @@ async function loadNotifs(){
       )+
     '</div>';
   };
-  el.innerHTML=fdSocialSections(allFormatted,_fdRow);
+  var _fdHtml=fdSocialSections(allFormatted,_fdRow);
+  // Same list as already on screen: leave it alone (no flicker) and keep its button handlers
+  if(el._fdHtml===_fdHtml&&el.firstElementChild&&el.firstElementChild===el._fdNode){
+    if(unread){await sb.from('notifications').update({read:true}).eq('user_id',currentUser.id).eq('read',false);updateNotifBadge(0);}
+    return;
+  }
+  el.innerHTML=_fdHtml;el._fdHtml=_fdHtml;el._fdNode=el.firstElementChild;
 
   // Wire dismiss buttons via delegation (avoids UUID-in-onclick issues)
   document.querySelectorAll('.dismiss-notif-btn').forEach(function(btn){
@@ -7588,7 +7595,6 @@ var fdScrollMem={};
         other.style.transition='';other.style.transform='';other.scrollTop=0;
         el.style.transition='';el.style.transform='';
         nb=null;nbName=null;nbDir=0;busy=false;
-        setTimeout(function(){other.classList.remove('fd-noanim');},50);
       },230);
     }else{
       el.style.transition=ease;el.style.transform='translate3d(0,0,0)';
