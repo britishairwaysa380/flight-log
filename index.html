@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Security: only load code, images and data from FlightDeck's own services (limits what injected content could do). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sqggnktltpodmytlvray.supabase.co https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://sqggnktltpodmytlvray.supabase.co wss://sqggnktltpodmytlvray.supabase.co https://bold-brook-0abc.jacob-c-edwin.workers.dev https://unpkg.com; worker-src 'self' blob:; manifest-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#dc2626">
 
@@ -80,7 +83,7 @@ self.addEventListener('fetch',e=>{
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -2708,14 +2711,29 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
 <div class="toast" id="toast"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<!-- Pinned version + integrity hash: a hijacked or changed CDN file can't run inside FlightDeck. Bump both together. -->
+<script src="https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 const SUPABASE_URL = 'https://sqggnktltpodmytlvray.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxZ2dua3RsdHBvZG15dGx2cmF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MDMzOTUsImV4cCI6MjA4NzI3OTM5NX0.gJbWbp6q0bE2XTIdxng3WxigP6VRnuS5m9eZdVeEm98';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Profile columns the browser may read (email is private: login by username goes through an RPC).
-const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,strikes,strike_dates,account_status,last_name_change,color_theme,is_public,is_admin';
+// Moderation fields (strikes, account status, admin flag) are not readable on profiles: use fdMyAccount() / admin_user_flags.
+const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,last_name_change,color_theme,is_public';
+async function fdMyAccount(){
+  if(!currentUser) return null;
+  var r=await sb.rpc('my_account');
+  var a=r.data&&r.data[0]||null;
+  if(a&&currentProfile&&currentProfile.id===currentUser.id){currentProfile.is_admin=a.is_admin===true;}
+  return a;
+}
+async function fdAdminFlags(ids){
+  if(!ids||!ids.length) return {};
+  var r=await sb.rpc('admin_user_flags',{p_ids:ids});
+  var m={};(r.data||[]).forEach(function(x){m[x.id]=x;});
+  return m;
+}
 
 
 // ── PLANE LOADER HELPER ───────────────────────────────────────────────
@@ -4038,12 +4056,8 @@ document.getElementById('confirmDeleteBtn').addEventListener('click',async funct
   }
   // Delete storage files if this flight had a photo
   if(fn&&fn.image_url&&currentUser){
-    var delPath=currentUser.id+'/'+pendingDeleteId+'.jpg';
-    var delThumb=currentUser.id+'/'+pendingDeleteId+'_thumb.jpg';
-    await Promise.all([
-      sb.storage.from('flight-images').remove([delPath]),
-      sb.storage.from('flight-images').remove([delThumb])
-    ]).catch(function(){});
+    var delPaths=fdPhotoPaths(fn,currentUser.id);
+    if(delPaths.length) await sb.storage.from('flight-images').remove(delPaths).catch(function(){});
   }
   flightData=flightData.filter(function(f){return String(f.id)!==String(pendingDeleteId);});
   pendingDeleteId=null;
@@ -4283,13 +4297,14 @@ async function loadThemeFromProfile(){
   var localTheme = localStorage.getItem('fd-color-theme');
   if(localTheme==='ocean'||localTheme==='arctic'||localTheme==='altitude') localTheme='northern';
   applyTheme(localTheme || 'northern');
-  var res = await sb.from('profiles').select('color_theme,account_status').eq('id',currentUser.id).single();
+  var res = await sb.from('profiles').select('color_theme').eq('id',currentUser.id).single();
   if(res.data){
     var ct=res.data.color_theme;
     if(ct==='ocean'||ct==='arctic'||ct==='altitude') ct='northern';
     if(ct) applyTheme(ct);
-    checkAccountSuspension(res.data);
   }
+  var acct=await fdMyAccount();
+  if(acct) checkAccountSuspension(acct);
 }
 
 var themes=[
@@ -4844,6 +4859,7 @@ async function checkProfileSetup(){
     document.getElementById('setupScreen').style.display='flex';
   } else {
     currentProfile=res.data;
+    fdMyAccount();
     showMainApp();
   }
 }
@@ -4898,7 +4914,7 @@ async function saveProfile(){
     if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
     return;
   }
-  if(res.data) currentProfile=res.data;
+  if(res.data){currentProfile=res.data;fdMyAccount();}
   document.getElementById('setupScreen').style.display='none';
   showMainApp();
 }
@@ -5474,16 +5490,13 @@ async function loadProfile(userId){
     sb.from('profiles').select(PROFILE_COLS).eq('id',userId).single(),
     sb.from('flights').select('id,km,h').eq('user_id',userId),
     sb.from('flights').select('id,n,dep,arr,h,km,date,airline,acs,visibility,image_url').eq('user_id',userId).order('n',{ascending:false}),
-    sb.from('follows').select('follower_id',{count:'exact'}).eq('following_id',userId).eq('status','accepted'),
-    sb.from('follows').select('following_id',{count:'exact'}).eq('follower_id',userId).eq('status','accepted')
+    sb.rpc('follow_counts',{p_user:userId}),
+    Promise.resolve(null)
   ]);
-  // Fallback if status column not yet migrated
-  if(followerRes.error){
-    followerRes=await sb.from('follows').select('follower_id',{count:'exact'}).eq('following_id',userId);
-  }
-  if(followingRes.error){
-    followingRes=await sb.from('follows').select('following_id',{count:'exact'}).eq('follower_id',userId);
-  }
+  // Counts come from the server so private accounts' follower lists stay private.
+  var fc=followerRes&&followerRes.data&&followerRes.data[0]||{};
+  followerRes={count:Number(fc.followers)||0};
+  followingRes={count:Number(fc.following)||0};
 
   var profile=profileRes.data||{};
   var isFollowing=!isOwn&&followingIds.indexOf(userId)!==-1;
@@ -5791,16 +5804,25 @@ function afResetRouteFirst(){
 
 // ── 3D GLOBE ──────────────────────────────────────────────────────────
 // Lazy-loads d3-geo + world land shapes the first time it opens.
-var FD_GLOBE_LIBS=['https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js','https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
-var FD_GLOBE_LAND='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
+var FD_GLOBE_LIBS=['https://unpkg.com/d3-array@3.2.4/dist/d3-array.min.js','https://unpkg.com/d3-geo@3.1.1/dist/d3-geo.min.js','https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js'];
+var FD_GLOBE_LAND='https://unpkg.com/world-atlas@2.0.2/land-110m.json';
+// Subresource integrity: the browser refuses these files if the CDN ever serves different bytes.
+var FD_SRI={
+  'https://unpkg.com/d3-array@3.2.4/dist/d3-array.min.js':'sha384-VpKMdU+TlpggHFip46tJ/xkFUs8NFBwLqUMo3+3uiu411lU6eUQYsHVU+JFpA5ja',
+  'https://unpkg.com/d3-geo@3.1.1/dist/d3-geo.min.js':'sha384-VNiKRUXp0MmglFfqDwkfuk+Y78C3WTJShdKSaFwOacLR3UmamxHIJLBTD3BadIXD',
+  'https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js':'sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67',
+  'https://unpkg.com/world-atlas@2.0.2/land-110m.json':'sha384-5oFOGoMd0tkagYW08lVco4uAi7XDEDBwBxOdeKx+SA1ihbsHiR/aFAJGretluTzG',
+  'https://unpkg.com/world-atlas@2.0.2/land-50m.json':'sha384-c0VeCJd1wVbV5WQZNjf1hcMqPr9QXweEArnbdgS1k75TBNjta2M/NddyAulA/Glb'
+};
+function fdSriFetch(url){return fetch(url,FD_SRI[url]?{integrity:FD_SRI[url]}:{});}
 var _fdGlobeLoad=null,_fdG=null,_fdApCoord={};
-function fdLoadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=false;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
+function fdLoadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');if(FD_SRI[src]){s.integrity=FD_SRI[src];s.crossOrigin='anonymous';}s.src=src;s.async=false;s.onload=res;s.onerror=function(){rej(new Error('Could not load '+src));};document.head.appendChild(s);});}
 function fdGlobeLibs(){
   if(_fdGlobeLoad)return _fdGlobeLoad;
   _fdGlobeLoad=(async function(){
     if(!window.d3||!window.d3.geoOrthographic){await fdLoadScript(FD_GLOBE_LIBS[0]);await fdLoadScript(FD_GLOBE_LIBS[1]);}
     if(!window.topojson)await fdLoadScript(FD_GLOBE_LIBS[2]);
-    var topo=await fetch(FD_GLOBE_LAND).then(function(r){if(!r.ok)throw new Error('land');return r.json();});
+    var topo=await fdSriFetch(FD_GLOBE_LAND).then(function(r){if(!r.ok)throw new Error('land');return r.json();});
     return topojson.feature(topo,topo.objects.land);
   })();
   _fdGlobeLoad.catch(function(){_fdGlobeLoad=null;});
@@ -5951,7 +5973,7 @@ function fdGlobeSetup(land,flights,coords,opts){
     document.getElementById('fdgShadeP').setAttribute('d',sp);
     var glow=document.getElementById('fdgGlow');glow.setAttribute('cx',cx);glow.setAttribute('cy',cy);glow.setAttribute('r',R+2);
     document.getElementById('fdgGrat').setAttribute('d',path(grat)||'');
-    if(G.zoom>2.2&&!window._fdLand50&&!window._fdLand50p){window._fdLand50p=fetch(FD_GLOBE_LAND.replace('110m','50m')).then(function(r){return r.json();}).then(function(t){window._fdLand50=topojson.feature(t,t.objects.land);G.dirty=true;}).catch(function(){window._fdLand50p=null;});}
+    if(G.zoom>2.2&&!window._fdLand50&&!window._fdLand50p){window._fdLand50p=fdSriFetch(FD_GLOBE_LAND.replace('110m','50m')).then(function(r){return r.json();}).then(function(t){window._fdLand50=topojson.feature(t,t.objects.land);G.dirty=true;}).catch(function(){window._fdLand50p=null;});}
     document.getElementById('fdgLand').setAttribute('d',path(G.zoom>2.2&&window._fdLand50?window._fdLand50:land)||'');
     routes.forEach(function(r){
       var d='',pen=false;
@@ -7071,10 +7093,11 @@ async function _copyTagPhoto(copy){
     var [a,b]=await Promise.all([fetch(copy.image_url),copy.thumb_url?fetch(copy.thumb_url):Promise.resolve(null)]);
     if(!a.ok) return copy;
     var img=await a.blob(), th=b&&b.ok?await b.blob():img;
-    var path=currentUser.id+'/'+copy.id+'.jpg', tpath=currentUser.id+'/'+copy.id+'_thumb.jpg';
+    var tok=fdPhotoToken();
+    var path=currentUser.id+'/'+parseInt(copy.id)+'_'+tok+'.jpg', tpath=currentUser.id+'/'+parseInt(copy.id)+'_'+tok+'_thumb.jpg';
     var [u1,u2]=await Promise.all([
-      sb.storage.from('flight-images').upload(path,img,{upsert:true,contentType:'image/jpeg'}),
-      sb.storage.from('flight-images').upload(tpath,th,{upsert:true,contentType:'image/jpeg'})
+      sb.storage.from('flight-images').upload(path,img,{upsert:false,contentType:'image/jpeg'}),
+      sb.storage.from('flight-images').upload(tpath,th,{upsert:false,contentType:'image/jpeg'})
     ]);
     if(u1.error) return copy;
     var ts=Date.now();
@@ -7787,8 +7810,9 @@ async function handleAuth(){
     if(authMode==='login'){
       var emailToUse=input;
       if(!input.includes('@')){
-        var lookup=await sb.rpc('login_email_for_username',{p_username:input.toLowerCase()});
-        if(!lookup.data){showAuthError('No account found with that username');document.getElementById('pwSubmit').textContent='Log in';document.getElementById('pwSubmit').disabled=false;return;}
+        // The server only hands back the account email when the password is right, so usernames can't be used to look up emails.
+        var lookup=await sb.rpc('login_email_for_credentials',{p_username:input.toLowerCase(),p_password:password});
+        if(!lookup.data){showAuthError('Wrong username or password. After 10 wrong tries, username sign-in pauses for 15 minutes (email sign-in still works).');document.getElementById('pwSubmit').textContent='Log in';document.getElementById('pwSubmit').disabled=false;return;}
         emailToUse=lookup.data;
         emailForDisplay=lookup.data;
       }
@@ -8064,10 +8088,14 @@ async function loadAdminUsers(query){
   var searchVal=query!=null?query:'';
   var html='<input class="admin-search" id="adminUserSearch" placeholder="Search by name or username\u2026" value="'+searchVal.replace(/"/g,'&quot;')+'" oninput="clearTimeout(_adminUserSearchTimer);_adminUserSearchTimer=setTimeout(function(){loadAdminUsers(document.getElementById(\'adminUserSearch\').value.trim());},300)">';
 
-  var q=sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url,is_admin,account_status,strikes,created_at').order('created_at',{ascending:false}).limit(20);
-  if(searchVal) q=q.or('username.ilike.%'+searchVal+'%,display_name.ilike.%'+searchVal+'%');
+  var q=sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url,created_at').order('created_at',{ascending:false}).limit(20);
+  // Strip characters that have meaning inside a PostgREST filter so the search box can't add filters.
+  var safeSearch=searchVal.replace(/[,()*%\\:."']/g,' ').trim();
+  if(safeSearch) q=q.or('username.ilike.*'+safeSearch+'*,display_name.ilike.*'+safeSearch+'*');
   var res=await q;
   var users=res.data||[];
+  var flags=await fdAdminFlags(users.map(function(u){return u.id;}));
+  users.forEach(function(u){var f=flags[u.id]||{};u.is_admin=f.is_admin===true;u.account_status=f.account_status||'active';u.strikes=f.strikes||0;});
 
   if(!users.length){html+='<div style="text-align:center;padding:40px;color:var(--ink-light);font-family:var(--font-mono);font-size:0.7rem">No users found.</div>';el.innerHTML=html;return;}
 
@@ -8121,7 +8149,7 @@ function adminConfirmAction(action,userId,username){
 
 async function adminIssueStrike(userId,username){
   if(!currentUser||!currentProfile||!currentProfile.is_admin) return;
-  var res=await sb.from('profiles').select('strikes,strike_dates').eq('id',userId).single();
+  var res={data:(await fdAdminFlags([userId]))[userId]||null};
   var currentStrikes=(res.data&&res.data.strikes||0)+1;
   var dates=res.data&&res.data.strike_dates||[];
   dates.push(new Date().toISOString());
@@ -8756,13 +8784,31 @@ function resetPhotoUpload(prefix){
     '📷 Add a photo</label>';
 }
 
+// Photo files live at <userId>/<flightId>_<random>.jpg so nobody can guess the link of a photo
+// they aren't allowed to see. Paths are always read back from the stored URLs.
+function fdPhotoToken(){
+  var a=new Uint8Array(16);crypto.getRandomValues(a);
+  return Array.from(a,function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+}
+function fdPhotoPaths(f,userId){
+  var marker='/storage/v1/object/public/flight-images/',out=[];
+  [f&&f.image_url,f&&f.thumb_url].forEach(function(u){
+    if(!u) return;
+    var i=u.indexOf(marker); if(i<0) return;
+    var path=decodeURIComponent(u.slice(i+marker.length).split('?')[0]);
+    if(path.indexOf(userId+'/')===0&&out.indexOf(path)<0) out.push(path);
+  });
+  return out;
+}
+async function fdFlightPhotoRow(flightId){
+  var local=(typeof flightData!=='undefined'&&flightData||[]).find(function(x){return String(x.id)===String(flightId);});
+  if(local&&(local.image_url||local.thumb_url)) return local;
+  var r=await sb.from('flights').select('image_url,thumb_url').eq('id',parseInt(flightId)).maybeSingle();
+  return r.data||null;
+}
 async function deleteStoredPhoto(flightId,userId){
-  var path=userId+'/'+flightId+'.jpg';
-  var thumbPath=userId+'/'+flightId+'_thumb.jpg';
-  await Promise.all([
-    sb.storage.from('flight-images').remove([path]),
-    sb.storage.from('flight-images').remove([thumbPath])
-  ]).catch(function(){});
+  var paths=fdPhotoPaths(await fdFlightPhotoRow(flightId),userId);
+  if(paths.length) await sb.storage.from('flight-images').remove(paths).catch(function(){});
   await sb.from('flights').update({image_url:null,thumb_url:null,has_image:false}).eq('id',parseInt(flightId));
 }
 
@@ -8795,13 +8841,16 @@ async function uploadFlightPhoto(prefix,flightId,userId){
   try{
     var feedBlob=await compressImage(pending.blob,1080,0.85);
     var thumbBlob=await compressImage(pending.blob,400,0.7);
-    var path=userId+'/'+flightId+'.jpg';
-    var thumbPath=userId+'/'+flightId+'_thumb.jpg';
+    var oldPaths=fdPhotoPaths(await fdFlightPhotoRow(flightId),userId);
+    var tok=fdPhotoToken();
+    var path=userId+'/'+parseInt(flightId)+'_'+tok+'.jpg';
+    var thumbPath=userId+'/'+parseInt(flightId)+'_'+tok+'_thumb.jpg';
     var [uploadRes,thumbRes]=await Promise.all([
-      sb.storage.from('flight-images').upload(path,feedBlob,{upsert:true,contentType:'image/jpeg'}),
-      sb.storage.from('flight-images').upload(thumbPath,thumbBlob,{upsert:true,contentType:'image/jpeg'})
+      sb.storage.from('flight-images').upload(path,feedBlob,{upsert:false,contentType:'image/jpeg'}),
+      sb.storage.from('flight-images').upload(thumbPath,thumbBlob,{upsert:false,contentType:'image/jpeg'})
     ]);
     if(uploadRes.error) throw uploadRes.error;
+    if(oldPaths.length) sb.storage.from('flight-images').remove(oldPaths).then(function(){},function(){});
     var ts=Date.now();
     var publicUrl=sb.storage.from('flight-images').getPublicUrl(path).data.publicUrl+'?t='+ts;
     var thumbUrl=sb.storage.from('flight-images').getPublicUrl(thumbPath).data.publicUrl+'?t='+ts;
@@ -8832,7 +8881,7 @@ function buildStrikeNotifHtml(n){
 // ── COMMUNITY STANDING (rendered in settings) ─────────────────────────
 async function renderCommunityStanding(container){
   if(!currentUser||!container) return;
-  var res=await sb.from('profiles').select('strikes,strike_dates,account_status').eq('id',currentUser.id).single();
+  var res={data:await fdMyAccount()};
   var strikes=(res.data&&res.data.strikes)||0;
   var strikeDates=(res.data&&res.data.strike_dates)||[];
   var status=(res.data&&res.data.account_status)||'active';
@@ -8857,8 +8906,8 @@ function buildSettingsFooter(){
   var CHEV='<svg class="fd-chev" width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
   // Admin row for admin users
   if(currentUser){
-    sb.from('profiles').select('is_admin').eq('id',currentUser.id).single().then(function(res){
-      if(res.data&&res.data.is_admin===true){
+    fdMyAccount().then(function(acct){
+      if(acct&&acct.is_admin===true){
         if(currentProfile) currentProfile.is_admin=true;
         if(!document.getElementById('adminPanelBtnWrap')){
           var w=document.createElement('div');w.id='adminPanelBtnWrap';
