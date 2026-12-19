@@ -7266,7 +7266,7 @@ async function openTagRequest(flightId,ownerId){
       '<span class="share-toggle-switch"><input type="checkbox" id="tagAcceptShare"'+(shareDefault?' checked':'')+'><span class="share-toggle-slider"></span></span></label>'+
     '<button class="btn btn-cyan fd-tag-accept" data-tag="'+t.tag_id+'" onclick="acceptFlightTag(this.dataset.tag,this)">Add to my log</button>'+
     '<button class="btn btn-ghost fd-tag-decline" data-tag="'+t.tag_id+'" onclick="declineFlightTag(this.dataset.tag,this)">Not me</button>'+
-    '<p class="fd-sub" style="text-align:center;font-size:12px">If you already logged this flight (same date and route), it’s linked instead of added twice.</p>');
+    '<p class="fd-sub" style="text-align:center;font-size:12px">If you already logged this flight (same date and route), they’re added to yours instead of a second copy. Blank details are filled in; nothing you entered is changed.</p>');
 }
 async function _copyTagPhoto(copy){
   // The copy points at the tagger's photo; give it its own file so it survives if they delete theirs.
@@ -7299,14 +7299,17 @@ async function acceptFlightTag(tagId,btn){
     showToast('Could not add flight: '+r.error.message,true);return;
   }
   var newId=r.data;
-  var existed=flightData.some(function(f){return String(f.id)===String(newId);});
-  if(!existed){
-    var fr=await sb.from('flights').select('*').eq('id',newId).single();
-    if(fr.data){var copy=await _copyTagPhoto(fr.data);flightData.push(copy);}
-    renderAll();
+  var idx=flightData.findIndex(function(f){return String(f.id)===String(newId);});
+  var existed=idx>=0;
+  // Re-read the row either way: a match may have had blank fields filled in.
+  var fr=await sb.from('flights').select('*').eq('id',newId).single();
+  if(fr.data){
+    var copy=await _copyTagPhoto(fr.data);
+    if(existed) flightData[idx]=copy; else flightData.push(copy);
+    lastMapRenderCount=-1;renderAll();
   }
   closeFdSheet();
-  showToast(existed?'Linked to the flight already in your log':'Added to your log!');
+  showToast(existed?'Added them to the flight already in your log':'Added to your log!');
   loadNotifs();
 }
 async function declineFlightTag(tagId,btn){
@@ -9203,7 +9206,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details and add anything else. If something required is missing, it turns red.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Add the aircraft type, tail number (registration), seat notes and a photo. You can find aircraft details by searching your flight on FlightRadar24.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log. If they already logged it (same date and route), you’re added to their flight instead of a second copy, and only its blank details are filled in from yours.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Photos</div><div class="fd-set-s fd-help-b">Tap <b>Add a photo</b>, then drag and pinch to frame it and tap <b>Use photo</b>. The photo uploads when you save the flight.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Edit or delete</div><div class="fd-set-s fd-help-b">Tap any flight in My Log, or a flight card on your profile, then tap <b>Edit flight</b>. Editing opens its own page where you can change any detail, the photo and who flew with you, or delete the flight.</div></div>
     </div>
