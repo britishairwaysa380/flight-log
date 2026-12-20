@@ -1840,6 +1840,34 @@ body.fd #sf-date-field.af-invalid{box-shadow:inset 0 0 0 2px #e5484d;border-radi
 .fd-story-edit{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:0.5px solid var(--fd-line,var(--accent-sep));background:var(--fd-fill,rgba(0,0,0,0.04));color:var(--fd-ink,var(--ink));font:600 13px 'Inter',sans-serif;cursor:pointer}
 .fd-story-edit:active{transform:scale(0.97)}
 #profileStoryCard{touch-action:pan-y}
+/* ══ Trends > Explore ══ */
+.fd-ex-mapcard{padding:0!important;overflow:hidden;margin:0!important;isolation:isolate}
+#fdExMap{height:240px;width:100%}
+.fd-ex-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;align-items:center}
+.fd-ex-chips::-webkit-scrollbar{display:none}
+.fd-ex-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0.5px solid var(--fd-line);background:var(--fd-card);color:var(--fd-ink);font:500 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.fd-ex-chip svg{color:var(--fd-dim)}
+.fd-ex-chip.on{padding:0;gap:0;background:var(--fd-ink);border-color:transparent}
+.fd-ex-chip-v,.fd-ex-chip-x{height:34px;border:none;background:none;color:var(--fd-card);font:600 14px 'Inter',sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.fd-ex-chip-v{padding:0 4px 0 14px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-ex-chip-x{padding:0 11px 0 6px;opacity:.75}
+.fd-ex-chip-x svg{color:var(--fd-card)}
+.fd-ex-reset{flex:none;height:34px;padding:0 8px;border:none;background:none;color:var(--coral);font:600 14px 'Inter',sans-serif;cursor:pointer}
+.fd-ex-hint{font:400 13px/1.4 'Inter',sans-serif;color:var(--fd-dim);padding:0 4px}
+.fd-ex-facts{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--fd-line);font:400 13px/1.6 'Inter',sans-serif;color:var(--fd-dim)}
+.fd-ex-facts b{color:var(--fd-ink);font-weight:600}
+.fd-ex-opt-t{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.fd-ex-opt-s{display:block;font-size:13px;color:var(--fd-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-ex-opt.on .fd-ex-opt-t{color:var(--coral);font-weight:600}
+.fd-ex-any .fd-row-l{color:var(--coral);font-weight:500}
+.fd-ex-find{margin:0 0 12px}
+.fd-ex-fl{padding:0!important}
+.fd-ex-fl-h{padding:14px 16px 6px;margin:0}
+.fd-ex-fl .fd-row .fd-chev{flex:none;color:var(--fd-dim)}
+.fd-ex-more .fd-row-l{color:var(--coral);font-weight:500}
+.fd-ycols.fd-ex-ycols{height:104px}
+.fd-ex-tip.leaflet-tooltip{background:var(--fd-card);color:var(--fd-ink);border:0.5px solid var(--fd-line);border-radius:6px;padding:1px 5px;font:600 11px 'Inter',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,0.12)}
+.fd-ex-tip.leaflet-tooltip-top:before{display:none}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -2062,9 +2090,11 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div class="profile-tab-bar fd-conn-tabs fd-tr-tabs" role="tablist">
       <button class="profile-tab active" id="trTabPersonal" onclick="setTrendsTab('personal')" role="tab" aria-selected="true">Personal</button>
       <button class="profile-tab" id="trTabFriends" onclick="setTrendsTab('friends')" role="tab" aria-selected="false">Friends</button>
+      <button class="profile-tab" id="trTabExplore" onclick="setTrendsTab('explore')" role="tab" aria-selected="false">Explore</button>
     </div>
     <div id="panelTrends"></div>
     <div id="trendsFriendsPane" hidden></div>
+    <div id="trendsExplorePane" hidden></div>
   </div>
 </div>
 
@@ -2502,13 +2532,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
     <!-- Search and filter (Frosted) -->
     <div class="fd-search">
-      <label class="fd-search-field">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4-4"/></svg>
-        <input type="search" id="searchInput" placeholder="Search routes, airlines, aircraft" aria-label="Search flights" enterkeyhint="search">
-        <button type="button" class="fd-search-clear" id="fdSearchClear" aria-label="Clear search" onclick="var i=document.getElementById('searchInput');i.value='';i.dispatchEvent(new Event('input'));i.focus();">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fd-card,#fff)" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </label>
+      <input type="hidden" id="searchInput" value="">
       <div class="date-filter-row fd-custom-row" id="fdCustomRow" hidden>
         <label><span>From</span><input type="date" id="dateFrom"></label>
         <label><span>To</span><input type="date" id="dateTo"></label>
@@ -5000,7 +5024,7 @@ function switchScreen(screen, _skipProfileLoad){
   // Coming back to the feed within 30s keeps it as is (no reload flash); any change to your flights clears this
   if(screen==='feed'){if(!window._fdFeedAt||Date.now()-window._fdFeedAt>30000||!document.querySelector('#feedList .feed-card')){window._fdFeedAt=Date.now();loadFeed();}}
   if(screen==='social'){loadNotifs();if(!document.getElementById('discoverSearch').value.trim())loadDiscover();}
-  if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();}
+  if(screen==='trends'){if(trendsNeedRender){renderTrends(flightData);trendsNeedRender=false;}fdLoadFriendStats();if(_fdTrendsTab==='explore')fdRenderExplore();}
   if(_prevScreen!==screen&&fdSwipeOrder.indexOf(screen)!==-1&&fdSwipeOrder.indexOf(_prevScreen)!==-1){fdScrollMem[_prevScreen]=_fdPrevScrollY;window.scrollTo(0,fdScrollMem[screen]||0);}
   // Only auto-load own profile when navigating via the bottom nav, not when loadProfile calls switchScreen internally
   // Own profile: keep what's showing if it was loaded in the last 30s (any change to your flights clears this)
@@ -6504,6 +6528,7 @@ function renderTrends(all){
   }
   panel.innerHTML='<div class="fd-trends">'+seg+summary+months+miles+records+routesW+airlinesW+aircraftW+yrs+airportsW+'</div>';
   if(typeof fdRenderFriendsCard==='function')fdRenderFriendsCard();
+  if(typeof fdRenderExplore==='function'){if(_fdTrendsTab==='explore')fdRenderExplore();else _fdExDirty=true;}
 }
 
 // ── FROSTED UI helpers ────────────────────────────────────────────────
@@ -8113,14 +8138,185 @@ function fdRenderFriendsCard(){
 // Trends: Personal (your own charts, the default) or Friends (ranking + compare)
 var _fdTrendsTab='personal';
 function setTrendsTab(t){
-  _fdTrendsTab=t==='friends'?'friends':'personal';
-  var f=_fdTrendsTab==='friends';
-  var a=document.getElementById('trTabPersonal'),b=document.getElementById('trTabFriends');
-  if(a){a.classList.toggle('active',!f);a.setAttribute('aria-selected',String(!f));}
-  if(b){b.classList.toggle('active',f);b.setAttribute('aria-selected',String(f));}
-  var p=document.getElementById('panelTrends'),q=document.getElementById('trendsFriendsPane');
-  if(p)p.hidden=f;if(q)q.hidden=!f;
-  if(f)fdLoadFriendStats();
+  _fdTrendsTab=(t==='friends'||t==='explore')?t:'personal';
+  [['personal','trTabPersonal','panelTrends'],['friends','trTabFriends','trendsFriendsPane'],['explore','trTabExplore','trendsExplorePane']].forEach(function(x){
+    var on=_fdTrendsTab===x[0],b=document.getElementById(x[1]),p=document.getElementById(x[2]);
+    if(b){b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+    if(p)p.hidden=!on;
+  });
+  if(_fdTrendsTab==='friends')fdLoadFriendStats();
+  if(_fdTrendsTab==='explore')fdRenderExplore();
+}
+// Trends > Explore: tap filters (route, airline, aircraft, airport, year), map + stats update live
+var _fdEx={route:null,airline:null,ac:null,ap:null,year:null},_fdExDirty=true,_fdExMap=null,_fdExLayers=[],_fdExOpts=[],_fdExFitKey='';
+var FD_EX_DIMS=[['route','Route'],['airline','Airline'],['ac','Aircraft'],['ap','Airport'],['year','Year']];
+function fdExKey(dim,f){
+  if(dim==='route')return f.dep&&f.arr?[f.dep,f.arr].sort().join('-'):null;
+  if(dim==='airline')return f.airline&&f.airline!=='Unknown'?f.airline:null;
+  if(dim==='ac')return fdAcType(f);
+  if(dim==='year'){var d=fdT(f);return d?String(d.getFullYear()):null;}
+  return null;
+}
+function fdExMatch(f,skip){
+  for(var i=0;i<FD_EX_DIMS.length;i++){
+    var dim=FD_EX_DIMS[i][0],v=_fdEx[dim];if(!v||dim===skip)continue;
+    if(dim==='ap'){if(f.dep!==v&&f.arr!==v)return false;}
+    else if(fdExKey(dim,f)!==v)return false;
+  }
+  return true;
+}
+// Options for one filter, counted against the other active filters, most flown first
+function fdExOptions(dim){
+  var c={};
+  flightData.forEach(function(f){
+    if(!fdExMatch(f,dim))return;
+    if(dim==='ap'){[f.dep,f.arr].forEach(function(k){if(k)c[k]=(c[k]||0)+1;});}
+    else{var k=fdExKey(dim,f);if(k)c[k]=(c[k]||0)+1;}
+  });
+  var e=Object.entries(c);
+  if(dim==='year')e.sort(function(a,b){return b[0]-a[0];});else e.sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});
+  return e;
+}
+function fdExLabel(dim,v){return dim==='route'?String(v).replace('-',' ⇄ '):String(v);}
+function fdExSub(dim,v){
+  var nm=function(c){return AIRPORTS[c]?AIRPORTS[c].name:'';};
+  if(dim==='ap')return nm(v);
+  if(dim==='route'){var p=String(v).split('-');return [nm(p[0]),nm(p[1])].filter(Boolean).join(' to ');}
+  return '';
+}
+function fdExAny(){return FD_EX_DIMS.some(function(d){return !!_fdEx[d[0]];});}
+function fdExSet(dim,v){_fdEx[dim]=v||null;fdRenderExplore();}
+function fdExPickIdx(i){var o=_fdExOpts[i];if(!o)return;closeFdSheet();fdExSet(o[0],o[1]);}
+function fdExReset(){FD_EX_DIMS.forEach(function(d){_fdEx[d[0]]=null;});fdRenderExplore();}
+function fdExOpenPicker(dim){
+  var title=FD_EX_DIMS.filter(function(d){return d[0]===dim;})[0][1];
+  var opts=fdExOptions(dim);_fdExOpts=[];
+  var rows=opts.map(function(e){
+    var i=_fdExOpts.push([dim,e[0]])-1,on=_fdEx[dim]===e[0],sub=fdExSub(dim,e[0]);
+    return '<button type="button" class="fd-row fd-ex-opt'+(on?' on':'')+'" data-q="'+escHtmlFD((e[0]+' '+sub).toLowerCase())+'" onclick="fdExPickIdx('+i+')">'+
+      '<span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(fdExLabel(dim,e[0]))+'</span>'+(sub?'<span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span>':'')+'</span>'+
+      '<span class="fd-row-r">'+e[1]+'</span>'+(on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'')+'</button>';
+  }).join('');
+  var search=opts.length>8?'<label class="fd-search-field fd-ex-find"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4-4"/></svg><input type="search" placeholder="Find '+title.toLowerCase()+'" aria-label="Find '+title.toLowerCase()+'" autocomplete="off" oninput="fdExFind(this.value)"></label>':'';
+  var clear=_fdEx[dim]?'<button type="button" class="fd-row fd-ex-any" onclick="closeFdSheet();fdExSet(\''+dim+'\',null)"><span class="fd-row-l">Any '+title.toLowerCase()+'</span></button>':'';
+  openFdSheet(title,search+(opts.length?'<div class="fd-card fd-list" id="fdExOptList">'+clear+rows+'</div>':'<div class="fd-empty">Nothing matches the other filters.</div>'));
+}
+function fdExFind(q){
+  q=String(q||'').toLowerCase().trim();
+  document.querySelectorAll('#fdExOptList .fd-ex-opt').forEach(function(b){b.hidden=!!q&&b.getAttribute('data-q').indexOf(q)===-1;});
+}
+function fdExChips(){
+  return FD_EX_DIMS.map(function(d){
+    var v=_fdEx[d[0]];
+    if(!v)return '<button type="button" class="fd-ex-chip" onclick="fdExOpenPicker(\''+d[0]+'\')">'+d[1]+'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+    return '<span class="fd-ex-chip on"><button type="button" class="fd-ex-chip-v" onclick="fdExOpenPicker(\''+d[0]+'\')" aria-label="'+d[1]+': '+escHtmlFD(fdExLabel(d[0],v))+'. Change">'+escHtmlFD(fdExLabel(d[0],v))+'</button>'+
+      '<button type="button" class="fd-ex-chip-x" onclick="fdExSet(\''+d[0]+'\',null)" aria-label="Remove '+d[1].toLowerCase()+' filter"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>';
+  }).join('')+(fdExAny()?'<button type="button" class="fd-ex-reset" onclick="fdExReset()">Reset</button>':'');
+}
+// Tappable breakdown: picking a row adds that filter
+function fdExBreak(dim,title,data,n){
+  if(_fdEx[dim])return '';
+  var g={};data.forEach(function(f){
+    if(dim==='ap'){[f.dep,f.arr].forEach(function(k){if(k)g[k]=(g[k]||0)+1;});}
+    else{var k=fdExKey(dim,f);if(k)g[k]=(g[k]||0)+1;}
+  });
+  var e=Object.entries(g).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});
+  if(e.length<2)return '';
+  var mx=e[0][1];
+  return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>'+title+'</h3><span>'+e.length+'</span></div>'+e.slice(0,n).map(function(x){
+    var i=_fdExOpts.push([dim,x[0]])-1,sub=dim==='ap'?fdExSub('ap',x[0]):'';
+    return '<button type="button" class="fd-hbar" onclick="fdExPickIdx('+i+')"><span class="fd-hbar-top"><span>'+(sub?'<b>'+escHtmlFD(x[0])+'</b> <span class="fd-hbar-dim">'+escHtmlFD(sub)+'</span>':escHtmlFD(fdExLabel(dim,x[0])))+'</span><span class="fd-hbar-n">'+x[1]+'</span></span><span class="fd-hbar-t"><span style="width:'+(x[1]/mx*100).toFixed(1)+'%"></span></span></button>';
+  }).join('')+'</div>';
+}
+function fdExSummary(data){
+  var A=fdAgg(data);
+  var title=FD_EX_DIMS.filter(function(d){return _fdEx[d[0]];}).map(function(d){return escHtmlFD(fdExLabel(d[0],_fdEx[d[0]]));}).join(' · ')||'All your flights';
+  var cell=function(v,l){return '<div class="fd-sum-c"><div class="fd-sum-v">'+v+'</div><div class="fd-sum-l">'+l+'</div></div>';};
+  var extra=[];
+  if(_fdEx.route){
+    var p=_fdEx.route.split('-'),ab=data.filter(function(f){return f.dep===p[0];}).length;
+    extra.push(escHtmlFD(p[0]+' → '+p[1])+' <b>'+ab+'</b> · '+escHtmlFD(p[1]+' → '+p[0])+' <b>'+(data.length-ab)+'</b>');
+  }
+  if(data.length){
+    var srt=fdSortByDate(data.slice()),last=srt[0],first=srt[srt.length-1];
+    if(data.length>1)extra.push('First '+escHtmlFD(fdDateStr(first))+' · last '+escHtmlFD(fdDateStr(last)));
+    var hn=data.filter(function(f){return f.h>0;});
+    if(hn.length&&(_fdEx.route||_fdEx.ac)){var avg=hn.reduce(function(s,f){return s+f.h;},0)/hn.length;extra.push('Average flight '+Math.floor(avg)+'h '+String(Math.round((avg%1)*60)).padStart(2,'0')+'m');}
+  }
+  return '<div class="fd-card fd-ins fd-sum-card"><div class="fd-ins-h"><h3>'+title+'</h3></div><div class="fd-sum">'+
+    cell(data.length.toLocaleString(),data.length===1?'flight':'flights')+cell(fdCompact(A.mi),'miles')+cell(Math.round(A.h).toLocaleString()+'h','in the air')+cell(A.ap,'airports')+'</div>'+
+    (extra.length?'<div class="fd-ex-facts">'+extra.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div>':'')+'</div>';
+}
+function fdExYears(data){
+  if(_fdEx.year||!fdExAny())return '';
+  var by={};data.forEach(function(f){var k=fdExKey('year',f);if(k)by[k]=(by[k]||0)+1;});
+  var ys=Object.keys(by).sort();if(ys.length<2)return '';
+  var mx=Math.max.apply(null,ys.map(function(y){return by[y];}));
+  return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>By year</h3><span>tap a year</span></div><div class="fd-ycols fd-ex-ycols">'+ys.map(function(y){
+    var i=_fdExOpts.push(['year',y])-1;
+    return '<button type="button" class="fd-ycol" onclick="fdExPickIdx('+i+')" aria-label="'+y+': '+by[y]+' flights"><span class="fd-mbar-v">'+by[y]+'</span><span class="fd-mbar-f" style="height:'+Math.max(6,Math.round(by[y]/mx*64))+'px"></span><span class="fd-ycol-l">'+y+'</span></button>';
+  }).join('')+'</div></div>';
+}
+function fdExFlights(data){
+  if(!fdExAny()||!data.length)return '';
+  var fl=fdSortByDate(data.slice()),show=fl.slice(0,8);
+  _fdListSets.exall={t:'Flights',f:fl};
+  return '<div class="fd-card fd-list fd-ex-fl"><div class="fd-ins-h fd-ex-fl-h"><h3>Flights</h3><span>'+fl.length+'</span></div>'+show.map(function(f){
+    var sub=[fdDateStr(f),[f.airline&&f.airline!=='Unknown'?f.airline:'',f.fn||''].filter(Boolean).join(' '),fdAcType(f)||''].filter(Boolean).join(' · ');
+    return '<button type="button" class="fd-row" onclick="openFlightDetail(\''+fdEscJs(String(f.id))+'\')"><span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(f.dep)+' → '+escHtmlFD(f.arr)+'</span><span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span></span>'+fdChev()+'</button>';
+  }).join('')+(fl.length>show.length?'<button type="button" class="fd-row fd-ex-more" onclick="fdOpenSet(\'exall\')"><span class="fd-row-l">See all '+fl.length+' flights</span>'+fdChev()+'</button>':'')+'</div>';
+}
+function fdExDrawMap(data){
+  var el=document.getElementById('fdExMap');if(!el||typeof L==='undefined')return;
+  if(!_fdExMap||_fdExMap.getContainer()!==el){
+    if(_fdExMap){try{_fdExMap.remove();}catch(e){}}
+    _fdExMap=L.map(el,{center:[30,-20],zoom:2,worldCopyJump:true,zoomControl:false,attributionControl:false,preferCanvas:true,zoomSnap:0.25,minZoom:1});
+    fdAddTiles(_fdExMap);
+    _fdExMap.on('click',function(){if(_fdEx.ap)fdExSet('ap',null);});
+    _fdExFitKey='';
+  }
+  var m=_fdExMap;m.invalidateSize();
+  _fdExLayers.forEach(function(l){m.removeLayer(l);});_fdExLayers=[];
+  var coral=getThemeColor('--coral')||'#ff6b6b',violet=getThemeColor('--violet')||'#c44dff',dark=document.body.classList.contains('dark-mode');
+  var rm={},cnt={},pts=[];
+  data.forEach(function(f){var k=fdExKey('route',f);if(!k)return;rm[k]=(rm[k]||0)+1;cnt[f.dep]=(cnt[f.dep]||0)+1;cnt[f.arr]=(cnt[f.arr]||0)+1;});
+  Object.keys(rm).forEach(function(k){
+    var p=k.split('-'),A=AIRPORTS[p[0]],B=AIRPORTS[p[1]];if(!A||!B)return;
+    var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);pts=pts.concat([arc[0],arc[Math.floor(arc.length/2)],arc[arc.length-1]]);
+    _fdExLayers.push(L.polyline(arc,{color:coral,weight:Math.min(1.6+rm[k]*0.35,4.5),opacity:0.75,lineCap:'round',interactive:false}).addTo(m));
+  });
+  var codes=Object.keys(cnt),labels=codes.length<=(fdExAny()?12:4);
+  codes.forEach(function(c){
+    var ap=AIRPORTS[c];if(!ap)return;var on=_fdEx.ap===c;
+    var mk=L.circleMarker([ap.lat,ap.lon],{radius:on?8:Math.max(3.5,Math.min(7,3+cnt[c]*0.3)),fillColor:on?violet:coral,fillOpacity:1,color:dark?'#1b1920':'#fff',weight:2}).addTo(m);
+    if(labels)mk.bindTooltip(c,{permanent:true,direction:'top',offset:[0,-6],className:'fd-ex-tip'});
+    mk.on('click',function(e){L.DomEvent.stopPropagation(e);fdExSet('ap',_fdEx.ap===c?null:c);});
+    _fdExLayers.push(mk);
+  });
+  var key=Object.keys(rm).sort().join(',');
+  if(key!==_fdExFitKey){
+    _fdExFitKey=key;
+    if(pts.length)m.flyToBounds(L.latLngBounds(pts),{padding:[28,28],maxZoom:7,duration:0.6});else m.setView([30,-20],1.5);
+  }
+}
+function fdRenderExplore(){
+  var pane=document.getElementById('trendsExplorePane');if(!pane)return;
+  _fdExDirty=false;
+  if(!flightData||!flightData.length){pane.innerHTML='<div class="fd-empty">Log a few flights to explore them here.</div>';_fdExMap=null;return;}
+  if(!document.getElementById('fdExMap')){
+    pane.innerHTML='<div class="fd-trends fd-ex"><div class="fd-card fd-ex-mapcard"><div id="fdExMap" aria-label="Map of the flights that match your filters"></div></div>'+
+      '<div class="fd-ex-chips" id="fdExChips" role="group" aria-label="Filters"></div><div id="fdExBody" class="fd-trends"></div></div>';
+  }
+  // drop filters that no longer match anything (e.g. after deleting a flight)
+  FD_EX_DIMS.forEach(function(d){var v=_fdEx[d[0]];if(v&&!flightData.some(function(f){return d[0]==='ap'?(f.dep===v||f.arr===v):fdExKey(d[0],f)===v;}))_fdEx[d[0]]=null;});
+  var data=flightData.filter(function(f){return fdExMatch(f);});
+  _fdExOpts=[];
+  document.getElementById('fdExChips').innerHTML=fdExChips();
+  var hint=fdExAny()?'':'<div class="fd-ex-hint">Tap a filter above, a dot on the map, or a row below to dig in.</div>';
+  document.getElementById('fdExBody').innerHTML=hint+fdExSummary(data)+fdExYears(data)+
+    fdExBreak('route','Routes',data,5)+fdExBreak('airline','Airlines',data,5)+fdExBreak('ac','Aircraft',data,5)+
+    (fdExAny()?fdExBreak('ap','Airports',data,5):'')+fdExFlights(data);
+  if(currentScreen==='trends')requestAnimationFrame(function(){fdExDrawMap(data);});
 }
 // "You've flown 13 aircraft types Abby hasn't." Drops a side that is 0; nothing when both are.
 function fdCmpDiffFoot(name,onlyA,onlyB,one,many,verb){
@@ -9429,7 +9625,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Map and 3D globe</div><div class="fd-set-s fd-help-b">Your routes are drawn on the My Log map. Tap an airport to filter everything to it, tap <b>Expand</b> for a full screen map, or <b>3D globe</b> to spin your route network.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Dashboard and Flights</div><div class="fd-set-s fd-help-b">Dashboard shows your totals. Tap a stat card for a breakdown by year, airline and more. Flights lists every flight with search and date filters.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Trends</div><div class="fd-set-s fd-help-b">The Trends tab shows your flying over time, your top routes and airports, and how you rank against friends by miles, flights, hours and airports. Tap a friend to compare head to head.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Trends</div><div class="fd-set-s fd-help-b">The Trends tab shows your flying over time, your top routes and airports, and how you rank against friends by miles, flights, hours and airports. Tap a friend to compare head to head. Explore lets you tap filters for a route, airline, aircraft, airport or year and see those flights on a map with their stats.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Filters</div><div class="fd-set-s fd-help-b">Tap a bar in Airline, Aircraft or Manufacturer to filter your log. Tap <b>Clear</b> in the tab bar to reset.</div></div>
     </div>
     <div class="fd-set-h">Friends</div>
