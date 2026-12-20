@@ -19,20 +19,20 @@ declare
   prev text;
   merged text[];
 begin
-  if nullif(btrim(new.date), '') is distinct from nullif(btrim(old.date), '') then keys := keys || 'date'; end if;
-  if nullif(btrim(new.airline), '') is distinct from nullif(btrim(old.airline), '') then keys := keys || 'airline'; end if;
-  if nullif(btrim(new.fn), '') is distinct from nullif(btrim(old.fn), '') then keys := keys || 'fn'; end if;
-  if upper(nullif(btrim(new.dep), '')) is distinct from upper(nullif(btrim(old.dep), '')) then keys := keys || 'dep'; end if;
-  if upper(nullif(btrim(new.arr), '')) is distinct from upper(nullif(btrim(old.arr), '')) then keys := keys || 'arr'; end if;
-  if nullif(btrim(new.ac), '') is distinct from nullif(btrim(old.ac), '') then keys := keys || 'ac'; end if;
-  if nullif(btrim(new.acs), '') is distinct from nullif(btrim(old.acs), '') then keys := keys || 'acs'; end if;
-  if nullif(btrim(new.mfr), '') is distinct from nullif(btrim(old.mfr), '') then keys := keys || 'mfr'; end if;
-  if upper(nullif(btrim(new.reg), '')) is distinct from upper(nullif(btrim(old.reg), '')) then keys := keys || 'reg'; end if;
-  if nullif(new.h, 0) is distinct from nullif(old.h, 0) then keys := keys || 'h'; end if;
-  if nullif(new.km, 0) is distinct from nullif(old.km, 0) then keys := keys || 'km'; end if;
+  if nullif(btrim(new.date), '') is distinct from nullif(btrim(old.date), '') then keys := array_append(keys, 'date'); end if;
+  if nullif(btrim(new.airline), '') is distinct from nullif(btrim(old.airline), '') then keys := array_append(keys, 'airline'); end if;
+  if nullif(btrim(new.fn), '') is distinct from nullif(btrim(old.fn), '') then keys := array_append(keys, 'fn'); end if;
+  if upper(nullif(btrim(new.dep), '')) is distinct from upper(nullif(btrim(old.dep), '')) then keys := array_append(keys, 'dep'); end if;
+  if upper(nullif(btrim(new.arr), '')) is distinct from upper(nullif(btrim(old.arr), '')) then keys := array_append(keys, 'arr'); end if;
+  if nullif(btrim(new.ac), '') is distinct from nullif(btrim(old.ac), '') then keys := array_append(keys, 'ac'); end if;
+  if nullif(btrim(new.acs), '') is distinct from nullif(btrim(old.acs), '') then keys := array_append(keys, 'acs'); end if;
+  if nullif(btrim(new.mfr), '') is distinct from nullif(btrim(old.mfr), '') then keys := array_append(keys, 'mfr'); end if;
+  if upper(nullif(btrim(new.reg), '')) is distinct from upper(nullif(btrim(old.reg), '')) then keys := array_append(keys, 'reg'); end if;
+  if nullif(new.h, 0) is distinct from nullif(old.h, 0) then keys := array_append(keys, 'h'); end if;
+  if nullif(new.km, 0) is distinct from nullif(old.km, 0) then keys := array_append(keys, 'km'); end if;
   if nullif(btrim(new.image_url), '') is not null
      and split_part(new.image_url, '?', 1) is distinct from split_part(coalesce(old.image_url, ''), '?', 1) then
-    keys := keys || 'photo';
+    keys := array_append(keys, 'photo');
   end if;
   if cardinality(keys) = 0 then return new; end if;
 
