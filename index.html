@@ -8427,6 +8427,7 @@ function fdExDrawMap(data){
     _fdExMap=L.map(el,{center:[30,-20],zoom:2,worldCopyJump:true,zoomControl:false,attributionControl:false,preferCanvas:true,zoomSnap:0.25,minZoom:1});
     fdAddTiles(_fdExMap);
     _fdExMap.on('click',function(){if(_fdEx.ap)fdExSet('ap',null);});
+    _fdExMap.on('zoomend moveend',fdExLabelLayout);
     _fdExFitKey='';
   }
   var m=_fdExMap;m.invalidateSize();
@@ -8439,11 +8440,11 @@ function fdExDrawMap(data){
     var arc=geodesicArc(A.lat,A.lon,B.lat,B.lon);pts=pts.concat([arc[0],arc[Math.floor(arc.length/2)],arc[arc.length-1]]);
     _fdExLayers.push(L.polyline(arc,{color:coral,weight:Math.min(1.6+rm[k]*0.35,4.5),opacity:0.75,lineCap:'round',interactive:false}).addTo(m));
   });
-  var codes=Object.keys(cnt),labels=codes.length<=(fdExAny()?12:4);
+  var codes=Object.keys(cnt).sort(function(a,b){return (_fdEx.ap===b)-(_fdEx.ap===a)||cnt[b]-cnt[a];});_fdExLabelMks=[];
   codes.forEach(function(c){
     var ap=AIRPORTS[c];if(!ap)return;var on=_fdEx.ap===c;
     var mk=L.circleMarker([ap.lat,ap.lon],{radius:on?8:Math.max(3.5,Math.min(7,3+cnt[c]*0.3)),fillColor:on?violet:coral,fillOpacity:1,color:dark?'#1b1920':'#fff',weight:2}).addTo(m);
-    if(labels)mk.bindTooltip(c,{permanent:true,direction:'top',offset:[0,-6],className:'fd-ex-tip'});
+    mk.bindTooltip(c,{permanent:true,direction:'top',offset:[0,-6],className:'fd-ex-tip'});_fdExLabelMks.push(mk);
     mk.on('click',function(e){L.DomEvent.stopPropagation(e);fdExSet('ap',_fdEx.ap===c?null:c);});
     _fdExLayers.push(mk);
   });
@@ -8452,6 +8453,19 @@ function fdExDrawMap(data){
     _fdExFitKey=key;
     if(pts.length)m.flyToBounds(L.latLngBounds(pts),{padding:[28,28],maxZoom:7,duration:0.6});else m.setView([30,-20],1.5);
   }
+  fdExLabelLayout();
+}
+// Airport codes on the Explore map: busiest first, any label that would overlap one already shown is hidden; zooming in spreads them out so more appear
+var _fdExLabelMks=[];
+function fdExLabelLayout(){
+  if(!_fdExMap)return;var placed=[];
+  _fdExLabelMks.forEach(function(mk){
+    var t=mk.getTooltip();if(!t)return;var el=t.getElement();
+    var p=_fdExMap.latLngToContainerPoint(mk.getLatLng());
+    var ok=!placed.some(function(q){return Math.abs(q.x-p.x)<40&&Math.abs(q.y-p.y)<26;});
+    if(ok)placed.push(p);
+    if(el)el.style.visibility=ok?'':'hidden';
+  });
 }
 function fdRenderExplore(){
   var pane=document.getElementById('trendsExplorePane');if(!pane)return;
