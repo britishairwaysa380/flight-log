@@ -7026,8 +7026,28 @@ async function renderStoryComments(flightId){
     return;
   }
   var uids=[...new Set(comments.map(function(c){return c.user_id;}))];
-  var pRes=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',uids);
-  var pm={};(pRes.data||[]).forEach(function(p){pm[p.id]=p;});
+  var cids=comments.map(function(c){return c.id;});
+  var both=await Promise.all([
+    sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').in('id',uids),
+    sb.from('flight_comment_likes').select('comment_id,user_id').in('comment_id',cids)
+  ]);
+  var pm={};(both[0].data||[]).forEach(function(p){pm[p.id]=p;});
+  var likeN={},likedByMe={};
+  (both[1].data||[]).forEach(function(l){
+    likeN[l.comment_id]=(likeN[l.comment_id]||0)+1;
+    if(currentUser&&l.user_id===currentUser.id) likedByMe[l.comment_id]=true;
+  });
+  var me=currentUser&&currentUser.id;
+  var actBtn='background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0;margin-right:12px';
+  function actions(c,replyTo){
+    var liked=!!likedByMe[c.id],n=likeN[c.id]||0;
+    return '<div class="fd-cm-actions" style="display:flex;align-items:center">'+
+      '<button class="fd-cm-like'+(liked?' liked':'')+'" data-cid="'+fdEscJs(c.id)+'" data-n="'+n+'" onclick="fdToggleCommentLike(this)" aria-label="'+(liked?'Unlike':'Like')+' comment" aria-pressed="'+liked+'" style="'+actBtn+';display:inline-flex;align-items:center;gap:3px;color:'+(liked?'var(--coral)':'var(--ink-light)')+'">'+
+        fdIcon('heart',12,liked)+'<span class="fd-cm-like-n">'+(n||'')+'</span></button>'+
+      (replyTo?'<button onclick="storySetReply(\''+fdEscJs(replyTo.id)+'\',\''+fdEscJs(replyTo.name)+'\')" style="'+actBtn+'">Reply</button>':'')+
+      (me&&c.user_id===me?'<button class="fd-cm-del" data-cid="'+fdEscJs(c.id)+'" onclick="fdDeleteComment(this,'+parseInt(flightId)+')" style="'+actBtn+'">Delete</button>':'')+
+      '</div>';
+  }
   var topLevel=comments.filter(function(c){return !c.parent_comment_id;});
   var replies=comments.filter(function(c){return !!c.parent_comment_id;});
   content.innerHTML='<div style="padding:6px 0">'+topLevel.map(function(c){
@@ -7039,7 +7059,7 @@ async function renderStoryComments(flightId){
       '<div style="flex:1;min-width:0">'+
       '<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--coral);cursor:pointer" onclick="closeStoryOverlay();loadProfile(\''+c.user_id+'\')">@'+escHtmlFD((p.username||'user'))+'</span>'+
       '<span style="font-size:0.82rem;color:var(--ink);margin-left:6px;line-height:1.4">'+formatCommentText(c.content||'')+'</span>'+
-      '<div><button onclick="storySetReply(\''+c.id+'\',\''+fdEscJs((p.username||'user'))+'\')" style="background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0">Reply</button></div>'+
+      actions(c,{id:c.id,name:p.username||'user'})+
       '</div></div>'+
       (cReplies.length?'<div style="margin-left:34px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:2px">'+
       cReplies.map(function(r){
@@ -7049,9 +7069,52 @@ async function renderStoryComments(flightId){
           '<div style="flex:1;min-width:0">'+
           '<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--coral)">@'+escHtmlFD((rp.username||'user'))+'</span>'+
           '<span style="font-size:0.78rem;color:var(--ink);margin-left:5px;line-height:1.4">'+formatCommentText(r.content||'')+'</span>'+
+          actions(r,{id:c.id,name:rp.username||'user'})+
           '</div></div>';
       }).join('')+'</div>':'')+'</div>';
   }).join('')+'</div>';
+}
+
+// Like / unlike a comment (optimistic; reverts if the server says no)
+async function fdToggleCommentLike(btn){
+  if(!currentUser||btn.dataset.busy) return;
+  btn.dataset.busy='1';
+  var cid=btn.dataset.cid,was=btn.classList.contains('liked'),n=parseInt(btn.dataset.n)||0;
+  function paint(liked,count){
+    btn.classList.toggle('liked',liked);
+    btn.dataset.n=count;
+    btn.style.color=liked?'var(--coral)':'var(--ink-light)';
+    btn.setAttribute('aria-pressed',liked);
+    btn.setAttribute('aria-label',(liked?'Unlike':'Like')+' comment');
+    btn.innerHTML=fdIcon('heart',12,liked)+'<span class="fd-cm-like-n">'+(count||'')+'</span>';
+  }
+  paint(!was,was?Math.max(0,n-1):n+1);
+  var r=was
+    ? await sb.from('flight_comment_likes').delete().eq('comment_id',cid).eq('user_id',currentUser.id)
+    : await sb.from('flight_comment_likes').insert({comment_id:cid,user_id:currentUser.id});
+  if(r.error&&!(!was&&r.error.code==='23505')){paint(was,n);showToast('Couldn\u2019t update that like. Try again.',true);}
+  delete btn.dataset.busy;
+}
+
+// Delete your own comment: first tap arms, second tap (within 3s) deletes
+async function fdDeleteComment(btn,flightId){
+  if(!btn.dataset.armed){
+    btn.dataset.armed='1';btn.textContent='Tap again to delete';btn.style.color='var(--coral)';
+    setTimeout(function(){if(btn.isConnected&&btn.dataset.armed==='1'){delete btn.dataset.armed;btn.textContent='Delete';btn.style.color='var(--ink-light)';}},3000);
+    return;
+  }
+  btn.dataset.armed='2';btn.textContent='Deleting\u2026';
+  var r=await sb.from('flight_comments').delete().eq('id',btn.dataset.cid).eq('user_id',currentUser.id).select('id');
+  if(r.error||!r.data||!r.data.length){
+    delete btn.dataset.armed;btn.textContent='Delete';btn.style.color='var(--ink-light)';
+    showToast('Couldn\u2019t delete that comment. Try again.',true);return;
+  }
+  // Recount (replies are removed with their parent)
+  var cr=await sb.from('flight_comments').select('id',{count:'exact',head:true}).eq('flight_id',flightId);
+  var countEl=document.getElementById('storyCommentCount');
+  if(countEl&&typeof cr.count==='number') countEl.textContent=cr.count;
+  await renderStoryComments(flightId);
+  showToast('Comment deleted');
 }
 
 function storySetReply(commentId,username){
@@ -9368,7 +9431,7 @@ function checkAccountSuspension(profile){
     </div>
     <div class="fd-set-h">Friends</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. On the Social tab, use the search box to find people by name or username. Swipe left or right to move between tabs.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. Tap the heart under a comment to like it, and tap Delete under your own comment to remove it. On the Social tab, use the search box to find people by name or username. Swipe left or right to move between tabs.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Followers and following</div><div class="fd-set-s fd-help-b">On a profile, tap Followers or Following to see the full list with search. You can follow people back, and remove a follower with the <b>⋯</b> button. They aren’t told.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Social tab shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">@Mentions</div><div class="fd-set-s fd-help-b">Type <b>@</b> in a comment to mention someone. They get a notification.</div></div>
