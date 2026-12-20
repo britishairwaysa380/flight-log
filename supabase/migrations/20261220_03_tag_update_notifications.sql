@@ -18,57 +18,78 @@ declare
   differs text[];
   prev text;
   merged text[];
+  dn date;
+  dc date;
 begin
-  if nullif(btrim(new.date), '') is distinct from nullif(btrim(old.date), '') then keys := array_append(keys, 'date'); end if;
-  if nullif(btrim(new.airline), '') is distinct from nullif(btrim(old.airline), '') then keys := array_append(keys, 'airline'); end if;
-  if nullif(btrim(new.fn), '') is distinct from nullif(btrim(old.fn), '') then keys := array_append(keys, 'fn'); end if;
-  if upper(nullif(btrim(new.dep), '')) is distinct from upper(nullif(btrim(old.dep), '')) then keys := array_append(keys, 'dep'); end if;
-  if upper(nullif(btrim(new.arr), '')) is distinct from upper(nullif(btrim(old.arr), '')) then keys := array_append(keys, 'arr'); end if;
-  if nullif(btrim(new.ac), '') is distinct from nullif(btrim(old.ac), '') then keys := array_append(keys, 'ac'); end if;
-  if nullif(btrim(new.acs), '') is distinct from nullif(btrim(old.acs), '') then keys := array_append(keys, 'acs'); end if;
-  if nullif(btrim(new.mfr), '') is distinct from nullif(btrim(old.mfr), '') then keys := array_append(keys, 'mfr'); end if;
-  if upper(nullif(btrim(new.reg), '')) is distinct from upper(nullif(btrim(old.reg), '')) then keys := array_append(keys, 'reg'); end if;
-  if nullif(new.h, 0) is distinct from nullif(old.h, 0) then keys := array_append(keys, 'h'); end if;
-  if nullif(new.km, 0) is distinct from nullif(old.km, 0) then keys := array_append(keys, 'km'); end if;
-  if nullif(btrim(new.image_url), '') is not null
-     and split_part(new.image_url, '?', 1) is distinct from split_part(coalesce(old.image_url, ''), '?', 1) then
-    keys := array_append(keys, 'photo');
-  end if;
-  if cardinality(keys) = 0 then return new; end if;
+  -- Never let a notification problem block saving the flight.
+  begin
+    if nullif(btrim(new.date), '') is distinct from nullif(btrim(old.date), '') then keys := array_append(keys, 'date'); end if;
+    if nullif(btrim(new.airline), '') is distinct from nullif(btrim(old.airline), '') then keys := array_append(keys, 'airline'); end if;
+    if upper(nullif(btrim(new.fn), '')) is distinct from upper(nullif(btrim(old.fn), '')) then keys := array_append(keys, 'fn'); end if;
+    if upper(nullif(btrim(new.dep), '')) is distinct from upper(nullif(btrim(old.dep), '')) then keys := array_append(keys, 'dep'); end if;
+    if upper(nullif(btrim(new.arr), '')) is distinct from upper(nullif(btrim(old.arr), '')) then keys := array_append(keys, 'arr'); end if;
+    if nullif(btrim(new.ac), '') is distinct from nullif(btrim(old.ac), '') then keys := array_append(keys, 'ac'); end if;
+    if nullif(btrim(new.acs), '') is distinct from nullif(btrim(old.acs), '') then keys := array_append(keys, 'acs'); end if;
+    if nullif(btrim(new.mfr), '') is distinct from nullif(btrim(old.mfr), '') then keys := array_append(keys, 'mfr'); end if;
+    if upper(nullif(btrim(new.reg), '')) is distinct from upper(nullif(btrim(old.reg), '')) then keys := array_append(keys, 'reg'); end if;
+    if nullif(new.h, 0) is distinct from nullif(old.h, 0) then keys := array_append(keys, 'h'); end if;
+    if nullif(new.km, 0) is distinct from nullif(old.km, 0) then keys := array_append(keys, 'km'); end if;
+    if nullif(btrim(new.image_url), '') is not null
+       and split_part(new.image_url, '?', 1) is distinct from split_part(coalesce(old.image_url, ''), '?', 1) then
+      keys := array_append(keys, 'photo');
+    end if;
+    if cardinality(keys) = 0 then return new; end if;
 
-  for t in select tagged_user_id, copy_flight_id from public.flight_tags
-            where flight_id = new.id and status = 'accepted' and copy_flight_id is not null loop
-    select * into c from public.flights where id = t.copy_flight_id and user_id = t.tagged_user_id;
-    if not found then continue; end if;
-    -- Only the changed fields that their copy doesn't already match.
-    differs := array(select k from unnest(keys) k where case k
-      when 'date'    then coalesce(private.fd_flight_day(c.date) is distinct from private.fd_flight_day(new.date)
-                                   or (private.fd_flight_day(new.date) is null and nullif(btrim(c.date), '') is distinct from nullif(btrim(new.date), '')), true)
-      when 'airline' then nullif(btrim(c.airline), '') is distinct from nullif(btrim(new.airline), '')
-      when 'fn'      then upper(nullif(btrim(c.fn), '')) is distinct from upper(nullif(btrim(new.fn), ''))
-      when 'dep'     then upper(nullif(btrim(c.dep), '')) is distinct from upper(nullif(btrim(new.dep), ''))
-      when 'arr'     then upper(nullif(btrim(c.arr), '')) is distinct from upper(nullif(btrim(new.arr), ''))
-      when 'ac'      then nullif(btrim(c.ac), '') is distinct from nullif(btrim(new.ac), '')
-      when 'acs'     then nullif(btrim(c.acs), '') is distinct from nullif(btrim(new.acs), '')
-      when 'mfr'     then nullif(btrim(c.mfr), '') is distinct from nullif(btrim(new.mfr), '')
-      when 'reg'     then upper(nullif(btrim(c.reg), '')) is distinct from upper(nullif(btrim(new.reg), ''))
-      when 'h'       then nullif(c.h, 0) is distinct from nullif(new.h, 0)
-      when 'km'      then nullif(c.km, 0) is distinct from nullif(new.km, 0)
-      when 'photo'   then true
-      else false end);
-    if cardinality(differs) = 0 then continue; end if;
+    dn := null;
+    begin
+      if btrim(new.date) ~ '^\d{4}-\d{2}-\d{2}' then dn := substr(btrim(new.date), 1, 10)::date;
+      elsif btrim(new.date) ~ '^[A-Za-z]{3,9}\.? \d{1,2},? \d{4}$' then dn := to_date(replace(replace(btrim(new.date), '.', ''), ',', ''), 'Mon DD YYYY');
+      end if;
+    exception when others then dn := null;
+    end;
 
-    -- One notification per flight: fold into an unread one that is already there.
-    select detail into prev from public.notifications
-     where user_id = t.tagged_user_id and actor_id = new.user_id and type = 'flight_updated'
-       and flight_id = new.id and not coalesce(read, false)
-     order by created_at desc limit 1;
-    merged := array(select distinct k from unnest(differs || string_to_array(coalesce(prev, ''), ',')) k where k <> '');
-    delete from public.notifications
-     where user_id = t.tagged_user_id and actor_id = new.user_id and type = 'flight_updated' and flight_id = new.id;
-    insert into public.notifications(user_id, actor_id, type, flight_id, detail)
-    values (t.tagged_user_id, new.user_id, 'flight_updated', new.id, array_to_string(merged, ','));
-  end loop;
+    for t in select tagged_user_id, copy_flight_id from public.flight_tags
+              where flight_id = new.id and status = 'accepted' and copy_flight_id is not null loop
+      select * into c from public.flights where id = t.copy_flight_id and user_id = t.tagged_user_id;
+      if not found then continue; end if;
+      dc := null;
+      begin
+        if btrim(c.date) ~ '^\d{4}-\d{2}-\d{2}' then dc := substr(btrim(c.date), 1, 10)::date;
+        elsif btrim(c.date) ~ '^[A-Za-z]{3,9}\.? \d{1,2},? \d{4}$' then dc := to_date(replace(replace(btrim(c.date), '.', ''), ',', ''), 'Mon DD YYYY');
+        end if;
+      exception when others then dc := null;
+      end;
+      differs := array(select k from unnest(keys) k where case k
+        when 'date'    then case when dn is not null and dc is not null then dn <> dc
+                             else nullif(btrim(c.date), '') is distinct from nullif(btrim(new.date), '') end
+        when 'airline' then nullif(btrim(c.airline), '') is distinct from nullif(btrim(new.airline), '')
+        when 'fn'      then upper(nullif(btrim(c.fn), '')) is distinct from upper(nullif(btrim(new.fn), ''))
+        when 'dep'     then upper(nullif(btrim(c.dep), '')) is distinct from upper(nullif(btrim(new.dep), ''))
+        when 'arr'     then upper(nullif(btrim(c.arr), '')) is distinct from upper(nullif(btrim(new.arr), ''))
+        when 'ac'      then nullif(btrim(c.ac), '') is distinct from nullif(btrim(new.ac), '')
+        when 'acs'     then nullif(btrim(c.acs), '') is distinct from nullif(btrim(new.acs), '')
+        when 'mfr'     then nullif(btrim(c.mfr), '') is distinct from nullif(btrim(new.mfr), '')
+        when 'reg'     then upper(nullif(btrim(c.reg), '')) is distinct from upper(nullif(btrim(new.reg), ''))
+        when 'h'       then nullif(c.h, 0) is distinct from nullif(new.h, 0)
+        when 'km'      then nullif(c.km, 0) is distinct from nullif(new.km, 0)
+        when 'photo'   then true
+        else false end);
+      if cardinality(differs) = 0 then continue; end if;
+
+      prev := null;
+      select detail into prev from public.notifications
+       where user_id = t.tagged_user_id and actor_id = new.user_id and type = 'flight_updated'
+         and flight_id = new.id and not coalesce(read, false)
+       order by created_at desc limit 1;
+      merged := array(select distinct k from unnest(differs || string_to_array(coalesce(prev, ''), ',')) k where k <> '');
+      delete from public.notifications
+       where user_id = t.tagged_user_id and actor_id = new.user_id and type = 'flight_updated' and flight_id = new.id;
+      insert into public.notifications(user_id, actor_id, type, flight_id, detail)
+      values (t.tagged_user_id, new.user_id, 'flight_updated', new.id, array_to_string(merged, ','));
+    end loop;
+  exception when others then
+    raise warning 'flights_notify_tag_update skipped: %', sqlerrm;
+  end;
   return new;
 end $$;
 revoke all on function public.flights_notify_tag_update() from public, anon, authenticated;
