@@ -1851,16 +1851,17 @@ body.fd #sf-date-field.af-invalid{box-shadow:inset 0 0 0 2px #e5484d;border-radi
 /* ══ Trends > Explore ══ */
 .fd-ex-mapcard{padding:0!important;overflow:hidden;margin:0!important;isolation:isolate}
 #fdExMap{height:240px;width:100%}
-.fd-ex-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;align-items:center}
+.fd-ex-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0}
 .fd-ex-chips::-webkit-scrollbar{display:none}
-.fd-ex-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0.5px solid var(--fd-line);background:var(--fd-card);color:var(--fd-ink);font:500 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.fd-ex-chip{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0.5px solid var(--fd-line);background:var(--fd-card);color:var(--fd-ink);font:500 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
 .fd-ex-chip svg{color:var(--fd-dim)}
 .fd-ex-chip.on{padding:0;gap:0;background:var(--fd-ink);border-color:transparent}
 .fd-ex-chip-v,.fd-ex-chip-x{height:34px;border:none;background:none;color:var(--fd-card);font:600 14px 'Inter',sans-serif;cursor:pointer;display:inline-flex;align-items:center}
-.fd-ex-chip-v{padding:0 4px 0 14px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fd-ex-chip-x{padding:0 11px 0 6px;opacity:.75}
+.fd-ex-chip-v{flex:1;min-width:0;padding:0 0 0 12px;display:block!important;line-height:34px;font-size:13px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.fd-ex-chip-x{flex:none;padding:0 9px 0 2px;opacity:.75}
 .fd-ex-chip-x svg{color:var(--fd-card)}
-.fd-ex-reset{flex:none;height:34px;padding:0 8px;border:none;background:none;color:var(--coral);font:600 14px 'Inter',sans-serif;cursor:pointer}
+.fd-ex-reset{height:34px;padding:0 8px;border-radius:999px;border:0.5px dashed var(--fd-line);background:none;color:var(--coral);font:600 14px 'Inter',sans-serif;cursor:pointer}
+.fd-ex-reset:disabled{color:var(--fd-dim);opacity:.5;cursor:default}
 .fd-ex-hint{font:400 13px/1.4 'Inter',sans-serif;color:var(--fd-dim);padding:0 4px}
 .fd-ex-facts{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--fd-line);font:400 13px/1.6 'Inter',sans-serif;color:var(--fd-dim)}
 .fd-ex-facts b{color:var(--fd-ink);font-weight:600}
@@ -8361,11 +8362,11 @@ function fdExFind(q){
 }
 function fdExChips(){
   return FD_EX_DIMS.map(function(d){
-    var v=_fdEx[d[0]];
+    var v=_fdEx[d[0]];var cl=d[0]==='route'?String(v||'').replace('-','–'):fdExLabel(d[0],v||'');
     if(!v)return '<button type="button" class="fd-ex-chip" onclick="fdExOpenPicker(\''+d[0]+'\')">'+d[1]+'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
-    return '<span class="fd-ex-chip on"><button type="button" class="fd-ex-chip-v" onclick="fdExOpenPicker(\''+d[0]+'\')" aria-label="'+d[1]+': '+escHtmlFD(fdExLabel(d[0],v))+'. Change">'+escHtmlFD(fdExLabel(d[0],v))+'</button>'+
+    return '<span class="fd-ex-chip on"><button type="button" class="fd-ex-chip-v" onclick="fdExOpenPicker(\''+d[0]+'\')" aria-label="'+d[1]+': '+escHtmlFD(fdExLabel(d[0],v))+'. Change">'+escHtmlFD(cl)+'</button>'+
       '<button type="button" class="fd-ex-chip-x" onclick="fdExSet(\''+d[0]+'\',null)" aria-label="Remove '+d[1].toLowerCase()+' filter"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>';
-  }).join('')+(fdExAny()?'<button type="button" class="fd-ex-reset" onclick="fdExReset()">Reset</button>':'');
+  }).join('')+'<button type="button" class="fd-ex-reset" onclick="fdExReset()"'+(fdExAny()?'':' disabled')+'>Reset</button>';
 }
 // Tappable breakdown: picking a row adds that filter
 function fdExBreak(dim,title,data,n){
