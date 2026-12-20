@@ -7039,11 +7039,14 @@ async function renderStoryComments(flightId){
   });
   var me=currentUser&&currentUser.id;
   var actBtn='background:none;border:none;font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-light);cursor:pointer;padding:2px 0;margin-right:12px';
-  function actions(c,replyTo){
+  // Heart on the right of each comment (Instagram style), count underneath
+  function likeCol(c){
     var liked=!!likedByMe[c.id],n=likeN[c.id]||0;
+    return '<button class="fd-cm-like'+(liked?' liked':'')+'" data-cid="'+fdEscJs(c.id)+'" data-n="'+n+'" onclick="fdToggleCommentLike(this)" aria-label="'+(liked?'Unlike':'Like')+' comment" aria-pressed="'+liked+'" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:2px 2px 0 6px;min-width:28px;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:var(--font-mono);font-size:0.55rem;line-height:1;color:'+(liked?'var(--coral)':'var(--ink-light)')+'">'+
+      fdIcon('heart',13,liked)+'<span class="fd-cm-like-n">'+(n||'')+'</span></button>';
+  }
+  function actions(c,replyTo){
     return '<div class="fd-cm-actions" style="display:flex;align-items:center">'+
-      '<button class="fd-cm-like'+(liked?' liked':'')+'" data-cid="'+fdEscJs(c.id)+'" data-n="'+n+'" onclick="fdToggleCommentLike(this)" aria-label="'+(liked?'Unlike':'Like')+' comment" aria-pressed="'+liked+'" style="'+actBtn+';display:inline-flex;align-items:center;gap:3px;color:'+(liked?'var(--coral)':'var(--ink-light)')+'">'+
-        fdIcon('heart',12,liked)+'<span class="fd-cm-like-n">'+(n||'')+'</span></button>'+
       (replyTo?'<button onclick="storySetReply(\''+fdEscJs(replyTo.id)+'\',\''+fdEscJs(replyTo.name)+'\')" style="'+actBtn+'">Reply</button>':'')+
       (me&&c.user_id===me?'<button class="fd-cm-del" data-cid="'+fdEscJs(c.id)+'" onclick="fdDeleteComment(this,'+parseInt(flightId)+')" style="'+actBtn+'">Delete</button>':'')+
       '</div>';
@@ -7060,7 +7063,7 @@ async function renderStoryComments(flightId){
       '<span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--coral);cursor:pointer" onclick="closeStoryOverlay();loadProfile(\''+c.user_id+'\')">@'+escHtmlFD((p.username||'user'))+'</span>'+
       '<span style="font-size:0.82rem;color:var(--ink);margin-left:6px;line-height:1.4">'+formatCommentText(c.content||'')+'</span>'+
       actions(c,{id:c.id,name:p.username||'user'})+
-      '</div></div>'+
+      '</div>'+likeCol(c)+'</div>'+
       (cReplies.length?'<div style="margin-left:34px;border-left:2px solid color-mix(in srgb,var(--coral) 15%,transparent);padding-left:10px;margin-top:2px">'+
       cReplies.map(function(r){
         var rp=pm[r.user_id]||{};
@@ -7070,7 +7073,7 @@ async function renderStoryComments(flightId){
           '<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--coral)">@'+escHtmlFD((rp.username||'user'))+'</span>'+
           '<span style="font-size:0.78rem;color:var(--ink);margin-left:5px;line-height:1.4">'+formatCommentText(r.content||'')+'</span>'+
           actions(r,{id:c.id,name:rp.username||'user'})+
-          '</div></div>';
+          '</div>'+likeCol(r)+'</div>';
       }).join('')+'</div>':'')+'</div>';
   }).join('')+'</div>';
 }
@@ -7086,7 +7089,7 @@ async function fdToggleCommentLike(btn){
     btn.style.color=liked?'var(--coral)':'var(--ink-light)';
     btn.setAttribute('aria-pressed',liked);
     btn.setAttribute('aria-label',(liked?'Unlike':'Like')+' comment');
-    btn.innerHTML=fdIcon('heart',12,liked)+'<span class="fd-cm-like-n">'+(count||'')+'</span>';
+    btn.innerHTML=fdIcon('heart',13,liked)+'<span class="fd-cm-like-n">'+(count||'')+'</span>';
   }
   paint(!was,was?Math.max(0,n-1):n+1);
   var r=was
