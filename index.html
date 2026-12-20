@@ -1959,6 +1959,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div id="authNameWrap" class="pw-input-wrap" style="display:none">
       <input class="pw-input" type="text" id="authName" placeholder="Name (e.g. John Smith)" autocomplete="name" spellcheck="false" style="letter-spacing:0.05em;text-align:left;padding-left:18px">
     </div>
+    <div id="authPwRules" class="fd-pw-rules" style="display:none;font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);margin:-2px 4px 8px;line-height:1.5">At least 10 characters with an uppercase letter, a lowercase letter, a number and a symbol.</div>
     <div class="pw-error" id="pwError"></div>
     <button class="pw-btn" id="pwSubmit">Log in</button>
     <div id="forgotWrap" style="margin-top:8px;text-align:center"><button onclick="showForgotPasswordScreen()" style="background:none;border:none;font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-light);cursor:pointer;text-decoration:underline;letter-spacing:0.04em">Forgot password?</button></div>
@@ -1992,6 +1993,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
     <div class="pw-input-wrap">
       <input class="pw-input" type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password" spellcheck="false">
     </div>
+    <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--ink-light);margin:-2px 2px 8px;text-align:left;line-height:1.5">At least 10 characters with an uppercase letter, a lowercase letter, a number and a symbol.</div>
     <div id="setPasswordMsg" style="font-family:var(--font-mono);font-size:0.68rem;min-height:1.4em;margin-bottom:10px;text-align:left;padding:0 2px"></div>
     <button class="pw-btn" id="setPasswordBtn" onclick="handleSetNewPassword()">Set new password</button>
   </div>
@@ -3619,7 +3621,7 @@ function resetAddFlightScreen(){
   document.getElementById('af-mfr').value='';
   document.getElementById('af-reg').value='';
   document.getElementById('af-comment').value='';
-  document.getElementById('af-share').checked=true;
+  document.getElementById('af-share').checked=!getDefaultPrivate(); // Settings > Private by default
   document.getElementById('af-share-note').value='';
   var afNoteWrap=document.getElementById('af-share-note-wrap');
   if(afNoteWrap) afNoteWrap.style.display='block';
@@ -4428,6 +4430,7 @@ function switchAuthTab(mode){
   document.getElementById('authTabSignup').style.fontWeight=isLogin?'400':'700';
   document.getElementById('pwSubmit').textContent=isLogin?'Log in':'Create account';
   document.getElementById('authNameWrap').style.display=isLogin?'none':'block';
+  var _rules=document.getElementById('authPwRules');if(_rules)_rules.style.display=isLogin?'none':'block';
   document.getElementById('authEmail').placeholder=isLogin?'Username/Email':'Email';
   document.getElementById('forgotWrap').style.display=isLogin?'block':'none';
   document.getElementById('pwError').textContent='';
@@ -4479,9 +4482,9 @@ async function handleSetNewPassword(){
   var newPass=document.getElementById('newPassword').value;
   var confirmPass=document.getElementById('confirmPassword').value;
   var msgEl=document.getElementById('setPasswordMsg');
-  if(!newPass||newPass.length<6){
+  if(fdPwProblem(newPass)){
     msgEl.style.color='var(--red,#ef4444)';
-    msgEl.textContent='Password must be at least 6 characters.';
+    msgEl.textContent=fdPwProblem(newPass);
     return;
   }
   if(newPass!==confirmPass){
@@ -4504,6 +4507,13 @@ async function handleSetNewPassword(){
   }
 }
 
+// Same rule as the server (Supabase Auth): 10+ characters with lower, upper, digit and symbol.
+function fdPwProblem(pw){
+  pw=pw||'';
+  if(pw.length<10) return 'Password must be at least 10 characters.';
+  if(!/[a-z]/.test(pw)||!/[A-Z]/.test(pw)||!/[0-9]/.test(pw)||!/[^A-Za-z0-9]/.test(pw)) return 'Password needs an uppercase letter, a lowercase letter, a number and a symbol.';
+  return '';
+}
 function showAuthError(msg){
   document.getElementById('pwError').textContent=msg;
   document.getElementById('authPassword').classList.add('err');
@@ -5058,6 +5068,7 @@ function switchScreen(screen, _skipProfileLoad){
       if(document.getElementById('settingNotifLikes')) document.getElementById('settingNotifLikes').checked=prefs.notif_likes!==false;
       if(document.getElementById('settingNotifFollows')) document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
       buildSettingsFooter();
+      loadPublicAccountSetting();
     },0);
   }
 }
@@ -5197,7 +5208,7 @@ function drawRouteCard(dep,arr,h,km){
 function renderAvatar(profile,size,extraStyle){
   size=size||38;
   if(profile&&profile.avatar_url){
-    return '<img src="'+escHtmlFD(profile.avatar_url)+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.8);flex-shrink:0;'+(extraStyle||'')+'">';
+    return '<img src="'+escHtmlFD(fdSafeImg(profile.avatar_url))+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.8);flex-shrink:0;'+(extraStyle||'')+'">';
   }
   var initial=((profile&&(profile.display_name||profile.username))||'U').charAt(0).toUpperCase();
   var color=(profile&&profile.avatar_color)||'var(--coral)';
@@ -5326,9 +5337,9 @@ async function loadFeed(){
       '</div>';
     }
 
-    var hasImage=f.has_image&&f.image_url;
+    var hasImage=f.has_image&&fdSafeImg(f.image_url);
     var reportBtn=(!isOwn&&!reportedFlightIds.has(f.id))?
-      '<button class="feed-report-btn" onclick="event.stopPropagation();openReportModal('+f.id+',\''+f.user_id+'\',' +(f.image_url?'\''+f.image_url+'\'':'\'\'')+')" title="Report this post">⚑</button>':
+      '<button class="feed-report-btn" onclick="event.stopPropagation();openReportModal('+f.id+',\''+f.user_id+'\',' +(fdSafeImg(f.image_url)?'\''+fdSafeImg(f.image_url)+'\'':'\'\'')+')" title="Report this post">⚑</button>':
       '';
 
     var cardHeader='<div class="feed-card-header">'+
@@ -5372,7 +5383,7 @@ async function loadFeed(){
       '</div>';
       cardInner=
         (f.share_note?'<div class="feed-share-note-caption">'+escHtmlFD(f.share_note)+'</div>':'')+
-        '<img class="feed-card-img" data-src="'+f.image_url+'" src="" alt="Flight photo" loading="lazy" onclick="openFlightPhotoDetail(\''+f.image_url+'\')">'+
+        '<img class="feed-card-img" data-src="'+fdSafeImg(f.image_url)+'" src="" alt="Flight photo" loading="lazy" onclick="openFlightPhotoDetail(\''+fdSafeImg(f.image_url)+'\')">'+
         drawRouteCard(f.dep,f.arr,f.h,f.km).replace('class="feed-route-card"','class="feed-route-card feed-route-card--compact"')+
         compactAircraftRow+
         actionsRow;
@@ -5431,7 +5442,7 @@ async function expandFeedFlight(flightId, btn){
   if(res.error||!res.data){panel.innerHTML='<div style="padding:10px 0;font-size:0.7rem;color:var(--ink-light)">Could not load details</div>';return;}
   var f=res.data;
   var rows=[
-    f.date?['Date',f.date]:null,
+    f.date?['Date',fdDateStr(f)]:null,
     f.fn?['Flight',f.fn]:null,
     f.airline?['Airline',f.airline]:null,
     f.ac?['Aircraft',f.ac]:null,
@@ -5927,11 +5938,11 @@ function openStatDetail(kind){
   } else if(kind==='distance'){
     title='Miles flown';big=fdMi(totalKm).toLocaleString();sub=(totalKm/40075).toFixed(1)+'× around the Earth · '+fdMi(totalKm/data.length).toLocaleString()+' mi per flight';
     body=fdBars(byYear(function(f){return fdMi(f.km);}),function(v){return v>=1000?(v/1000).toFixed(1)+'k':v;})+
-      fdRows('Longest flights',data.slice().sort(function(a,b){return (b.km||0)-(a.km||0);}).slice(0,5).map(function(f){return [route(f)+' · '+f.date,fdMi(f.km).toLocaleString()+' mi',f.id];}));
+      fdRows('Longest flights',data.slice().sort(function(a,b){return (b.km||0)-(a.km||0);}).slice(0,5).map(function(f){return [route(f)+' · '+fdDateStr(f),fdMi(f.km).toLocaleString()+' mi',f.id];}));
   } else if(kind==='time'){
     title='Time in the air';big=totalH.toFixed(1)+'h';sub=(totalH/24).toFixed(1)+' days · about '+fmtH(totalH/data.length)+' per flight';
     body=fdBars(byYear(function(f){return f.h||0;}),function(v){return Math.round(v)+'h';})+
-      fdRows('Longest in the air',data.slice().sort(function(a,b){return (b.h||0)-(a.h||0);}).slice(0,5).map(function(f){return [route(f)+' · '+f.date,fmtH(f.h||0),f.id];}));
+      fdRows('Longest in the air',data.slice().sort(function(a,b){return (b.h||0)-(a.h||0);}).slice(0,5).map(function(f){return [route(f)+' · '+fdDateStr(f),fmtH(f.h||0),f.id];}));
   } else if(kind==='airports'){
     var seen={},newBy={};data.slice().sort(function(a,b){return parseFlightDate(a.date)-parseFlightDate(b.date);}).forEach(function(f){[f.dep,f.arr].forEach(function(c){if(c&&!seen[c]){seen[c]=1;var y=fdYearOf(f);if(y!=null)newBy[y]=(newBy[y]||0)+1;}});});
     var visits={};data.forEach(function(f){[f.dep,f.arr].forEach(function(c){if(c)visits[c]=(visits[c]||0)+1;});});
@@ -6573,6 +6584,10 @@ function renderTrends(all){
 function fdEscFlight(f){if(!f)return f;var o={};for(var k in f){o[k]=typeof f[k]==='string'?escHtmlFD(f[k]):f[k];}return o;}
 function fdColor(c,fb){return /^#[0-9a-fA-F]{3,8}$/.test(String(c||''))?c:fb;}
 function fdEscJs(v){return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+// Only our own storage photo URLs may reach markup. Anything else (a hand-made URL
+// sent straight to the API) becomes '' so it can't break out of src="" or onclick.
+var FD_IMG_RE=/^https:\/\/sqggnktltpodmytlvray\.supabase\.co\/storage\/v1\/object\/public\/flight-images\/[0-9a-f-]{36}\/([0-9]+_[0-9a-f]{32}(_thumb)?|avatar)\.jpg(\?[tv]=[0-9]+)?$/;
+function fdSafeImg(u){return typeof u==='string'&&FD_IMG_RE.test(u)?u:'';}
 function escHtmlFD(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function profileSeg(which,btn){
   var bar=btn.parentNode;Array.prototype.forEach.call(bar.children,function(b){b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
@@ -6604,7 +6619,7 @@ function buildPhotoCell(flight){
   return '<div class="profile-grid-cell" data-flight-id="'+flight.id+'" '+
     'onclick="openProfileFlightStory('+flight.id+')" '+
     'style="aspect-ratio:1/1;position:relative;overflow:hidden;cursor:pointer;background:var(--blush-dark)">'+
-    '<img data-src="'+flight.thumb_url+'" '+
+    '<img data-src="'+fdSafeImg(flight.thumb_url)+'" '+
     'style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 0.3s" '+
     'class="lazy-grid-img">'+
     '<div style="position:absolute;bottom:0;left:0;right:0;'+
@@ -6641,7 +6656,7 @@ function buildRouteCell(flight){
     '<div style="font-family:var(--font-mono);font-size:0.42rem;color:rgba(255,255,255,0.75);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+
     flight.airline+'</div>':'') +
     '<div style="font-family:var(--font-mono);font-size:0.38rem;color:rgba(255,255,255,0.55);margin-top:1px">'+
-    (flight.date||'')+'</div>'+
+    fdDateStr(flight)+'</div>'+
     '</div>';
 }
 
@@ -6721,7 +6736,7 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
   return (
     '<div style="position:relative;height:42%;min-height:160px;flex-shrink:0;'+
     (hasPhoto?'background:#000':'background:linear-gradient(135deg,var(--coral),var(--violet))')+'">'+
-    (hasPhoto?'<img src="'+flight.image_url+'" style="width:100%;height:100%;object-fit:cover;opacity:0.9">':
+    (hasPhoto?'<img src="'+fdSafeImg(flight.image_url)+'" style="width:100%;height:100%;object-fit:cover;opacity:0.9">':
     '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">'+
     '<svg viewBox="0 0 24 24" width="45%" height="45%" fill="white" style="display:block;opacity:0.18;transform:rotate(90deg)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>'+
     '</div>')+
@@ -6735,7 +6750,7 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     'background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);'+
     'border-radius:100px;padding:4px 10px;'+
     'font-family:var(--font-mono);font-size:0.58rem;color:#fff">'+
-    (flight.date||'')+'</div>'+
+    fdDateStr(flight)+'</div>'+
     '</div>'+
     '<div class="story-panel" style="background:'+panelBg+';padding:16px 20px 12px;flex-shrink:0">'+
     '<div class="fd-story-route" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,1.1fr) minmax(0,1fr);align-items:center;gap:8px">'+
@@ -6824,7 +6839,7 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     '<div style="display:flex;gap:8px">'+
     '<input id="storyCommentInputOverlay" type="text" placeholder="Add a comment..." '+
     'onkeydown="if(event.key===\'Enter\')submitStoryOverlayComment('+flightId+')" '+
-    'style="flex:1;background:var(--blush-dark);border:1px solid var(--accent-sep);border-radius:var(--r-pill);padding:8px 14px;font-family:var(--font-serif);font-size:0.82rem;color:var(--ink);outline:none">'+
+    'style="flex:1;min-width:0;background:var(--blush-dark);border:1px solid var(--accent-sep);border-radius:var(--r-pill);padding:8px 14px;font-family:var(--font-serif);font-size:0.82rem;color:var(--ink);outline:none">'+
     '<button onclick="submitStoryOverlayComment('+flightId+')" style="background:var(--coral);border:none;border-radius:var(--r-pill);padding:8px 14px;color:#fff;font-family:var(--font-mono);font-size:0.6rem;cursor:pointer;flex-shrink:0">SEND</button>'+
     '</div>'+
     '</div>'+
@@ -8567,7 +8582,7 @@ function fdOpenCompare(uid){
       '<span class="fd-cmp-bar r"><span style="width:'+Math.round(b/mx*100)+'%"></span></span><span class="fd-cmp-v r'+(b>a?' win':'')+'">'+fdCompact(b)+(unit||'')+'</span></div>';
   };
   // flown together: same date + same route
-  var key=function(f){return (f.date||'')+'|'+(f.dep||'')+'|'+(f.arr||'');};
+  var key=function(f){return fdDateStr(f)+'|'+String(f.dep||'').toUpperCase()+'|'+String(f.arr||'').toUpperCase();};
   var tk={};theirs.forEach(function(f){tk[key(f)]=1;});
   var together=mine.filter(function(f){return tk[key(f)];});
   fdSortByDate(together);
@@ -8619,7 +8634,7 @@ async function showEditProfile(){
   var prev=document.getElementById('setupAvatarPreview');
   if(prev){
     if(profile.avatar_url){
-      prev.innerHTML='<img src="'+profile.avatar_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+      prev.innerHTML='<img src="'+escHtmlFD(fdSafeImg(profile.avatar_url))+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
       prev.style.background='transparent';
     } else {
       prev.textContent=name.charAt(0).toUpperCase();
@@ -8673,10 +8688,12 @@ async function handleAuth(){
       res=await sb.auth.signInWithPassword({email:emailToUse,password:password});
       if(res.error) throw res.error;
     } else {
+      var _pwp=fdPwProblem(password);
+      if(_pwp){showAuthError(_pwp);document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
       if(!name){showAuthError('Please enter your name');document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
       res=await sb.auth.signUp({email:input,password:password,options:{data:{full_name:name}}});
       if(res.error) throw res.error;
-      if(!res.data.session){showAuthError('Check your email to confirm');document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
+      if(!res.data.session){showAuthError('Check your email and tap the link to confirm, then log in.');document.getElementById('pwSubmit').textContent='Create account';document.getElementById('pwSubmit').disabled=false;return;}
     }
     currentUser=res.data.user;
     var displayName=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:emailForDisplay.split('@')[0];
@@ -9077,11 +9094,11 @@ async function loadAdminReports(status){
     var reporter=profMap[r.reporter_id];
     var reported=profMap[r.reported_user_id];
     var date=r.created_at?new Date(r.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
-    var thumb=r.image_url?'<img class="admin-report-thumb" src="'+r.image_url+'" alt="reported image">':'';
+    var thumb=fdSafeImg(r.image_url)?'<img class="admin-report-thumb" src="'+fdSafeImg(r.image_url)+'" alt="reported image">':'';
     var actions=status==='pending'
       ?'<div class="admin-actions" style="margin-top:10px">'
         +'<button class="admin-btn admin-btn-view" onclick="adminResolveReport(\''+r.id+'\',null,null,null)">Dismiss</button>'
-        +(r.flight_id?'<button class="admin-btn admin-btn-strike" onclick="adminResolveReport(\''+r.id+'\',\'remove\',\''+r.flight_id+'\',\''+escQ(r.image_url||'')+'\')">Remove Content</button>':'')
+        +(r.flight_id?'<button class="admin-btn admin-btn-strike" onclick="adminResolveReport(\''+r.id+'\',\'remove\',\''+r.flight_id+'\',\''+fdSafeImg(r.image_url)+'\')">Remove Content</button>':'')
         +'<button class="admin-btn admin-btn-strike" onclick="adminResolveReport(\''+r.id+'\',\'strike\',null,null,\''+r.reported_user_id+'\',\''+escQ(reported&&reported.username||'')+'\')">Strike User</button>'
         +'<button class="admin-btn admin-btn-suspend" onclick="adminResolveReport(\''+r.id+'\',\'suspend\',null,null,\''+r.reported_user_id+'\',\''+escQ(reported&&reported.username||'')+'\')">Suspend User</button>'
         +'</div>'
@@ -9641,7 +9658,7 @@ function loadExistingPhotoInForm(prefix,f){
   var thumbSrc=f.thumb_url||f.image_url;
   area.innerHTML=
     '<div class="photo-thumb-row">'+
-      '<img class="photo-thumb-img" src="'+thumbSrc+'" alt="Current photo">'+
+      '<img class="photo-thumb-img" src="'+escHtmlFD(fdSafeImg(thumbSrc))+'" alt="Current photo">'+
       '<div style="flex:1;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-mid)">Photo attached</div>'+
       '<button type="button" class="btn btn-ghost" style="font-size:0.62rem;padding:5px 10px;color:var(--coral)" onclick="markPhotoForRemoval(\''+prefix+'\')">Remove</button>'+
     '</div>';
