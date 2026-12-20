@@ -1839,8 +1839,6 @@ body.fd #sf-date-field.af-invalid{box-shadow:inset 0 0 0 2px #e5484d;border-radi
 /* Edit flight button on profile / feed flight cards */
 .fd-story-edit{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:0.5px solid var(--fd-line,var(--accent-sep));background:var(--fd-fill,rgba(0,0,0,0.04));color:var(--fd-ink,var(--ink));font:600 13px 'Inter',sans-serif;cursor:pointer}
 .fd-story-edit:active{transform:scale(0.97)}
-/* Profile story card: "3 of 40" position pill (swipe left/right to move) */
-.fd-story-pos{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:100px;padding:4px 10px;font-family:var(--font-mono);font-size:0.58rem;pointer-events:none;white-space:nowrap}
 #profileStoryCard{touch-action:pan-y}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
@@ -6846,13 +6844,6 @@ async function _storyRender(flight){
   var st=await _storyLoadStats(flight.id);
   var card=document.getElementById('profileStoryCard');
   card.innerHTML=_buildStoryCardHTML(flight,st.likes,st.comments,st.liked);
-  var list=_storyFlights();
-  if(list.length>1){
-    var pos=document.createElement('div');
-    pos.className='fd-story-pos';
-    pos.textContent=(_storyIdx+1)+' of '+list.length;
-    card.appendChild(pos);
-  }
 }
 
 async function openProfileFlightStory(flightId){
