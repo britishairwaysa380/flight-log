@@ -1472,18 +1472,13 @@ body.fd #statsGrid{display:block!important;grid-template-columns:none!important}
 body.fd #panelDashboard .airline-section{display:none!important}
 .fd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fd-tile,.fd-mini{text-align:left;background:var(--fd-card);border-radius:18px;padding:14px 16px;border:0.5px solid var(--fd-line);box-shadow:var(--fd-shadow);color:var(--fd-ink);display:flex;flex-direction:column;cursor:pointer;font-family:'Inter',sans-serif;min-width:0;transition:transform .15s}
-.fd-tile:active,.fd-mini:active,.fd-more:active{transform:scale(0.98)}
-.fd-tile:focus-visible,.fd-mini:focus-visible,.fd-more:focus-visible,.fd-hbar:focus-visible,.fd-mbar:focus-visible,.fd-fl:focus-visible,.fd-set-btn:focus-visible,.fd-swatch:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.fd-tile:active,.fd-mini:active{transform:scale(0.98)}
+.fd-tile:focus-visible,.fd-mini:focus-visible,.fd-hbar:focus-visible,.fd-mbar:focus-visible,.fd-fl:focus-visible,.fd-set-btn:focus-visible,.fd-swatch:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .fd-tile-l,.fd-mini-l{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--fd-dim)}
 .fd-chev{color:var(--fd-dim);opacity:.6;flex:none}
 .fd-tile-v{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-top:2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fd-tile-s,.fd-mini-s{font-size:12px;color:var(--fd-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fd-more{width:100%;margin-top:12px;height:48px;border-radius:14px;border:0.5px solid var(--fd-line);background:color-mix(in srgb,var(--fd-card) 70%,transparent);color:var(--coral);font:600 15px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
-.fd-more svg{transition:transform .25s}
-.fd-more[aria-expanded="true"] svg{transform:rotate(180deg)}
-.fd-insights{display:flex;flex-direction:column;gap:12px;margin-top:12px;animation:fdIns .3s ease}
-.fd-insights[hidden]{display:none}
-@keyframes fdIns{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fd-insights{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .fd-ins{padding:16px!important;margin:0!important}
 .fd-ins-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .fd-ins-h h3{margin:0;font:700 17px 'Space Grotesk',sans-serif;color:var(--fd-ink)}
@@ -5043,7 +5038,7 @@ function switchScreen(screen, _skipProfileLoad){
     setTimeout(function(){if(profileMapInstance)profileMapInstance.invalidateSize();},150);
   }
   // Fix: Leaflet caches container dimensions when hidden — must invalidate on return
-  if(screen==='mylog') setTimeout(function(){if(typeof map !== 'undefined') map.invalidateSize();}, 80);
+  if(screen==='mylog') setTimeout(function(){if(typeof map !== 'undefined') map.invalidateSize();fdFitLogMap();}, 80);
   if(screen==='settings'){
     // Sync all setting toggles
     setTimeout(function(){
@@ -6360,16 +6355,9 @@ function fdFlightsSheet(title,flights,sub){
 function fdOpenSet(key){var s=_fdListSets[key];if(s)fdFlightsSheet(s.t,s.f);}
 
 // Dashboard
-var _fdDashMore=localStorage.getItem('fd-dash-more')==='1';
 function fdTile(label,value,sub,kind){
   return '<button type="button" class="fd-tile" onclick="openStatDetail(\''+kind+'\')" aria-label="'+escHtmlFD(label)+': '+escHtmlFD(String(value))+'. Show details">'+
     '<span class="fd-tile-l">'+escHtmlFD(label)+fdChev()+'</span><span class="fd-tile-v">'+escHtmlFD(String(value))+'</span><span class="fd-tile-s">'+escHtmlFD(sub)+'</span></button>';
-}
-function fdToggleDashMore(btn){
-  _fdDashMore=!_fdDashMore;localStorage.setItem('fd-dash-more',_fdDashMore?'1':'0');
-  var p=document.getElementById('fdInsights');if(p)p.hidden=!_fdDashMore;
-  btn.setAttribute('aria-expanded',_fdDashMore?'true':'false');
-  btn.querySelector('.fd-more-l').textContent=_fdDashMore?'Show fewer insights':'Show more insights';
 }
 function fdRenderDash(data){
   var el=document.getElementById('statsGrid');if(!el)return;
@@ -6412,9 +6400,32 @@ function fdRenderDash(data){
     (acT?mini('Aircraft',String(acT),acT===1?'type':'types','aircraft'):'')+
     (topM?mini('Top maker',topM[0],Math.round(topM[1]/data.length*100)+'% of flights','mfr'):'')+'</div>';
   el.innerHTML='<div class="fd-tiles">'+tiles+'</div>'+
-    '<button type="button" class="fd-more" aria-expanded="'+(_fdDashMore?'true':'false')+'" aria-controls="fdInsights" onclick="fdToggleDashMore(this)"><span class="fd-more-l">'+(_fdDashMore?'Show fewer insights':'Show more insights')+'</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
-    '<div id="fdInsights" class="fd-insights"'+(_fdDashMore?'':' hidden')+'>'+months+airlines+minis+'</div>';
+    '<div id="fdInsights" class="fd-insights">'+months+airlines+minis+'</div>';
+  fdFitLogMap();
 }
+// Size the My Log map so the first screen ends exactly at the bottom of the
+// four stat tiles: the screen looks full and no card is cut in half by the
+// tab bar. Phones only; the rest of the insights are a scroll away.
+var _fdFitW=0;
+function fdFitLogMap(force){
+  requestAnimationFrame(function(){
+    var sec=document.getElementById('mapSection'),scr=document.getElementById('screenMylog');
+    var nav=document.querySelector('.bottom-nav'),tiles=document.querySelector('#statsGrid .fd-tiles')||document.getElementById('statsGrid');
+    if(!sec||!scr||!nav||!tiles||!scr.classList.contains('active'))return;
+    if(window.innerWidth>768){if(sec.style.height){sec.style.height='';fdMapResized();}return;}
+    if(!force&&(window.scrollY||document.documentElement.scrollTop)>8)return;
+    var navTop=nav.getBoundingClientRect().top,tb=tiles.getBoundingClientRect();
+    if(!tb.height||!navTop)return;
+    var tilesBottom=tb.bottom+(window.scrollY||0);
+    var cur=sec.getBoundingClientRect().height;
+    var h=Math.round(Math.max(130,Math.min(480,cur+(navTop-12)-tilesBottom)));
+    if(Math.abs(h-cur)<2)return;
+    sec.style.height=h+'px';
+    fdMapResized();
+  });
+}
+function fdMapResized(){if(typeof map!=='undefined'&&map)setTimeout(function(){try{map.invalidateSize();}catch(e){}},0);}
+window.addEventListener('resize',function(){var w=window.innerWidth;fdFitLogMap(w!==_fdFitW);_fdFitW=w;});
 
 // Flight list (replaces the wide table on phones)
 var _fdSortMode='newest';
