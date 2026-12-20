@@ -1704,6 +1704,14 @@ body.fd.dark-mode .fd-tp-done{color:var(--fd-accent)}
 .fd-tag-note{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin-top:8px}
 .fd-tag-share{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 16px;cursor:pointer}
 .fd-tag-accept,.fd-tag-decline{width:100%;margin-bottom:8px;padding:14px!important}
+.fd-upd-filled{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin:0 0 12px}
+.fd-upd-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:0.5px solid var(--fd-line);cursor:pointer}
+.fd-upd-row:first-child{border-top:none}
+.fd-upd-row input{width:20px;height:20px;flex-shrink:0;accent-color:var(--fd-accent)}
+.fd-upd-k{font:600 15px 'Inter',sans-serif;color:var(--fd-ink)}
+.fd-upd-v{font:400 13px 'Inter',sans-serif;color:var(--fd-ink-2);margin-top:2px;overflow-wrap:anywhere}
+.fd-upd-v b{font-weight:600;color:var(--fd-ink)}
+.fd-upd-thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-left:4px}
 body.fd #screenSocial .fd-conn-search input#discoverSearch,body.fd.dark-mode #screenSocial .fd-conn-search input#discoverSearch,body.fd #screenConnections .fd-conn-search input#connSearch,body.fd .fd-tagpick .fd-search-field input.fd-tp-input,body.fd.dark-mode #screenConnections .fd-conn-search input#connSearch,body.fd.dark-mode .fd-tagpick .fd-search-field input.fd-tp-input{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;height:100%;flex:1;min-width:0;outline:none;font:400 16px 'Inter',sans-serif!important;color:var(--fd-ink)!important;-webkit-appearance:none;appearance:none}
 /* social page, trends tab, friend compare, tab swipe */
 .fd-soc-wrap{max-width:640px;margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -6293,7 +6301,7 @@ function fdIcon(name,size,filled){
   return '<svg class="fd-icon fd-icon-'+name+'" width="'+(size||16)+'" height="'+(size||16)+'" viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FD_ICON_PATHS[name]+'</svg>';
 }
 function fdNotifIcon(type){
-  var m={like:['heart',1],'like-batch':['heart',1],comment:['comment',0],mention:['at',0],follow:['person',0],follow_request:['person',0],flight_tag:['plane',0],tag_accepted:['plane',0]}[type]||['person',0];
+  var m={like:['heart',1],'like-batch':['heart',1],comment:['comment',0],mention:['at',0],follow:['person',0],follow_request:['person',0],flight_tag:['plane',0],tag_accepted:['plane',0],flight_updated:['plane',0]}[type]||['person',0];
   return '<span class="fd-nic fd-nic-'+m[0]+'">'+fdIcon(m[0],11,m[1])+'</span>';
 }
 // ── FROSTED v2: dashboard tiles, flight list, trends ─────────────────
@@ -7560,6 +7568,136 @@ async function declineFlightTag(tagId,btn){
   showToast('Removed');
   loadNotifs();
 }
+// ── Updates to a tagged flight ──
+// The owner edited a flight you added to your log; a DB trigger sends a
+// "flight_updated" notice with the changed field keys in detail. Tapping it
+// fills your blank fields straight away and asks before replacing your own.
+var FD_TAG_UPD_FIELDS=[
+  {k:'date',l:'Date',n:'date'},{k:'dep',l:'From',n:'route'},{k:'arr',l:'To',n:'route'},
+  {k:'airline',l:'Airline',n:'airline'},{k:'fn',l:'Flight number',n:'flight number'},
+  {k:'h',l:'Flight time',n:'flight time'},{k:'km',l:'Distance',n:'distance'},
+  {k:'acs',l:'Aircraft type',n:'aircraft'},{k:'ac',l:'Aircraft model',n:'aircraft'},{k:'mfr',l:'Manufacturer',n:'aircraft'},
+  {k:'reg',l:'Registration',n:'registration'},{k:'photo',l:'Photo',n:'photo'}
+];
+var _tagUpdDetail={};
+function fdTagUpdLabels(detail){
+  var keys=String(detail||'').split(','),out=[];
+  FD_TAG_UPD_FIELDS.forEach(function(d){if(keys.indexOf(d.k)!==-1&&out.indexOf(d.n)===-1)out.push(d.n);});
+  return out.join(', ');
+}
+async function loadMyTagSources(ids){
+  var r=await sb.rpc('my_tag_sources',{p_flight_ids:ids.map(function(x){return parseInt(x);})});
+  var m={};(r.data||[]).forEach(function(t){m[t.flight_id]=t;});
+  return m;
+}
+function _tagUpdVal(f,k){return k==='photo'?(f.image_url||''):f[k];}
+function _tagUpdBlank(f,k){
+  var v=_tagUpdVal(f,k);
+  if(k==='h'||k==='km') return !(Number(v)>0);
+  return v==null||String(v).trim()==='';
+}
+function _tagUpdSame(a,b,k){
+  if(k==='h') return Math.abs((+a.h||0)-(+b.h||0))<0.01;
+  if(k==='km') return Math.round(+a.km||0)===Math.round(+b.km||0);
+  if(k==='photo') return String(a.image_url||'').split('?')[0]===String(b.image_url||'').split('?')[0];
+  if(k==='date'){
+    var x=parseFlightDate(a.date),y=parseFlightDate(b.date);
+    if(!isNaN(x.getTime())&&!isNaN(y.getTime())) return x.getTime()===y.getTime();
+  }
+  var A=String(a[k]==null?'':a[k]).trim(),B=String(b[k]==null?'':b[k]).trim();
+  return (k==='dep'||k==='arr'||k==='fn'||k==='reg')?A.toUpperCase()===B.toUpperCase():A===B;
+}
+function _tagUpdShow(f,k){
+  if(k==='h') return fmtH(+f.h||0);
+  if(k==='km') return fdMi(f.km).toLocaleString()+' mi';
+  if(k==='photo') return f.thumb_url||f.image_url?'<img class="fd-upd-thumb" src="'+escHtmlFD(f.thumb_url||f.image_url)+'" alt="">':'none';
+  return escHtmlFD(String(f[k]==null?'':f[k]));
+}
+function _tagUpdPatch(src,keys){
+  var o={};
+  keys.forEach(function(k){
+    if(k==='photo'){o.image_url=src.image_url;o.thumb_url=src.thumb_url||src.image_url;o.has_image=true;}
+    else o[k]=src[k];
+  });
+  return o;
+}
+async function _tagUpdSave(old,patch){
+  var copyId=old.id;
+  var r=await sb.from('flights').update(patch).eq('id',parseInt(copyId)).eq('user_id',currentUser.id).select('*').single();
+  if(r.error||!r.data) throw new Error(r.error?r.error.message:'Flight not found');
+  var copy=patch.image_url?await _copyTagPhoto(r.data):r.data;
+  if(patch.image_url){ // their photo replaced ours: remove our old files
+    var oldPaths=fdPhotoPaths(old,currentUser.id).filter(function(x){return fdPhotoPaths(copy,currentUser.id).indexOf(x)<0;});
+    if(oldPaths.length) sb.storage.from('flight-images').remove(oldPaths).catch(function(){});
+  }
+  var idx=flightData.findIndex(function(f){return String(f.id)===String(copy.id);});
+  if(idx>=0) flightData[idx]=copy; else flightData.push(copy);
+  lastMapRenderCount=-1;renderAll();
+  return copy;
+}
+async function _tagUpdDone(flightId,ownerId){
+  await sb.from('notifications').delete().eq('user_id',currentUser.id).eq('type','flight_updated')
+    .eq('flight_id',parseInt(flightId)).eq('actor_id',ownerId);
+  loadNotifs();
+}
+var _tagUpd=null;
+async function openTagUpdate(flightId,ownerId){
+  var src=(await loadMyTagSources([flightId]))[flightId];
+  if(!src||!src.copy_flight_id){showToast('This flight is no longer shared with you');_tagUpdDone(flightId,ownerId);return;}
+  var mine=flightData.find(function(f){return String(f.id)===String(src.copy_flight_id);});
+  if(!mine){var mr=await sb.from('flights').select('*').eq('id',src.copy_flight_id).eq('user_id',currentUser.id).single();mine=mr.data;}
+  if(!mine){showToast('Could not find this flight in your log',true);return;}
+  var pr=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').eq('id',ownerId).single();
+  var o=pr.data||{},who=o.display_name||o.username||'They';
+  var detail=_tagUpdDetail[flightId];
+  var changed=detail?String(detail).split(','):FD_TAG_UPD_FIELDS.map(function(d){return d.k;}).filter(function(k){return k!=='photo';});
+  var fills=[],asks=[];
+  FD_TAG_UPD_FIELDS.forEach(function(d){
+    var k=d.k;
+    if(_tagUpdBlank(src,k)) return;
+    if(_tagUpdBlank(mine,k)) fills.push(k);
+    else if(changed.indexOf(k)!==-1&&!_tagUpdSame(mine,src,k)) asks.push(k);
+  });
+  var filledNames=fdTagUpdLabels(fills.join(','));
+  if(fills.length){
+    try{mine=await _tagUpdSave(mine,_tagUpdPatch(src,fills));}
+    catch(e){showToast('Could not update your flight: '+e.message,true);return;}
+  }
+  if(!asks.length){
+    showToast(fills.length?'Added '+filledNames+' from '+who+'’s update':'Your flight already has '+who+'’s changes');
+    _tagUpdDone(flightId,ownerId);
+    return;
+  }
+  _tagUpd={flightId:flightId,ownerId:ownerId,src:src,mine:mine,who:who};
+  var label=function(k){return FD_TAG_UPD_FIELDS.filter(function(d){return d.k===k;})[0].l;};
+  openFdSheet('Flight updated',
+    '<div class="fd-tag-who">'+renderAvatar(o,36,'flex-shrink:0')+'<div><strong>'+escHtmlFD(who)+'</strong> changed your '+escHtmlFD((src.dep||'')+' → '+(src.arr||''))+' flight. Pick what to copy into yours.</div></div>'+
+    (fills.length?'<p class="fd-upd-filled">Already filled in: '+escHtmlFD(filledNames)+'.</p>':'')+
+    '<div class="fd-tag-card" style="padding:4px 14px">'+
+      asks.map(function(k){
+        return '<label class="fd-upd-row"><input type="checkbox" class="fd-upd-pick" value="'+k+'" checked>'+
+          '<div style="min-width:0"><div class="fd-upd-k">'+label(k)+'</div>'+
+          '<div class="fd-upd-v">Theirs: <b>'+_tagUpdShow(src,k)+'</b></div>'+
+          '<div class="fd-upd-v">Yours: '+_tagUpdShow(mine,k)+'</div></div></label>';
+      }).join('')+
+    '</div>'+
+    '<button class="btn btn-cyan fd-tag-accept" onclick="applyTagUpdate(this)">Update my flight</button>'+
+    '<button class="btn btn-ghost fd-tag-decline" onclick="keepMyTagFlight(this)">Keep mine</button>');
+}
+async function applyTagUpdate(btn){
+  var u=_tagUpd;if(!u)return;
+  var keys=[].slice.call(document.querySelectorAll('.fd-upd-pick:checked')).map(function(x){return x.value;});
+  if(!keys.length){keepMyTagFlight(btn);return;}
+  btn.disabled=true;btn.textContent='Updating…';
+  try{await _tagUpdSave(u.mine,_tagUpdPatch(u.src,keys));}
+  catch(e){btn.disabled=false;btn.textContent='Update my flight';showToast('Could not update your flight: '+e.message,true);return;}
+  _tagUpd=null;closeFdSheet();showToast('Flight updated');
+  _tagUpdDone(u.flightId,u.ownerId);
+}
+function keepMyTagFlight(btn){
+  var u=_tagUpd;_tagUpd=null;closeFdSheet();
+  if(u) _tagUpdDone(u.flightId,u.ownerId);
+}
 async function fillFlightDetailCompanions(f){
   try{
     var c=await loadFlightCompanions([f]);
@@ -7723,11 +7861,9 @@ async function connRemoveFollowerConfirmed(uid){
 
 // ── NOTIFICATIONS ─────────────────────────────────────────────────────
 async function loadNotifs(){
-  var res=await sb.from('notifications')
-    .select('id,type,actor_id,user_id,flight_id,comment_id,created_at,read')
-    .eq('user_id',currentUser.id)
-    .order('created_at',{ascending:false})
-    .limit(50);
+  var _nq=function(cols){return sb.from('notifications').select(cols).eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);};
+  var res=await _nq('id,type,actor_id,user_id,flight_id,comment_id,created_at,read,detail');
+  if(res.error) res=await _nq('id,type,actor_id,user_id,flight_id,comment_id,created_at,read'); // before the detail column exists
 
   var el=document.getElementById('notifList');
   if(!res.data||!res.data.length){el.innerHTML='<div class="feed-empty">No activity yet. Likes, comments, follows and flights you were tagged on show up here.</div>';var _sac0=document.getElementById('socActivityCount');if(_sac0)_sac0.textContent='';return;}
@@ -7745,6 +7881,18 @@ async function loadNotifs(){
       res.data.forEach(function(n){
         var t=n.type==='flight_tag'&&pt[n.flight_id+'|'+n.actor_id];
         if(t) n._route=escHtmlFD((t.dep||'')+' → '+(t.arr||'')+(t.date?' · '+t.date:''));
+      });
+    }catch(e){}
+  }
+  // Route for "flight updated" notices (the tagger's flight may be private to us)
+  var _updIds=res.data.filter(function(n){return n.type==='flight_updated'&&n.flight_id;}).map(function(n){return n.flight_id;});
+  if(_updIds.length){
+    try{
+      var srcs=await loadMyTagSources(_updIds);
+      res.data.forEach(function(n){
+        if(n.type==='flight_updated') _tagUpdDetail[n.flight_id]=n.detail||'';
+        var t=n.type==='flight_updated'&&srcs[n.flight_id];
+        if(t) n._route=escHtmlFD((t.dep||'')+' → '+(t.arr||''));
       });
     }catch(e){}
   }
@@ -7803,6 +7951,8 @@ async function loadNotifs(){
         '<strong>'+name+'</strong> tagged you on a flight'+(n._route?' <span class="fd-notif-route">'+n._route+'</span>':'')+'. Add it to your log?':
       n.type==='tag_accepted'?
         '<strong>'+name+'</strong> added your flight to their log':
+      n.type==='flight_updated'?
+        '<strong>'+name+'</strong> updated your'+(n._route?' <span class="fd-notif-route">'+n._route+'</span>':'')+' flight'+(fdTagUpdLabels(n.detail)?': '+escHtmlFD(fdTagUpdLabels(n.detail)):''):
         '<strong>'+name+'</strong> started following you';
     return {
       notif:n,
@@ -7813,7 +7963,8 @@ async function loadNotifs(){
       count:1,
       latest:n.created_at,
       isFollowReq:n.type==='follow_request',
-      isTagReq:n.type==='flight_tag'
+      isTagReq:n.type==='flight_tag',
+      isTagUpd:n.type==='flight_updated'
     };
   });
 
@@ -7842,6 +7993,8 @@ async function loadNotifs(){
       '</div>'+
       (item.isTagReq?
         '<button class="notif-tag-btn" data-fid="'+n.flight_id+'" data-actor-id="'+n.actor_id+'">Review</button>':
+      item.isTagUpd?
+        '<button class="notif-tag-btn notif-upd-btn" data-fid="'+n.flight_id+'" data-actor-id="'+n.actor_id+'">Review</button>':
       item.isFollowReq?
         '<div style="display:flex;gap:6px;flex-shrink:0">'+
           '<button class="notif-accept-btn" data-notif-id="'+n.id+'" data-actor-id="'+n.actor_id+'" style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none;border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;flex-shrink:0;transition:opacity 0.15s">Accept</button>'+
@@ -7869,7 +8022,8 @@ async function loadNotifs(){
   document.querySelectorAll('.notif-tag-btn').forEach(function(btn){
     btn.addEventListener('click',function(e){
       e.stopPropagation();
-      openTagRequest(this.dataset.fid,this.dataset.actorId);
+      if(this.classList.contains('notif-upd-btn')) openTagUpdate(this.dataset.fid,this.dataset.actorId);
+      else openTagRequest(this.dataset.fid,this.dataset.actorId);
     });
   });
   // Wire follow request accept/decline buttons
@@ -8974,6 +9128,8 @@ function handleNotifClick(row){
     if(fid&&actor) openTagRequest(fid,actor);
   } else if(ftype==='tag_accepted'){
     if(actor) loadProfile(actor);
+  } else if(ftype==='flight_updated'){
+    if(fid&&actor) openTagUpdate(fid,actor);
   }
 }
 
@@ -9617,7 +9773,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details and add anything else. If something required is missing, it turns red.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Add the aircraft type, tail number (registration), seat notes and a photo. You can find aircraft details by searching your flight on FlightRadar24.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log. If they already logged it (same date and route), you’re added to their flight instead of a second copy, and only its blank details are filled in from yours.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log. If they already logged it (same date and route), you’re added to their flight instead of a second copy, and only its blank details are filled in from yours. If you change the flight later, for example its flight time after you land, they get a notification saying what changed. Tapping it fills in their blank details and asks before replacing anything they entered themselves.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Photos</div><div class="fd-set-s fd-help-b">Tap <b>Add a photo</b>, then drag and pinch to frame it and tap <b>Use photo</b>. The photo uploads when you save the flight.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Edit or delete</div><div class="fd-set-s fd-help-b">Tap any flight in My Log, or a flight card on your profile, then tap <b>Edit flight</b>. Editing opens its own page where you can change any detail, the photo and who flew with you, or delete the flight.</div></div>
     </div>
@@ -9632,7 +9788,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-group">
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Feed and Social</div><div class="fd-set-s fd-help-b">The Feed shows flights from people you follow. Tap a post to open it, like it or comment. Tap the heart under a comment to like it, and tap Delete under your own comment to remove it. On the Social tab, use the search box to find people by name or username. Swipe left or right to move between tabs.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Followers and following</div><div class="fd-set-s fd-help-b">On a profile, tap Followers or Following to see the full list with search. You can follow people back, and remove a follower with the <b>⋯</b> button. They aren’t told.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Social tab shows flights you were tagged on, follow requests, likes, comments, @mentions and new followers.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Notifications</div><div class="fd-set-s fd-help-b">The Social tab shows flights you were tagged on, updates to those flights, follow requests, likes, comments, @mentions and new followers.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">@Mentions</div><div class="fd-set-s fd-help-b">Type <b>@</b> in a comment to mention someone. They get a notification.</div></div>
     </div>
     <div class="fd-set-h">Privacy</div>
