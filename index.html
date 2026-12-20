@@ -1857,6 +1857,13 @@ body.fd #sf-date-field.af-invalid{box-shadow:inset 0 0 0 2px #e5484d;border-radi
 .fd-ex-chip-x svg{color:var(--fd-card)}
 .fd-ex-reset{height:34px;padding:0 8px;border-radius:999px;border:0.5px dashed var(--fd-line);background:none;color:var(--coral);font:600 14px 'Inter',sans-serif;cursor:pointer}
 .fd-ex-reset:disabled{color:var(--fd-dim);opacity:.5;cursor:default}
+.fd-ex-opt[hidden]{display:none!important}
+.fd-ex-rt{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.fd-ex-rt-f{flex:1;min-width:0}
+.fd-ex-rt-l{flex:none;font:600 12px 'Inter',sans-serif;color:var(--fd-dim)}
+body.fd .fd-ex-rt-f input{text-transform:uppercase}
+body.fd .fd-ex-rt-f input::placeholder{text-transform:none}
+.fd-ex-rt-x{flex:none;color:var(--coral);font-weight:600}
 .fd-ex-hint{font:400 13px/1.4 'Inter',sans-serif;color:var(--fd-dim);padding:0 4px}
 .fd-ex-facts{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--fd-line);font:400 13px/1.6 'Inter',sans-serif;color:var(--fd-dim)}
 .fd-ex-facts b{color:var(--fd-ink);font-weight:600}
@@ -8359,13 +8366,27 @@ function fdExOpenPicker(dim){
   var opts=fdExOptions(dim);_fdExOpts=[];
   var rows=opts.map(function(e){
     var i=_fdExOpts.push([dim,e[0]])-1,on=_fdEx[dim]===e[0],sub=fdExSub(dim,e[0]);
-    return '<button type="button" class="fd-row fd-ex-opt'+(on?' on':'')+'" data-q="'+escHtmlFD((e[0]+' '+sub).toLowerCase())+'" onclick="fdExPickIdx('+i+')">'+
+    var ends='';if(dim==='route'){var pr=e[0].split('-');ends=' data-a="'+escHtmlFD((pr[0]+' '+fdExSub('ap',pr[0])).toLowerCase())+'" data-b="'+escHtmlFD((pr[1]+' '+fdExSub('ap',pr[1])).toLowerCase())+'"';}
+    return '<button type="button" class="fd-row fd-ex-opt'+(on?' on':'')+'" data-q="'+escHtmlFD((e[0]+' '+sub).toLowerCase())+'"'+ends+' onclick="fdExPickIdx('+i+')">'+
       '<span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(fdExLabel(dim,e[0]))+'</span>'+(sub?'<span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span>':'')+'</span>'+
       '<span class="fd-row-r">'+e[1]+'</span>'+(on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'')+'</button>';
   }).join('');
   var search=opts.length>8?'<label class="fd-search-field fd-ex-find"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4-4"/></svg><input type="search" placeholder="Find '+title.toLowerCase()+'" aria-label="Find '+title.toLowerCase()+'" autocomplete="off" oninput="fdExFind(this.value)"></label>':'';
+  if(dim==='route'&&opts.length>1){
+    var fld=function(id,ph,lbl){return '<label class="fd-search-field fd-ex-rt-f"><span class="fd-ex-rt-l">'+lbl+'</span><input type="text" id="'+id+'" placeholder="'+ph+'" aria-label="'+lbl+' airport" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" oninput="fdExRouteFind()"></label>';};
+    search='<div class="fd-ex-rt">'+fld('fdExRtA','ORD','From')+'<span class="fd-ex-rt-x" aria-hidden="true">⇄</span>'+fld('fdExRtB','SFO','To')+'</div>';
+  }
   var clear=_fdEx[dim]?'<button type="button" class="fd-row fd-ex-any" onclick="closeFdSheet();fdExSet(\''+dim+'\',null)"><span class="fd-row-l">Any '+title.toLowerCase()+'</span></button>':'';
   openFdSheet(title,search+(opts.length?'<div class="fd-card fd-list" id="fdExOptList">'+clear+rows+'</div>':'<div class="fd-empty">Nothing matches the other filters.</div>'));
+}
+// Route picker: From + To airport boxes (code or name). Routes count both directions, so the ends can match either way round.
+function fdExRouteFind(){
+  var a=String((document.getElementById('fdExRtA')||{}).value||'').toLowerCase().trim(),b=String((document.getElementById('fdExRtB')||{}).value||'').toLowerCase().trim();
+  var m=function(end,q){if(!q)return true;return end.split(/[^a-z0-9]+/).some(function(w){return w&&w.slice(0,q.length)===q;})||(q.length>3&&end.indexOf(q)!==-1);};
+  document.querySelectorAll('#fdExOptList .fd-ex-opt').forEach(function(el){
+    var x=el.getAttribute('data-a')||'',y=el.getAttribute('data-b')||'';
+    el.hidden=!((m(x,a)&&m(y,b))||(m(y,a)&&m(x,b)));
+  });
 }
 function fdExFind(q){
   q=String(q||'').toLowerCase().trim();
