@@ -4976,7 +4976,10 @@ function handleAvatarPhotoSelect(input){
 async function uploadAvatarPhoto(userId){
   if(!pendingAvatarBlob) return null;
   var path=userId+'/avatar.jpg';
-  var uploadRes=await sb.storage.from('flight-images').upload(path,pendingAvatarBlob,{contentType:'image/jpeg',upsert:true});
+  // Storage has no update rule (only add + delete your own files), so replacing the
+  // photo with upsert is refused. Remove the old file first, then add the new one.
+  await sb.storage.from('flight-images').remove([path]).catch(function(){});
+  var uploadRes=await sb.storage.from('flight-images').upload(path,pendingAvatarBlob,{contentType:'image/jpeg',upsert:false});
   if(uploadRes.error){console.error('Avatar upload error:',uploadRes.error);return null;}
   var urlRes=sb.storage.from('flight-images').getPublicUrl(path);
   return urlRes.data&&urlRes.data.publicUrl?urlRes.data.publicUrl+'?v='+Date.now():null;
@@ -5062,7 +5065,7 @@ function switchScreen(screen, _skipProfileLoad){
 // ── PROFILE SETUP ─────────────────────────────────────────────────────
 async function checkProfileSetup(){
   // Load the full row: currentProfile feeds your own avatar (Trends, Compare) and the admin check
-  var res=await sb.from('profiles').select(PROFILE_COLS).eq('id',currentUser.id).single();
+  var res=await sb.from('profiles').select(PROFILE_COLS).eq('id',currentUser.id).maybeSingle();
   if(!res.data||!res.data.username){
     // Show setup screen
     var name=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:'';
@@ -5091,7 +5094,8 @@ async function saveProfile(){
     if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
     return;
   }
-  var name=currentUser.user_metadata&&currentUser.user_metadata.full_name?currentUser.user_metadata.full_name:username;
+  // Keep a display name the person already set (Change name); only new profiles take it from sign-up
+  var name=(currentProfile&&currentProfile.id===currentUser.id&&currentProfile.display_name)||(currentUser.user_metadata&&currentUser.user_metadata.full_name)||username;
   var homeAirport=(document.getElementById('setupHomeAirport')&&document.getElementById('setupHomeAirport').value.trim().toUpperCase())||null;
   var favPlane=(document.getElementById('setupFavPlane')&&document.getElementById('setupFavPlane').value.trim())||null;
   var favAirline=(document.getElementById('setupFavAirline')&&document.getElementById('setupFavAirline').value.trim())||null;
@@ -5103,8 +5107,7 @@ async function saveProfile(){
     avatar_color:selectedAvatarColor,
     home_airport:homeAirport,
     fav_plane:favPlane,
-    fav_airline:favAirline,
-    email:currentUser.email
+    fav_airline:favAirline
   };
   if(pendingAvatarBlob){
     if(saveBtn) saveBtn.textContent='Uploading photo...';
@@ -5119,8 +5122,14 @@ async function saveProfile(){
     pendingAvatarBlob=null;
     if(saveBtn) saveBtn.textContent='Saving...';
   }
-  // Upsert and retrieve updated row in one call
-  var res=await sb.from('profiles').upsert(profileUpsertData).select(PROFILE_COLS).single();
+  // Insert a new row, or update the existing one. Not upsert: the server hides some
+  // profile columns (email etc.), and Postgres refuses an upsert on a table you
+  // can't fully read ("permission denied for table profiles"). The server fills
+  // in email on insert from your sign-in.
+  var hasRow=await sb.from('profiles').select('id').eq('id',currentUser.id).maybeSingle();
+  var res=(hasRow.data)
+    ? await sb.from('profiles').update(profileUpsertData).eq('id',currentUser.id).select(PROFILE_COLS).single()
+    : await sb.from('profiles').insert(profileUpsertData).select(PROFILE_COLS).single();
   if(res.error){
     if(res.error.message.includes('unique')){document.getElementById('setupError').textContent='Username already taken';}
     else{document.getElementById('setupError').textContent=res.error.message;}
@@ -5128,6 +5137,7 @@ async function saveProfile(){
     return;
   }
   if(res.data){currentProfile=res.data;fdMyAccount();}
+  if(saveBtn){saveBtn.textContent='Save profile';saveBtn.disabled=false;}
   document.getElementById('setupScreen').style.display='none';
   showMainApp();
 }
