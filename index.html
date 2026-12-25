@@ -2127,7 +2127,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 <!-- PROFILE SCREEN -->
 <div class="screen" id="screenProfile">
   <div class="screen-header">
-    <button id="profileBackBtn" onclick="switchScreen(previousScreen)" style="display:none;flex-shrink:0;align-items:center;gap:5px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back</button>
+    <button id="profileBackBtn" onclick="fdBackScreen()" style="display:none;flex-shrink:0;align-items:center;gap:5px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back</button>
     <div class="screen-title" id="profileScreenTitle">My <span>Profile</span></div>
     <div style="display:flex;align-items:center;gap:8px">
       <button onclick="showEditProfile()" id="editProfileBtn" style="font-family:var(--font-mono);font-size:0.58rem;color:var(--ink-mid);background:rgba(255,255,255,0.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;text-transform:uppercase;letter-spacing:0.05em">Edit</button>
@@ -2141,7 +2141,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 <!-- CONNECTIONS SCREEN (followers / following) -->
 <div class="screen" id="screenConnections">
   <div class="screen-header fd-conn-header">
-    <button onclick="closeConnections()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
+    <button onclick="fdBackScreen()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--ink-mid);cursor:pointer;font-family:var(--font-mono);font-size:0.7rem;padding:4px 0">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back
     </button>
@@ -4932,7 +4932,6 @@ async function init(){
 // ── SOCIAL STATE ──────────────────────────────────────────────────────
 var currentProfile=null;
 var currentScreen='feed';
-var previousScreen='feed';
 var activeFlight=null;
 var followingIds=[];
 var pendingFollowIds=[];
@@ -5025,7 +5024,6 @@ function switchScreen(screen, _skipProfileLoad){
   // Discover and Alerts now live together on the Social page
   if(screen==='notifs'||screen==='discover'){var _socTab=screen==='discover'?'people':'activity';screen='social';setSocialTab(_socTab);}
   var _prevScreen=currentScreen;var _fdPrevScrollY=window.scrollY||0;
-  if(currentScreen!==screen) previousScreen=currentScreen;
   currentScreen=screen;
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');if(s.id!=='screen'+screen.charAt(0).toUpperCase()+screen.slice(1))s.classList.remove('fd-noanim');});
   document.querySelectorAll('.bnav-btn').forEach(function(b){b.classList.remove('active');});
@@ -5071,6 +5069,128 @@ function switchScreen(screen, _skipProfileLoad){
       loadPublicAccountSetting();
     },0);
   }
+  fdBackSync();
+}
+
+// ── ANDROID BACK (swipe or button) ────────────────────────────────────
+// Android turns its back gesture into "browser back". The browser history is kept
+// exactly as deep as the app is: one entry per open screen or popup. Each back then
+// closes the top popup, or returns to the previous screen, and only leaves the app
+// from My Log with nothing open.
+// One entry per level, not one reusable entry: Chrome skips entries a page adds
+// without a tap, so re-adding one after each back would close the app on the next.
+// A new popup needs a line in FD_BACK_LAYERS. New screens work by themselves.
+var FD_BACK_LAYERS=[ // [element id, how to close it]; the one with the highest z-index closes first
+  ['forgotPasswordScreen',function(){hideForgotPasswordScreen();}],
+  ['adminScreen',function(){closeAdminPanel();}],
+  ['setupScreen',function(){document.getElementById('setupScreen').style.display='none';}],
+  ['feedPhotoOverlay',function(){document.getElementById('feedPhotoOverlay').remove();}],
+  ['fdSheetOverlay',function(){closeFdSheet();}],
+  ['likesListOverlay',function(){document.getElementById('likesListOverlay').style.display='none';}],
+  ['publicAccountOverlay',function(){cancelPublicAccount();}],
+  ['fdGlobe',function(){closeGlobe();}],
+  ['mapFullOverlay',function(){collapseMap();}],
+  ['reportModalOverlay',function(){closeReportModal();}],
+  ['commentsSheet',function(){closeComments();}],
+  ['storyOverlayPanel',function(){closeStoryOverlay();}],
+  ['profileStoryOverlay',function(){closeProfileStory();}],
+  ['followReqOverlay',function(){closeFollowRequests();}],
+  ['confirmOverlay',function(){closeConfirm();}],
+  ['flightDetailOverlay',function(){closeFlightDetail();}],
+  ['modalOverlay',function(){closeModal();}]
+];
+var _fdBackOn=!(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)); // iOS has no back gesture in the app
+var _fdTrail=[{k:'mylog',s:'mylog'}];   // screens you came through, current one last
+var _fdBackAt=(history.state&&history.state.fdBack)||0; // which history entry we're on
+var _fdBackBusy=false,_fdBackT=null,_fdBackShrinkT=null,_fdBackSeen=[];
+function fdBackLayerOpen(id){
+  var el=document.getElementById(id);if(!el)return false;
+  if(/^(fdSheetOverlay|fdGlobe|commentsSheet|confirmOverlay|modalOverlay)$/.test(id))return el.classList.contains('open');
+  if(id==='setupScreen'&&document.getElementById('setupCancelBtn').style.display==='none')return false; // first-time setup can't be skipped
+  if(id==='storyOverlayPanel'&&!fdBackLayerOpen('profileStoryOverlay'))return false;
+  return el.style.opacity!=='0'&&getComputedStyle(el).display!=='none'; // opacity 0 = fading out
+}
+function fdBackLayers(){
+  function z(l){var el=document.getElementById(l[0]==='storyOverlayPanel'?'profileStoryOverlay':l[0]);return parseInt(getComputedStyle(el).zIndex)||0;}
+  return FD_BACK_LAYERS.filter(function(l){return fdBackLayerOpen(l[0]);}).map(function(l,i){return {close:l[1],z:z(l),i:i};})
+    .sort(function(a,b){return b.z-a.z||a.i-b.i;});
+}
+function fdSignedOut(){var el=document.getElementById('pwScreen');return !currentProfile||!el||getComputedStyle(el).display!=='none';}
+// Keep the trail in step with the screen that's showing. Going to a screen already in it is a return.
+function fdTrailUpdate(){
+  if(fdSignedOut()){_fdTrail.length=1;return;}
+  var s=currentScreen,uid=null,other=false;
+  if(s==='profile'){uid=window._fdProfileShown||(currentUser&&currentUser.id);other=!!(currentUser&&uid!==currentUser.id);}
+  if(s==='connections')uid=_conn.userId;
+  var k=s+(other||s==='connections'?':'+uid:'');
+  for(var i=0;i<_fdTrail.length;i++)if(_fdTrail[i].k===k){_fdTrail.length=i+1;return;}
+  if(fdSwipeOrder.indexOf(s)!==-1&&!other)_fdTrail.length=1; // a bottom tab: back goes to My Log
+  _fdTrail.push({k:k,s:s,uid:uid});
+}
+function fdBackDepth(){
+  var n=fdBackLayers().length;
+  if(fdSignedOut())return n;
+  n+=_fdTrail.length-1;
+  if(currentScreen==='addFlight'&&document.getElementById('addFlightStep2').style.display!=='none')n++;
+  if(currentScreen==='changeName'&&_changeNameReturn)n++; // Edit profile is waiting underneath
+  return n;
+}
+// Return to the previous screen (also used by the Back buttons on profiles and follower lists)
+function fdBackScreen(){
+  if(_fdTrail.length<2){if(currentScreen!=='mylog')switchScreen('mylog');return;}
+  if(currentScreen==='changeName'){closeChangeName();return;} // reopens Edit profile if you came from there
+  var p=_fdTrail[_fdTrail.length-2];
+  if(p.s==='profile'){
+    if(window._fdProfileShown===p.uid&&document.getElementById('profileContent').children.length)switchScreen('profile',true);
+    else loadProfile(p.uid);
+  } else if(p.s==='connections'&&_conn.userId!==p.uid) openConnections(p.uid,_conn.tab);
+  else {
+    switchScreen(p.s,true);
+    if(p.s==='compare')document.getElementById('bnavTrends').classList.add('active');
+  }
+}
+function fdBackStep(){
+  var top=fdBackLayers()[0];
+  if(top){top.close();return;}
+  if(fdSignedOut())return;
+  if(currentScreen==='addFlight'&&document.getElementById('addFlightStep2').style.display!=='none'){showAddFlightStep1();window.scrollTo(0,0);return;}
+  fdBackScreen();
+}
+function fdBackSync(){
+  if(!_fdBackOn)return;
+  clearTimeout(_fdBackT);_fdBackT=setTimeout(fdBackApply,30);
+}
+function fdBackApply(){
+  fdTrailUpdate();
+  // Watch popups that are built the first time they open
+  FD_BACK_LAYERS.forEach(function(l){fdBackWatch(l[0]);});
+  if(_fdBackBusy)return;
+  clearTimeout(_fdBackShrinkT);
+  var d=fdBackDepth();
+  while(_fdBackAt<d){_fdBackAt++;history.pushState({fdBack:_fdBackAt},'');}
+  // Closed with a button: drop the spare entries. Wait first, because closing one
+  // popup often opens the next one a moment later.
+  if(_fdBackAt>d)_fdBackShrinkT=setTimeout(function(){
+    var extra=_fdBackAt-fdBackDepth();
+    if(extra>0&&!_fdBackBusy){_fdBackBusy=true;history.go(-extra);}
+  },700);
+}
+var _fdBackObs=new MutationObserver(fdBackSync);
+function fdBackWatch(id){
+  var el=document.getElementById(id);
+  if(!el||_fdBackSeen.indexOf(el)!==-1)return;
+  _fdBackSeen.push(el);_fdBackObs.observe(el,{attributes:true,attributeFilter:['class','style']});
+}
+if(_fdBackOn){
+  _fdBackObs.observe(document.body,{childList:true});
+  window.addEventListener('popstate',function(e){
+    var to=(e.state&&e.state.fdBack)||0,back=to<_fdBackAt;
+    _fdBackAt=to;clearTimeout(_fdBackShrinkT);
+    if(_fdBackBusy)_fdBackBusy=false; // our own clean-up from fdBackApply
+    else if(back){fdTrailUpdate();fdBackStep();}
+    fdBackSync();
+  });
+  document.addEventListener('DOMContentLoaded',function(){fdBackWatch('pwScreen');fdBackWatch('addFlightStep2');fdBackSync();});
 }
 
 // ── PROFILE SETUP ─────────────────────────────────────────────────────
@@ -5233,8 +5353,9 @@ var reportedFlightIds = new Set(); // flights reported this session
 function openFlightPhotoDetail(imageUrl){
   if(!imageUrl) return;
   var overlay=document.createElement('div');
+  overlay.id='feedPhotoOverlay';
   overlay.style.cssText='position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer';
-  overlay.onclick=function(){document.body.removeChild(overlay);};
+  overlay.onclick=function(){overlay.remove();};
   var img=document.createElement('img');
   img.src=imageUrl;
   img.style.cssText='max-width:100%;max-height:90vh;border-radius:var(--r-md);object-fit:contain';
@@ -7011,7 +7132,10 @@ function fdInitStorySwipe(){
     else{card.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';card.style.transform='scale(1)';}
   }
   ov.addEventListener('touchend',end,{passive:true});
-  ov.addEventListener('touchcancel',end,{passive:true});
+  ov.addEventListener('touchcancel',function(){ // Android took the swipe for its back gesture
+    if(state===2){var card=document.getElementById('profileStoryCard');card.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';card.style.transform='scale(1)';}
+    state=0;
+  },{passive:true});
   document.addEventListener('keydown',function(e){
     if(ov.style.display!=='flex')return;
     if(e.key==='Escape'){closeProfileStory();return;}
@@ -7788,10 +7912,9 @@ function companionsLine(uids,profileMap,ownerId){
 }
 
 // ── FOLLOWERS / FOLLOWING PAGE ────────────────────────────────────────
-var _conn={userId:null,tab:'followers',lists:{followers:[],following:[]},returnScreen:'feed',q:''};
+var _conn={userId:null,tab:'followers',lists:{followers:[],following:[]},q:''};
 function showFollowList(userId,type){return openConnections(userId,type);}
 async function openConnections(userId,type){
-  _conn.returnScreen=previousScreen||'feed';
   _conn.userId=userId;_conn.q='';
   _conn.lists={followers:[],following:[]};
   var se=document.getElementById('connSearch');if(se) se.value='';
@@ -7831,12 +7954,6 @@ function setConnTab(tab,skipRender){
   if(!skipRender) renderConnections();
 }
 function filterConnections(q){_conn.q=(q||'').trim().toLowerCase();renderConnections();}
-function closeConnections(){
-  var uid=_conn.userId||currentUser.id;
-  var ret=_conn.returnScreen;
-  loadProfile(uid);
-  previousScreen=ret==='connections'?'feed':ret;
-}
 function _connBtn(u){
   if(u.id===currentUser.id) return '<span class="fd-conn-you">You</span>';
   var own=_conn.userId===currentUser.id;
