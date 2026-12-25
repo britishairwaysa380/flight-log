@@ -1182,10 +1182,10 @@ body.fd .share-toggle-switch input:checked+.share-toggle-slider{background:var(-
 body.fd .share-toggle-switch input:checked+.share-toggle-slider:before{transform:translateX(20px)!important}
 
 /* sheets & modals */
-body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal),
-body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal){
+body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal),
+body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal){
   background:var(--fd-bg)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-sheet-shadow)!important;backdrop-filter:none!important;color:var(--fd-ink)}
-body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#publicAccountOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.fd :is(.modal-title,.sheet-title){font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700;color:var(--fd-ink)!important}
 body.fd :is(.modal-title,.sheet-title) span{color:inherit!important}
 body.fd :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer),body.fd.dark-mode :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer){background:transparent!important;border-color:var(--fd-line)!important}
@@ -2177,14 +2177,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
     </div>
 
-    <div class="fd-set-h">Privacy</div>
-    <div class="fd-set-group">
-      <div class="fd-set-row">
-        <div class="fd-set-txt"><div class="fd-set-l">Public account</div><div class="fd-set-s">Anyone can follow you without a request</div></div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsIsPublic" onchange="onPublicAccountToggle(this.checked,this)" aria-label="Public account"><span class="share-toggle-slider"></span></label>
-      </div>
-    </div>
-
     <div class="fd-set-h">Notifications</div>
     <div class="fd-set-group">
       <div class="fd-set-row">
@@ -2767,7 +2759,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Profile columns the browser may read (email is private: login by username goes through an RPC).
 // Moderation fields (strikes, account status, admin flag) are not readable on profiles: use fdMyAccount() / admin_user_flags.
-const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,last_name_change,color_theme,is_public';
+const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,last_name_change,color_theme';
 async function fdMyAccount(){
   if(!currentUser) return null;
   var r=await sb.rpc('my_account');
@@ -4069,51 +4061,6 @@ var guestMode=false;
 var currentUser=null;
 var authMode='login';
 
-// ── PUBLIC ACCOUNT ─────────────────────────────────────────────────────
-function onPublicAccountToggle(isOn, checkbox){
-  if(isOn){
-    var overlay=document.getElementById('publicAccountOverlay');
-    var modal=document.getElementById('publicAccountModal');
-    overlay.style.display='flex';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      overlay.style.opacity='1';
-      if(modal){modal.style.transform='scale(1)';modal.style.opacity='1';}
-    });});
-    window._pendingPublicCheckbox=checkbox;
-  } else {
-    savePublicAccount(false);
-  }
-}
-function cancelPublicAccount(){
-  var overlay=document.getElementById('publicAccountOverlay');
-  var modal=document.getElementById('publicAccountModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-  if(window._pendingPublicCheckbox) window._pendingPublicCheckbox.checked=false;
-  window._pendingPublicCheckbox=null;
-}
-async function confirmPublicAccount(){
-  var overlay=document.getElementById('publicAccountOverlay');
-  var modal=document.getElementById('publicAccountModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-  window._pendingPublicCheckbox=null;
-  await savePublicAccount(true);
-}
-async function savePublicAccount(isPublic){
-  if(!currentUser) return;
-  await sb.from('profiles').update({is_public:isPublic}).eq('id',currentUser.id);
-  showToast(isPublic?'Account set to public':'Account set to private');
-}
-async function loadPublicAccountSetting(){
-  if(!currentUser) return;
-  var res=await sb.from('profiles').select('is_public').eq('id',currentUser.id).single();
-  var el=document.getElementById('settingsIsPublic');
-  if(el&&res.data) el.checked=!!(res.data.is_public);
-}
-
 // ── @ MENTIONS ─────────────────────────────────────────────────────────
 var _mentionDebounce=null;var _activeMentionInput=null;
 function initMentionDropdown(){
@@ -4241,24 +4188,18 @@ async function notifyMentions(commentText,commentId,flightId,flightOwnerId){
   // Filter out the commenter themselves
   var candidates=res.data.filter(function(u){return u.id!==currentUser.id;});
   if(!candidates.length) return;
-  // If we know the flight owner, gate notifications on visibility:
-  // the mentioned user must follow the flight owner (or BE the flight owner)
+  // Only notify mentioned users who follow the flight owner (or ARE the flight owner)
   if(flightOwnerId){
-    var ownerProfile=await sb.from('profiles').select('is_public').eq('id',flightOwnerId).single();
-    var ownerIsPublic=ownerProfile.data&&ownerProfile.data.is_public;
-    if(!ownerIsPublic){
-      // Private account — only notify mentioned users who follow the owner
-      var candidateIds=candidates.map(function(u){return u.id;});
-      var followRes=await sb.from('follows')
-        .select('follower_id')
-        .eq('following_id',flightOwnerId)
-        .eq('status','accepted')
-        .in('follower_id',candidateIds);
-      var allowedIds=new Set((followRes.data||[]).map(function(f){return f.follower_id;}));
-      // The flight owner can always see their own post
-      allowedIds.add(flightOwnerId);
-      candidates=candidates.filter(function(u){return allowedIds.has(u.id);});
-    }
+    var candidateIds=candidates.map(function(u){return u.id;});
+    var followRes=await sb.from('follows')
+      .select('follower_id')
+      .eq('following_id',flightOwnerId)
+      .eq('status','accepted')
+      .in('follower_id',candidateIds);
+    var allowedIds=new Set((followRes.data||[]).map(function(f){return f.follower_id;}));
+    // The flight owner can always see their own post
+    allowedIds.add(flightOwnerId);
+    candidates=candidates.filter(function(u){return allowedIds.has(u.id);});
   }
   if(!candidates.length) return;
   var notifs=candidates.map(function(u){
@@ -4629,7 +4570,6 @@ function openSettings(){
   document.getElementById('settingNotifFriendFlight').checked=!!prefs.notif_friend_flight;
   document.getElementById('settingNotifMonthly').checked=!!prefs.notif_monthly;
   renderThemePicker();
-  loadPublicAccountSetting();
 }
 function saveSetting(key,val){
   var prefs=JSON.parse(localStorage.getItem('fd-prefs')||'{}');
@@ -5021,8 +4961,7 @@ function switchScreen(screen, _skipProfileLoad){
       if(document.getElementById('settingNotifLikes')) document.getElementById('settingNotifLikes').checked=prefs.notif_likes!==false;
       if(document.getElementById('settingNotifFollows')) document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
       buildSettingsFooter();
-      loadPublicAccountSetting();
-    },0);
+        },0);
   }
 }
 
@@ -5625,25 +5564,13 @@ async function toggleFollow(userId,btn){
     btn.className=isPill?'follow-pill not-following':'follow-btn not-following';
     showToast('Request cancelled');
   } else {
-    // Check if target account is public
-    var targetProf=await sb.from('profiles').select('is_public').eq('id',userId).single();
-    if(targetProf.data&&targetProf.data.is_public){
-      // Public account - follow immediately accepted
-      await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'accepted'});
-      followingIds.push(userId);
-      btn.textContent='Following';
-      btn.className=isPill?'follow-pill following':'follow-btn following';
-      await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow'});
-      showToast('Following!');
-    } else {
-      // Private account - send follow request (pending)
-      await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'pending'});
-      pendingFollowIds.push(userId);
-      btn.textContent='Requested';
-      btn.className=isPill?'follow-pill requested':'follow-btn requested';
-      await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow_request'});
-      showToast('Follow request sent!');
-    }
+    // Every follow is a request the other person approves
+    await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'pending'});
+    pendingFollowIds.push(userId);
+    btn.textContent='Requested';
+    btn.className=isPill?'follow-pill requested':'follow-btn requested';
+    await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow_request'});
+    showToast('Follow request sent!');
   }
 }
 
@@ -5676,7 +5603,7 @@ async function loadProfile(userId){
   var profile=profileRes.data||{};
   var isFollowing=!isOwn&&followingIds.indexOf(userId)!==-1;
   var isFollowPending=!isOwn&&pendingFollowIds.indexOf(userId)!==-1;
-  var canViewContent=isOwn||isFollowing||(profile&&profile.is_public);
+  var canViewContent=isOwn||isFollowing;
   var allFlights=allFlightsRes.data||[];
   var recentFlights=publicFlightsRes.data||[];
   // Determine if viewed user follows current user back (for "Follow Back" button)
@@ -6805,7 +6732,7 @@ async function openFeedFlightStory(flightId,openMode){
       .eq('id',parseInt(flightId)).single();
     flight=r.data;
   }
-  if(!flight){showToast('This post is from a private account you don\'t follow',true);return;}
+  if(!flight){showToast('Follow this person to see their flights',true);return;}
   var likeRes=await sb.from('flight_likes').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
   var commentRes=await sb.from('flight_comments').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
   var userLikedRes=null;
@@ -8851,7 +8778,6 @@ async function loadAdminOverview(){
     +statCard('Total Users',d.total_users)
     +statCard('New This Week',d.new_users_7d)
     +statCard('New This Month',d.new_users_30d)
-    +statCard('Public Accounts',d.public_accounts)
     +'</div>'
     +'<div class="admin-section-title">Content</div>'
     +'<div class="admin-stat-grid">'
@@ -9719,29 +9645,6 @@ function checkAccountSuspension(profile){
 
 </script>
 
-<!-- PUBLIC ACCOUNT WARNING POPUP -->
-<div id="publicAccountOverlay" onclick="if(event.target===this)cancelPublicAccount()"
-  style="display:none;position:fixed;inset:0;z-index:9100;background:rgba(30,15,40,0.6);
-  backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:24px">
-  <div id="publicAccountModal" style="width:100%;max-width:400px;background:rgba(255,255,255,0.95);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);overflow:hidden;
-    transform:scale(0.95);opacity:0;transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px rgba(0,0,0,0.18)">
-    <div style="height:4px;background:linear-gradient(90deg,var(--coral),var(--violet))"></div>
-    <div style="padding:24px">
-      <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:12px">Warning: Make Account Public?</div>
-      <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-mid);line-height:1.7;margin-bottom:20px">
-        Your profile, flights, and photos will be visible to anyone who follows you.<br><br>
-        Anyone will be able to follow you instantly without a request.<br><br>
-        You can switch back to private at any time in Settings.
-      </div>
-      <div style="display:flex;gap:10px">
-        <button class="btn btn-ghost" onclick="cancelPublicAccount()" style="flex:1;justify-content:center">Cancel</button>
-        <button class="btn" onclick="confirmPublicAccount()" style="flex:1;justify-content:center;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none">Yes, Make Public</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- FOLLOW REQUESTS MODAL -->
 <div id="followReqOverlay" onclick="if(event.target===this)closeFollowRequests()" style="display:none;position:fixed;inset:0;z-index:7500;background:rgba(30,15,40,0.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
   <div id="followReqModal" style="width:100%;max-width:480px;max-height:70vh;background:rgba(255,255,255,0.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);position:relative;display:flex;flex-direction:column;overflow:hidden;transform:scale(0.95);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);box-shadow:0 24px 64px var(--accent-glow)">
@@ -9791,8 +9694,7 @@ function checkAccountSuspension(profile){
     </div>
     <div class="fd-set-h">Privacy</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Private or public account</div><div class="fd-set-s fd-help-b">Accounts are private by default, so people need your approval to follow you. Turn on <b>Public account</b> in Settings to let anyone follow you.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who sees your flights</div><div class="fd-set-s fd-help-b">Your followers see every flight you add, along with its photo and caption. Your notes are only shown to you.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who sees your flights</div><div class="fd-set-s fd-help-b">People need your approval to follow you. Once you accept, they see every flight you add, along with its photo and caption. Your notes are only shown to you.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Export your flights</div><div class="fd-set-s fd-help-b">Go to Settings and tap <b>Export flights to Excel</b> under Your data. You get one .xlsx file with a row for every flight and a column for every detail, ready for your own analysis.</div></div>
     </div>
     <div class="fd-set-h">Make it yours</div>
