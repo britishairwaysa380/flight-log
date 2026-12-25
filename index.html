@@ -3521,6 +3521,7 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
       var afPhotoResult=await uploadFlightPhoto('af',savedFlight.id,currentUser.id);
       if(afPhotoResult){savedFlight.image_url=afPhotoResult.imageUrl;savedFlight.thumb_url=afPhotoResult.thumbUrl;savedFlight.has_image=true;}
     }
+    savedFlight.comment=flightObj.comment;
     flightData.push(savedFlight);
     var afTagged=await saveFlightTags('af',savedFlight.id);
     showToast('Flight added!'+tagSavedSuffix(afTagged));
@@ -3774,6 +3775,7 @@ document.getElementById('sheetSubmitBtn').addEventListener('click',async functio
     if(ridx!==-1){flightData[ridx].image_url=null;flightData[ridx].thumb_url=null;flightData[ridx].has_image=false;}
   }
   var idx=flightData.findIndex(function(f){return String(f.id)===String(editId);});
+  if(idx!==-1) await fdClearNoteIfRemoved(editId,flightData[idx].comment,flightObj.comment);
   if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
   if(idx!==-1&&sfPhotoResult){flightData[idx].image_url=sfPhotoResult.imageUrl;flightData[idx].thumb_url=sfPhotoResult.thumbUrl;flightData[idx].has_image=true;}
   var sfTagged=await saveFlightTags('sf',editId);
@@ -3870,6 +3872,7 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
       if(ridxF!==-1){flightData[ridxF].image_url=null;flightData[ridxF].thumb_url=null;flightData[ridxF].has_image=false;}
     }
     var idx=flightData.findIndex(function(f){return String(f.id)===String(editingFlightId);});
+    if(idx!==-1) await fdClearNoteIfRemoved(editingFlightId,flightData[idx].comment,flightObj.comment);
     if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
     if(idx!==-1&&fPhotoResult){flightData[idx].image_url=fPhotoResult.imageUrl;flightData[idx].thumb_url=fPhotoResult.thumbUrl;flightData[idx].has_image=true;}
     var fTagged=await saveFlightTags('f',editingFlightId);
@@ -3885,6 +3888,7 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
     var savedFlight2=res2.data[0];
     if(hasPendingPhotoF&&saveBtn) saveBtn.textContent='Saving... uploading photo';
     if(hasPendingPhotoF){var fNewResult=await uploadFlightPhoto('f',savedFlight2.id,currentUser.id);if(fNewResult){savedFlight2.image_url=fNewResult.imageUrl;savedFlight2.thumb_url=fNewResult.thumbUrl;savedFlight2.has_image=true;}}
+    savedFlight2.comment=flightObj.comment;
     flightData.push(savedFlight2);
     var fTagged2=await saveFlightTags('f',savedFlight2.id);
     clearModalFields();closeModal();renderAll();
@@ -4730,6 +4734,27 @@ async function fdSelectIn(table,cols,col,values,extra){
   }
   return out;
 }
+// ── PRIVATE NOTES ─────────────────────────────────────────────────────
+// Notes live in flight_notes, which only the flight's owner can read. They are
+// still saved through flights.comment: a database trigger moves the text over, and
+// ignores a blank one (older copies of the app can't see notes, so their blank must
+// not wipe one). Clearing a note is therefore an explicit delete.
+function fdNotesTableMissing(e){return !!e&&(e.code==='PGRST205'||e.code==='42P01');}
+async function fdMergeNotes(flights){
+  var byId={};
+  for(var page=0;page<20;page++){
+    var r=await sb.from('flight_notes').select('flight_id,comment').order('flight_id',{ascending:true}).range(page*1000,page*1000+999);
+    if(r.error){if(fdNotesTableMissing(r.error)) return; throw r.error;}
+    (r.data||[]).forEach(function(n){byId[n.flight_id]=n.comment;});
+    if(!r.data||r.data.length<1000) break;
+  }
+  flights.forEach(function(f){if(byId[f.id]) f.comment=byId[f.id];});
+}
+async function fdClearNoteIfRemoved(flightId,before,after){
+  if(!before||after) return;
+  var r=await sb.from('flight_notes').delete().eq('flight_id',parseInt(flightId));
+  if(r.error&&!fdNotesTableMissing(r.error)) showToast('Could not remove your note: '+r.error.message,true);
+}
 var _fdExporting=false;
 async function fdExportFlightsXlsx(btn){
   if(_fdExporting||!currentUser)return;
@@ -4741,6 +4766,7 @@ async function fdExportFlightsXlsx(btn){
     var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:true});
     var flights=res.error?flightData.slice().sort(function(a,b){return (a.n||0)-(b.n||0);}):(res.data||[]);
     if(!flights.length){showToast('No flights to export yet',true);return;}
+    if(!res.error) await fdMergeNotes(flights);
     var ids=flights.map(function(f){return f.id;});
 
     // Extra details. Each is best-effort: if one lookup fails the columns stay blank.
@@ -4803,6 +4829,7 @@ async function init(){
     setLoading(50,'Loading your flights...');
     var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:false});
     if(res.error) throw res.error;
+    try{await fdMergeNotes(res.data);}catch(e){console.warn('notes',e);showToast('Could not load your private notes',true);}
     flightData=res.data;
     setLoading(100,'Ready!');
     setSyncStatus('connected','SYNCED');
@@ -5328,9 +5355,11 @@ async function expandFeedFlight(flightId, btn){
   if(panel.style.display!=='none'){panel.style.display='none';return;}
   panel.style.display='block';
   panel.innerHTML=planeLoaderHTML(true);
-  var res=await sb.from('flights').select('id,user_id,date,fn,airline,ac,acs,mfr,reg,h,km,comment').eq('id',parseInt(flightId)).single();
+  var res=await sb.from('flights').select('id,user_id,date,fn,airline,ac,acs,mfr,reg,h,km').eq('id',parseInt(flightId)).single();
   if(res.error||!res.data){panel.innerHTML='<div style="padding:10px 0;font-size:0.7rem;color:var(--ink-light)">Could not load details</div>';return;}
   var f=res.data;
+  var mine=f.user_id===currentUser.id&&flightData.find(function(x){return x.id===f.id;}); // notes are private to the owner
+  var note=mine&&mine.comment?escHtmlFD(mine.comment):'';
   var rows=[
     f.date?['Date',fdDateStr(f)]:null,
     f.fn?['Flight',f.fn]:null,
@@ -5341,7 +5370,7 @@ async function expandFeedFlight(flightId, btn){
     f.reg?['Reg',f.reg]:null,
     f.h?['Duration',fmtH(f.h)]:null,
     f.km?['Distance',Math.round(f.km*0.621371).toLocaleString()+' mi']:null,
-    f.comment&&currentUser&&f.user_id===currentUser.id?['Notes',f.comment]:null, // notes are private to the owner
+    note?['Notes',note]:null,
   ].filter(Boolean);
   panel.innerHTML='<div style="margin-top:10px;border-top:1px solid var(--accent-sep);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
     rows.map(function(r){
@@ -6536,7 +6565,7 @@ async function loadProfileGrid(userId,isOwn){
   container.innerHTML='';
   if(loader) loader.style.display='block';
   var query=sb.from('flights')
-    .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,comment,share_note,visibility,image_url,thumb_url,has_image,user_id')
+    .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,share_note,visibility,image_url,thumb_url,has_image,user_id')
     .eq('user_id',userId)
     .order('n',{ascending:false});
   if(!isOwn) query=query.eq('visibility','public');
@@ -6728,7 +6757,7 @@ async function openFeedFlightStory(flightId,openMode){
   var flight=(flightData||[]).find(function(f){return String(f.id)===String(flightId);});
   if(!flight){
     var r=await sb.from('flights')
-      .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,comment,share_note,visibility,image_url,thumb_url,has_image,user_id')
+      .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,share_note,visibility,image_url,thumb_url,has_image,user_id')
       .eq('id',parseInt(flightId)).single();
     flight=r.data;
   }
@@ -7461,7 +7490,7 @@ async function acceptFlightTag(tagId,btn){
   var fr=await sb.from('flights').select('*').eq('id',newId).single();
   if(fr.data){
     var copy=await _copyTagPhoto(fr.data);
-    if(existed) flightData[idx]=copy; else flightData.push(copy);
+    if(existed){copy.comment=flightData[idx].comment;flightData[idx]=copy;} else flightData.push(copy);
     lastMapRenderCount=-1;renderAll();
   }
   closeFdSheet();
@@ -7539,7 +7568,7 @@ async function _tagUpdSave(old,patch){
     if(oldPaths.length) sb.storage.from('flight-images').remove(oldPaths).catch(function(){});
   }
   var idx=flightData.findIndex(function(f){return String(f.id)===String(copy.id);});
-  if(idx>=0) flightData[idx]=copy; else flightData.push(copy);
+  if(idx>=0){copy.comment=flightData[idx].comment;flightData[idx]=copy;} else flightData.push(copy);
   lastMapRenderCount=-1;renderAll();
   return copy;
 }
