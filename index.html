@@ -621,8 +621,6 @@ tr:last-child td{border-bottom:none}
 .avatar-color-opt.selected{border-color:var(--coral);transform:scale(1.15)}
 
 /* ── SHARE TOGGLE ────────────────────────────────────────────────── */
-.share-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.8);border-radius:var(--r-md);margin-top:4px;grid-column:1/-1}
-.share-toggle-label{font-family:var(--font-mono);font-size:0.62rem;color:var(--ink-mid);text-transform:uppercase;letter-spacing:0.08em}
 .share-toggle-switch{position:relative;width:44px;height:24px;flex-shrink:0}
 .share-toggle-switch input{opacity:0;width:0;height:0}
 .share-toggle-slider{position:absolute;inset:0;background:var(--accent-glow);border-radius:12px;cursor:pointer;transition:0.2s}
@@ -978,8 +976,6 @@ body.dark-mode .airline-count { color: var(--ink-light) !important; }
 body.dark-mode .sheet-header { border-bottom-color: rgba(255,255,255,0.07) !important; }
 body.dark-mode .modal-footer { border-top-color: rgba(255,255,255,0.07) !important; }
 body.dark-mode .sheet-close { color: var(--ink-light) !important; }
-body.dark-mode .share-toggle-label { color: var(--ink-mid) !important; }
-body.dark-mode .share-toggle-row { background: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.08) !important; }
 /* Discover */
 body.dark-mode .user-list-name { color: var(--ink) !important; }
 body.dark-mode .user-list-handle { color: var(--ink-light) !important; }
@@ -1096,7 +1092,7 @@ body.fd .paper-texture::after{display:none}
 body.fd :is([style*="text-transform:uppercase"],[style*="text-transform: uppercase"]):not(input,.fd-keep-case){text-transform:none!important}
 body.fd [style*="letter-spacing:0.1"],body.fd [style*="letter-spacing:0.08"],body.fd [style*="letter-spacing:0.06"],body.fd [style*="letter-spacing:0.12"]{letter-spacing:0!important}
 body.fd :is([style*="font-size:0.5"],[style*="font-size:0.6"],[style*="font-size: 0.5"],[style*="font-size: 0.6"]):not(input){font-size:12px!important}
-body.fd :is(.stat-label,.hstat-lbl,.field label,.section-title,.setup-sub,.profile-stat-lbl,.feed-time,.notif-time,.loading-msg,.map-label,.share-toggle-label,.search-count,.ap-code,.yoy-year,.bar-label,.legend-item,.pw-sub,.sheet-title,.modal-title,.dash-section-btn,.filter-pill,.date-chip,th,.td-num,.td-date){text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important}
+body.fd :is(.stat-label,.hstat-lbl,.field label,.section-title,.setup-sub,.profile-stat-lbl,.feed-time,.notif-time,.loading-msg,.map-label,.search-count,.ap-code,.yoy-year,.bar-label,.legend-item,.pw-sub,.sheet-title,.modal-title,.dash-section-btn,.filter-pill,.date-chip,th,.td-num,.td-date){text-transform:none!important;letter-spacing:0!important;font-family:'Inter',sans-serif!important}
 body.fd .section-title,body.fd .stat-label,body.fd .field label,body.fd .profile-stat-lbl{font-size:13px!important;font-weight:500!important;color:var(--fd-dim)!important}
 body.fd .section-title{font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700!important;color:var(--fd-ink)!important}
 
@@ -1186,10 +1182,10 @@ body.fd .share-toggle-switch input:checked+.share-toggle-slider{background:var(-
 body.fd .share-toggle-switch input:checked+.share-toggle-slider:before{transform:translateX(20px)!important}
 
 /* sheets & modals */
-body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal),
-body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal,#publicAccountModal){
+body.fd :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal),
+body.fd.dark-mode :is(.modal,.bottom-sheet,#followListSheet,#commentsSheet,#followReqModal,#helpModal,#privacyModal,#privacyPolicyModal,#termsModal){
   background:var(--fd-bg)!important;border:0.5px solid var(--fd-line)!important;box-shadow:var(--fd-sheet-shadow)!important;backdrop-filter:none!important;color:var(--fd-ink)}
-body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#publicAccountOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.fd :is(.modal-overlay,.sheet-overlay,.confirm-overlay,#commentsOverlay,#followReqOverlay,#helpOverlay,#flightDetailOverlay,#reportModalOverlay,#privacyOverlay,#termsOverlay,#privacyPolicyOverlay){background:rgba(15,8,20,0.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.fd :is(.modal-title,.sheet-title){font-family:'Space Grotesk',sans-serif!important;font-size:20px!important;font-weight:700;color:var(--fd-ink)!important}
 body.fd :is(.modal-title,.sheet-title) span{color:inherit!important}
 body.fd :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer),body.fd.dark-mode :is(.modal-header,.sheet-header,.modal-footer,.sheet-footer){background:transparent!important;border-color:var(--fd-line)!important}
@@ -1697,7 +1693,6 @@ body.fd.dark-mode .fd-tp-done{color:var(--fd-accent)}
 .fd-tag-route{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:var(--fd-ink)}
 .fd-tag-route span{color:var(--fd-accent)}
 .fd-tag-note{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin-top:8px}
-.fd-tag-share{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 16px;cursor:pointer}
 .fd-tag-accept,.fd-tag-decline{width:100%;margin-bottom:8px;padding:14px!important}
 .fd-upd-filled{font:400 14px 'Inter',sans-serif;color:var(--fd-ink-2);margin:0 0 12px}
 .fd-upd-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:0.5px solid var(--fd-line);cursor:pointer}
@@ -1828,9 +1823,6 @@ body.fd #screenEditFlight .ef-dur input{width:1.45em!important;flex:0 0 auto;tex
 body.fd #screenEditFlight .ef-dur input#sf-km{width:3.4em!important}
 body.fd #screenEditFlight .ef-dur input::-webkit-inner-spin-button,body.fd #screenEditFlight .ef-dur input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 body.fd .ef-dur span{font-size:15px;color:var(--fd-dim);margin-right:10px}
-body.fd .ef-toggle{align-items:center;justify-content:space-between;padding:12px 16px;gap:12px}
-body.fd .ef-toggle-l{font:500 16px 'Inter',sans-serif;color:var(--fd-ink)}
-body.fd .ef-toggle-s{font-size:13px;color:var(--fd-dim);margin-top:2px}
 body.fd .ef-suggest{position:absolute;top:100%;left:0;right:0;z-index:300;min-width:240px;max-height:220px;overflow-y:auto;background:var(--fd-card);border:0.5px solid var(--fd-line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,0.14);margin-top:4px;text-align:left}
 body.fd .ef-suggest-r{left:auto;right:0}
 body.fd #screenEditFlight .fd-tagpick{margin-top:12px}
@@ -2185,18 +2177,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
     </div>
 
-    <div class="fd-set-h">Privacy</div>
-    <div class="fd-set-group">
-      <div class="fd-set-row">
-        <div class="fd-set-txt"><div class="fd-set-l">Private by default</div><div class="fd-set-s">New flights only show on your log</div></div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsDefaultPrivate" onchange="saveSettingDefaultPrivate(this.checked)" aria-label="Private by default"><span class="share-toggle-slider"></span></label>
-      </div>
-      <div class="fd-set-row">
-        <div class="fd-set-txt"><div class="fd-set-l">Public account</div><div class="fd-set-s">Anyone can follow you without a request</div></div>
-        <label class="share-toggle-switch"><input type="checkbox" id="settingsIsPublic" onchange="onPublicAccountToggle(this.checked,this)" aria-label="Public account"><span class="share-toggle-slider"></span></label>
-      </div>
-    </div>
-
     <div class="fd-set-h">Notifications</div>
     <div class="fd-set-group">
       <div class="fd-set-row">
@@ -2376,17 +2356,6 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         <input type="text" id="af-comment" placeholder="e.g. window seat, delayed, upgrade..." style="font-size:16px">
       </div>
 
-      <!-- Share toggle -->
-      <div class="share-toggle-row full">
-        <div>
-          <div class="share-toggle-label">Share to Feed</div>
-          <div style="font-family:var(--font-mono);font-size:0.55rem;color:var(--text-dim);margin-top:2px">Let your followers see this flight</div>
-        </div>
-        <label class="share-toggle-switch">
-          <input type="checkbox" id="af-share">
-          <span class="share-toggle-slider"></span>
-        </label>
-      </div>
       <div class="fd-tagpick full" data-prefix="af"></div>
 
 
@@ -2641,19 +2610,9 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
             <input type="file" id="f-photo-input" accept="image/*" style="display:none" onchange="if(this.files&&this.files[0])startPhotoCrop('f',this.files[0])">
             <label for="f-photo-input" class="photo-upload-btn" style="cursor:pointer"><svg class="fd-cam" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Add a photo</label>
           </div>
-          <div class="share-toggle-row full">
-            <div>
-              <div class="share-toggle-label">Share to Feed</div>
-              <div style="font-family:var(--font-mono);font-size:0.55rem;color:var(--text-dim);margin-top:2px">Let your followers see this flight</div>
-            </div>
-            <label class="share-toggle-switch">
-              <input type="checkbox" id="f-share">
-              <span class="share-toggle-slider"></span>
-            </label>
-          </div>
           <div class="fd-tagpick full" data-prefix="f"></div>
-          <div class="field full" id="f-share-note-wrap" style="display:none">
-            <label>Share Caption</label>
+          <div class="field full" id="f-share-note-wrap">
+            <label>Caption</label>
             <input type="text" id="f-share-note" placeholder="e.g. Amazing flight to Doha! 🇶🇦">
           </div>
           <div class="field"><label>Aircraft Short</label><input type="text" id="f-acs" placeholder="e.g. 737"></div>
@@ -2758,20 +2717,10 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
       </div>
     </div>
 
-    <div class="af-section-label">Sharing</div>
+    <div class="af-section-label">Caption</div>
     <div class="ef-group">
-      <div class="ef-row ef-toggle">
-        <div class="ef-toggle-text">
-          <div class="ef-toggle-l">Share to Feed</div>
-          <div class="ef-toggle-s">Let your followers see this flight</div>
-        </div>
-        <label class="share-toggle-switch">
-          <input type="checkbox" id="sf-share">
-          <span class="share-toggle-slider"></span>
-        </label>
-      </div>
-      <div class="ef-row" id="sf-share-note-wrap" style="display:none">
-        <div class="af-field"><label for="sf-share-note">Caption</label><input type="text" id="sf-share-note" placeholder="How was the flight?"></div>
+      <div class="ef-row" id="sf-share-note-wrap">
+        <div class="af-field"><label for="sf-share-note" class="fd-sr">Caption</label><input type="text" id="sf-share-note" placeholder="How was the flight?"></div>
       </div>
     </div>
     <div class="fd-tagpick" data-prefix="sf"></div>
@@ -2810,7 +2759,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Profile columns the browser may read (email is private: login by username goes through an RPC).
 // Moderation fields (strikes, account status, admin flag) are not readable on profiles: use fdMyAccount() / admin_user_flags.
-const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,last_name_change,color_theme,is_public';
+const PROFILE_COLS='id,username,display_name,bio,avatar_color,avatar_url,created_at,home_airport,fav_plane,fav_airline,last_name_change,color_theme';
 async function fdMyAccount(){
   if(!currentUser) return null;
   var r=await sb.rpc('my_account');
@@ -3598,6 +3547,7 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
     flightObj.user_id=currentUser.id;
     var nextN=flightData.length?Math.max.apply(null,flightData.map(function(f){return f.n;}))+1:1;
     flightObj.n=nextN;
+    flightObj.visibility='public';
     var hasPendingPhoto=!!(pendingPhotos.af&&pendingPhotos.af.blob);
     var insertRes=await sb.from('flights').insert([flightObj]).select();
     if(insertRes.error) throw insertRes.error;
@@ -3607,6 +3557,7 @@ document.getElementById('afSaveBtn').addEventListener('click',async function(){
       var afPhotoResult=await uploadFlightPhoto('af',savedFlight.id,currentUser.id);
       if(afPhotoResult){savedFlight.image_url=afPhotoResult.imageUrl;savedFlight.thumb_url=afPhotoResult.thumbUrl;savedFlight.has_image=true;}
     }
+    savedFlight.comment=flightObj.comment;
     flightData.push(savedFlight);
     var afTagged=await saveFlightTags('af',savedFlight.id);
     showToast('Flight added!'+tagSavedSuffix(afTagged));
@@ -3657,10 +3608,7 @@ function resetAddFlightScreen(){
   document.getElementById('af-mfr').value='';
   document.getElementById('af-reg').value='';
   document.getElementById('af-comment').value='';
-  document.getElementById('af-share').checked=!getDefaultPrivate(); // Settings > Private by default
   document.getElementById('af-share-note').value='';
-  var afNoteWrap=document.getElementById('af-share-note-wrap');
-  if(afNoteWrap) afNoteWrap.style.display='block';
   document.getElementById('af-airline-list').style.display='none';
   // Distance unit reset
   distUnit['af']='mi';
@@ -3863,6 +3811,7 @@ document.getElementById('sheetSubmitBtn').addEventListener('click',async functio
     if(ridx!==-1){flightData[ridx].image_url=null;flightData[ridx].thumb_url=null;flightData[ridx].has_image=false;}
   }
   var idx=flightData.findIndex(function(f){return String(f.id)===String(editId);});
+  if(idx!==-1) await fdClearNoteIfRemoved(editId,flightData[idx].comment,flightObj.comment);
   if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
   if(idx!==-1&&sfPhotoResult){flightData[idx].image_url=sfPhotoResult.imageUrl;flightData[idx].thumb_url=sfPhotoResult.thumbUrl;flightData[idx].has_image=true;}
   var sfTagged=await saveFlightTags('sf',editId);
@@ -3888,6 +3837,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal(
 
 
 // ── SHARED FORM HELPERS ───────────────────────────────────────────────
+// Visibility is left out on purpose: new flights add it (always 'public', meaning
+// followers can see it), and an edit must not change it. Older flights marked
+// private, or hidden by a moderator, stay hidden.
 function buildFlightObj(prefix){
   var hrsEl=document.getElementById(prefix+'h-hrs'),minEl=document.getElementById(prefix+'h-min');
   var hrs=parseInt(hrsEl.value)||0,mins=parseInt(minEl.value)||0;
@@ -3901,7 +3853,6 @@ function buildFlightObj(prefix){
   var mfrS=document.getElementById(prefix+'mfr').value;
   var mfrOtherEl=document.getElementById(prefix+'mfr-other');
   var mfrV=mfrS==='__other'&&mfrOtherEl?mfrOtherEl.value.trim()||'Other':(mfrS||'');
-  var shareEl=document.getElementById(prefix+'share');
   return {
     date:document.getElementById(prefix+'date').value.trim(),
     fn:document.getElementById(prefix+'fn').value.trim(),
@@ -3912,7 +3863,6 @@ function buildFlightObj(prefix){
     reg:document.getElementById(prefix+'reg').value.trim().toUpperCase(),
     h:h, km:km,
     comment:document.getElementById(prefix+'comment').value.trim(),
-    visibility:shareEl&&shareEl.checked?'public':'private',
     share_note:(document.getElementById(prefix+'share-note')&&document.getElementById(prefix+'share-note').value.trim())||null
   };
 }
@@ -3921,10 +3871,6 @@ function clearFormFields(prefix, fieldIds, selectIds, otherWraps){
   fieldIds.forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   selectIds.forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   otherWraps.forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
-  var shareEl=document.getElementById(prefix+'share');
-  if(shareEl) shareEl.checked=false;
-  var shareNoteWrap=document.getElementById(prefix+'share-note-wrap');
-  if(shareNoteWrap) shareNoteWrap.style.display='none';
   distUnit[prefix.replace('-','')]='mi';
   var lbl=document.getElementById(prefix+'dist-lbl');
   var btn=document.getElementById(prefix+'dist-toggle');
@@ -3962,6 +3908,7 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
       if(ridxF!==-1){flightData[ridxF].image_url=null;flightData[ridxF].thumb_url=null;flightData[ridxF].has_image=false;}
     }
     var idx=flightData.findIndex(function(f){return String(f.id)===String(editingFlightId);});
+    if(idx!==-1) await fdClearNoteIfRemoved(editingFlightId,flightData[idx].comment,flightObj.comment);
     if(idx!==-1) flightData[idx]=Object.assign(flightData[idx],flightObj);
     if(idx!==-1&&fPhotoResult){flightData[idx].image_url=fPhotoResult.imageUrl;flightData[idx].thumb_url=fPhotoResult.thumbUrl;flightData[idx].has_image=true;}
     var fTagged=await saveFlightTags('f',editingFlightId);
@@ -3970,12 +3917,14 @@ document.getElementById('modalSubmitBtn').addEventListener('click',async functio
   } else {
     var nextN=flightData.length?Math.max.apply(null,flightData.map(function(f){return f.n;}))+1:1;
     flightObj.n=nextN;
+    flightObj.visibility='public';
     flightObj.user_id=currentUser?currentUser.id:null;
     var res2=await sb.from('flights').insert([flightObj]).select();
     if(res2.error){showToast('Save failed: '+res2.error.message,true);setSyncStatus('error','ERROR');return;}
     var savedFlight2=res2.data[0];
     if(hasPendingPhotoF&&saveBtn) saveBtn.textContent='Saving... uploading photo';
     if(hasPendingPhotoF){var fNewResult=await uploadFlightPhoto('f',savedFlight2.id,currentUser.id);if(fNewResult){savedFlight2.image_url=fNewResult.imageUrl;savedFlight2.thumb_url=fNewResult.thumbUrl;savedFlight2.has_image=true;}}
+    savedFlight2.comment=flightObj.comment;
     flightData.push(savedFlight2);
     var fTagged2=await saveFlightTags('f',savedFlight2.id);
     clearModalFields();closeModal();renderAll();
@@ -4029,9 +3978,6 @@ function openEdit(id){
     document.getElementById('f-mfr-other').value=f.mfr;
   }
 
-  // Visibility
-  document.getElementById('f-share').checked=f.visibility==='public';
-  document.getElementById('f-share-note-wrap').style.display=f.visibility==='public'?'block':'none';
   document.getElementById('f-share-note').value=f.share_note||'';
 
   // Change modal title and button
@@ -4090,9 +4036,6 @@ function openSheetEdit(id){
     document.getElementById('sf-mfr-other').value=f.mfr;
   }
 
-  // Visibility
-  document.getElementById('sf-share').checked=f.visibility==='public';
-  document.getElementById('sf-share-note-wrap').style.display=f.visibility==='public'?'block':'none';
   document.getElementById('sf-share-note').value=f.share_note||'';
 
   _efOrigRoute=(f.dep||'').toUpperCase()+'-'+(f.arr||'').toUpperCase();
@@ -4157,51 +4100,6 @@ document.getElementById('confirmDeleteBtn').addEventListener('click',async funct
 var guestMode=false;
 var currentUser=null;
 var authMode='login';
-
-// ── PUBLIC ACCOUNT ─────────────────────────────────────────────────────
-function onPublicAccountToggle(isOn, checkbox){
-  if(isOn){
-    var overlay=document.getElementById('publicAccountOverlay');
-    var modal=document.getElementById('publicAccountModal');
-    overlay.style.display='flex';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){
-      overlay.style.opacity='1';
-      if(modal){modal.style.transform='scale(1)';modal.style.opacity='1';}
-    });});
-    window._pendingPublicCheckbox=checkbox;
-  } else {
-    savePublicAccount(false);
-  }
-}
-function cancelPublicAccount(){
-  var overlay=document.getElementById('publicAccountOverlay');
-  var modal=document.getElementById('publicAccountModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-  if(window._pendingPublicCheckbox) window._pendingPublicCheckbox.checked=false;
-  window._pendingPublicCheckbox=null;
-}
-async function confirmPublicAccount(){
-  var overlay=document.getElementById('publicAccountOverlay');
-  var modal=document.getElementById('publicAccountModal');
-  overlay.style.opacity='0';
-  if(modal){modal.style.transform='scale(0.95)';modal.style.opacity='0';}
-  setTimeout(function(){overlay.style.display='none';},300);
-  window._pendingPublicCheckbox=null;
-  await savePublicAccount(true);
-}
-async function savePublicAccount(isPublic){
-  if(!currentUser) return;
-  await sb.from('profiles').update({is_public:isPublic}).eq('id',currentUser.id);
-  showToast(isPublic?'Account set to public':'Account set to private');
-}
-async function loadPublicAccountSetting(){
-  if(!currentUser) return;
-  var res=await sb.from('profiles').select('is_public').eq('id',currentUser.id).single();
-  var el=document.getElementById('settingsIsPublic');
-  if(el&&res.data) el.checked=!!(res.data.is_public);
-}
 
 // ── @ MENTIONS ─────────────────────────────────────────────────────────
 var _mentionDebounce=null;var _activeMentionInput=null;
@@ -4330,24 +4228,18 @@ async function notifyMentions(commentText,commentId,flightId,flightOwnerId){
   // Filter out the commenter themselves
   var candidates=res.data.filter(function(u){return u.id!==currentUser.id;});
   if(!candidates.length) return;
-  // If we know the flight owner, gate notifications on visibility:
-  // the mentioned user must follow the flight owner (or BE the flight owner)
+  // Only notify mentioned users who follow the flight owner (or ARE the flight owner)
   if(flightOwnerId){
-    var ownerProfile=await sb.from('profiles').select('is_public').eq('id',flightOwnerId).single();
-    var ownerIsPublic=ownerProfile.data&&ownerProfile.data.is_public;
-    if(!ownerIsPublic){
-      // Private account — only notify mentioned users who follow the owner
-      var candidateIds=candidates.map(function(u){return u.id;});
-      var followRes=await sb.from('follows')
-        .select('follower_id')
-        .eq('following_id',flightOwnerId)
-        .eq('status','accepted')
-        .in('follower_id',candidateIds);
-      var allowedIds=new Set((followRes.data||[]).map(function(f){return f.follower_id;}));
-      // The flight owner can always see their own post
-      allowedIds.add(flightOwnerId);
-      candidates=candidates.filter(function(u){return allowedIds.has(u.id);});
-    }
+    var candidateIds=candidates.map(function(u){return u.id;});
+    var followRes=await sb.from('follows')
+      .select('follower_id')
+      .eq('following_id',flightOwnerId)
+      .eq('status','accepted')
+      .in('follower_id',candidateIds);
+    var allowedIds=new Set((followRes.data||[]).map(function(f){return f.follower_id;}));
+    // The flight owner can always see their own post
+    allowedIds.add(flightOwnerId);
+    candidates=candidates.filter(function(u){return allowedIds.has(u.id);});
   }
   if(!candidates.length) return;
   var notifs=candidates.map(function(u){
@@ -4715,21 +4607,26 @@ function openSettings(){
   // Sync toggles with current state
   document.getElementById('settingsDarkMode').checked=document.body.classList.contains('dark-mode');
   var prefs=JSON.parse(localStorage.getItem('fd-prefs')||'{}');
-  document.getElementById('settingsDefaultPrivate').checked=!!prefs.defaultPrivate;
   document.getElementById('settingNotifLikes').checked=prefs.notif_likes!==false;
   document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
   document.getElementById('settingNotifFriendFlight').checked=!!prefs.notif_friend_flight;
   document.getElementById('settingNotifMonthly').checked=!!prefs.notif_monthly;
   renderThemePicker();
-  loadPublicAccountSetting();
 }
 function saveSetting(key,val){
   var prefs=JSON.parse(localStorage.getItem('fd-prefs')||'{}');
   prefs[key]=val;
   localStorage.setItem('fd-prefs',JSON.stringify(prefs));
 }
-function saveSettingDefaultPrivate(val){saveSetting('defaultPrivate',val);}
-function getDefaultPrivate(){return JSON.parse(localStorage.getItem('fd-prefs')||'{}').defaultPrivate||false;}
+// "Private by default" is gone. Anyone who had it on is told once, when they next
+// add a flight, that new flights are now shown to followers.
+function noticeSharingChange(){
+  var prefs=JSON.parse(localStorage.getItem('fd-prefs')||'{}');
+  if(!prefs.defaultPrivate) return;
+  delete prefs.defaultPrivate;
+  localStorage.setItem('fd-prefs',JSON.stringify(prefs));
+  showToast('New flights are now seen by your followers');
+}
 
 // Also update toggleTheme to sync the settings toggle
 var _origToggleTheme=toggleTheme;
@@ -4875,6 +4772,27 @@ async function fdSelectIn(table,cols,col,values,extra){
   }
   return out;
 }
+// ── PRIVATE NOTES ─────────────────────────────────────────────────────
+// Notes live in flight_notes, which only the flight's owner can read. They are
+// still saved through flights.comment: a database trigger moves the text over, and
+// ignores a blank one (older copies of the app can't see notes, so their blank must
+// not wipe one). Clearing a note is therefore an explicit delete.
+function fdNotesTableMissing(e){return !!e&&(e.code==='PGRST205'||e.code==='42P01');}
+async function fdMergeNotes(flights){
+  var byId={};
+  for(var page=0;page<20;page++){
+    var r=await sb.from('flight_notes').select('flight_id,comment').order('flight_id',{ascending:true}).range(page*1000,page*1000+999);
+    if(r.error){if(fdNotesTableMissing(r.error)) return; throw r.error;}
+    (r.data||[]).forEach(function(n){byId[n.flight_id]=n.comment;});
+    if(!r.data||r.data.length<1000) break;
+  }
+  flights.forEach(function(f){if(byId[f.id]) f.comment=byId[f.id];});
+}
+async function fdClearNoteIfRemoved(flightId,before,after){
+  if(!before||after) return;
+  var r=await sb.from('flight_notes').delete().eq('flight_id',parseInt(flightId));
+  if(r.error&&!fdNotesTableMissing(r.error)) showToast('Could not remove your note: '+r.error.message,true);
+}
 var _fdExporting=false;
 async function fdExportFlightsXlsx(btn){
   if(_fdExporting||!currentUser)return;
@@ -4886,6 +4804,7 @@ async function fdExportFlightsXlsx(btn){
     var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:true});
     var flights=res.error?flightData.slice().sort(function(a,b){return (a.n||0)-(b.n||0);}):(res.data||[]);
     if(!flights.length){showToast('No flights to export yet',true);return;}
+    if(!res.error) await fdMergeNotes(flights);
     var ids=flights.map(function(f){return f.id;});
 
     // Extra details. Each is best-effort: if one lookup fails the columns stay blank.
@@ -4908,7 +4827,7 @@ async function fdExportFlightsXlsx(btn){
       {h:'To',w:7},{h:'To airport',w:34},{h:'To city',w:18},{h:'To country',w:16},
       {h:'Aircraft',w:26},{h:'Aircraft (short)',w:14},{h:'Manufacturer',w:14},{h:'Registration',w:13},
       {h:'Duration (h)',w:12,t:'n'},{h:'Distance (km)',w:13,t:'n'},{h:'Distance (mi)',w:13,t:'n'},
-      {h:'Notes',w:40},{h:'Share caption',w:30},{h:'Visibility',w:11},{h:'Flew with',w:24},
+      {h:'Notes',w:40},{h:'Caption',w:30},{h:'Flew with',w:24},
       {h:'Likes',w:7,t:'n'},{h:'Comments',w:10,t:'n'},{h:'Photo',w:40},{h:'Logged at',w:17,t:'dt'},{h:'Flight ID',w:10,t:'n'}
     ];
     var rows=flights.map(function(f){
@@ -4916,7 +4835,7 @@ async function fdExportFlightsXlsx(btn){
       var km=f.km==null||f.km===''?null:Number(f.km);
       return [f.n,f.date,f.airline,f.fn,f.dep,da.name,da.city,da.country,f.arr,aa.name,aa.city,aa.country,
         f.ac,f.acs,f.mfr,f.reg,f.h,km,km==null||!isFinite(km)?null:Math.round(km*0.621371),
-        f.comment,f.share_note,f.visibility,(tagsBy[f.id]||[]).join(', '),
+        f.comment,f.share_note,(tagsBy[f.id]||[]).join(', '),
         likesBy[f.id]||0,commentsBy[f.id]||0,f.image_url,f.created_at,f.id];
     });
     var blob=fdBuildXlsx(columns,rows);
@@ -4948,6 +4867,7 @@ async function init(){
     setLoading(50,'Loading your flights...');
     var res=await sb.from('flights').select('*').eq('user_id',currentUser.id).order('n',{ascending:false});
     if(res.error) throw res.error;
+    try{await fdMergeNotes(res.data);}catch(e){console.warn('notes',e);showToast('Could not load your private notes',true);}
     flightData=res.data;
     setLoading(100,'Ready!');
     setSyncStatus('connected','SYNCED');
@@ -5075,6 +4995,7 @@ function switchScreen(screen, _skipProfileLoad){
   if(screen==='addFlight'){
     document.getElementById('bottomNav').classList.add('hidden');
     resetAddFlightScreen();
+    noticeSharingChange();
   } else if(screen==='editFlight'){
     document.getElementById('bottomNav').classList.add('hidden');
   } else if(_prevScreen==='addFlight'||_prevScreen==='editFlight'){
@@ -5100,12 +5021,10 @@ function switchScreen(screen, _skipProfileLoad){
     setTimeout(function(){
       if(document.getElementById('settingsDarkMode')) document.getElementById('settingsDarkMode').checked=document.body.classList.contains('dark-mode');
       var prefs=JSON.parse(localStorage.getItem('fd-prefs')||'{}');
-      if(document.getElementById('settingsDefaultPrivate')) document.getElementById('settingsDefaultPrivate').checked=!!prefs.defaultPrivate;
       if(document.getElementById('settingNotifLikes')) document.getElementById('settingNotifLikes').checked=prefs.notif_likes!==false;
       if(document.getElementById('settingNotifFollows')) document.getElementById('settingNotifFollows').checked=prefs.notif_follows!==false;
       buildSettingsFooter();
-      loadPublicAccountSetting();
-    },0);
+        },0);
   }
   fdBackSync();
 }
@@ -5475,7 +5394,6 @@ async function loadFeed(){
     var likeCount=likeCounts[f.id]||0;
     var commentCount=commentCounts[f.id]||0;
     var isOwn=f.user_id===currentUser.id;
-    var isPublic=f.visibility!=='private';
 
     // Aircraft hero row — airline, aircraft type, duration, miles
     var durStr=f.h?fmtH(f.h):'';
@@ -5510,7 +5428,6 @@ async function loadFeed(){
       '</div>'+
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+
         '<div class="feed-time">'+timeAgo(f.created_at||f.date)+'</div>'+
-        (isOwn?'<span style="font-family:var(--font-mono);font-size:0.5rem;color:'+(isPublic?'var(--green)':'var(--ink-light)')+';letter-spacing:0.06em">'+(isPublic?'PUBLIC':'PRIVATE')+'</span>':'')+
       '</div>'+
     '</div>';
 
@@ -5597,9 +5514,11 @@ async function expandFeedFlight(flightId, btn){
   if(panel.style.display!=='none'){panel.style.display='none';return;}
   panel.style.display='block';
   panel.innerHTML=planeLoaderHTML(true);
-  var res=await sb.from('flights').select('id,date,fn,airline,ac,acs,mfr,reg,h,km,comment').eq('id',parseInt(flightId)).single();
+  var res=await sb.from('flights').select('id,user_id,date,fn,airline,ac,acs,mfr,reg,h,km').eq('id',parseInt(flightId)).single();
   if(res.error||!res.data){panel.innerHTML='<div style="padding:10px 0;font-size:0.7rem;color:var(--ink-light)">Could not load details</div>';return;}
   var f=res.data;
+  var mine=f.user_id===currentUser.id&&flightData.find(function(x){return x.id===f.id;}); // notes are private to the owner
+  var note=mine&&mine.comment?escHtmlFD(mine.comment):'';
   var rows=[
     f.date?['Date',fdDateStr(f)]:null,
     f.fn?['Flight',f.fn]:null,
@@ -5610,7 +5529,7 @@ async function expandFeedFlight(flightId, btn){
     f.reg?['Reg',f.reg]:null,
     f.h?['Duration',fmtH(f.h)]:null,
     f.km?['Distance',Math.round(f.km*0.621371).toLocaleString()+' mi']:null,
-    f.comment?['Notes',f.comment]:null,
+    note?['Notes',note]:null,
   ].filter(Boolean);
   panel.innerHTML='<div style="margin-top:10px;border-top:1px solid var(--accent-sep);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
     rows.map(function(r){
@@ -5641,16 +5560,6 @@ async function toggleLike(flightId,btn){
       await sb.from('notifications').insert({user_id:flightRes.data.user_id,actor_id:currentUser.id,type:'like',flight_id:parseInt(flightId)});
     }
   }
-}
-
-// ── FLIGHT VISIBILITY TOGGLE ──────────────────────────────────────────
-async function toggleFlightVisibility(flightId,btn){
-  var res=await sb.from('flights').select('visibility').eq('id',parseInt(flightId)).single();
-  var newVis=res.data&&res.data.visibility==='public'?'private':'public';
-  await sb.from('flights').update({visibility:newVis}).eq('id',parseInt(flightId));
-  btn.textContent=newVis==='public'?'Public':'Private';
-  showToast('Flight set to '+newVis);
-  loadFeed();
 }
 
 // ── COMMENTS ─────────────────────────────────────────────────────────
@@ -5843,25 +5752,13 @@ async function toggleFollow(userId,btn){
     btn.className=isPill?'follow-pill not-following':'follow-btn not-following';
     showToast('Request cancelled');
   } else {
-    // Check if target account is public
-    var targetProf=await sb.from('profiles').select('is_public').eq('id',userId).single();
-    if(targetProf.data&&targetProf.data.is_public){
-      // Public account - follow immediately accepted
-      await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'accepted'});
-      followingIds.push(userId);
-      btn.textContent='Following';
-      btn.className=isPill?'follow-pill following':'follow-btn following';
-      await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow'});
-      showToast('Following!');
-    } else {
-      // Private account - send follow request (pending)
-      await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'pending'});
-      pendingFollowIds.push(userId);
-      btn.textContent='Requested';
-      btn.className=isPill?'follow-pill requested':'follow-btn requested';
-      await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow_request'});
-      showToast('Follow request sent!');
-    }
+    // Every follow is a request the other person approves
+    await sb.from('follows').insert({follower_id:currentUser.id,following_id:userId,status:'pending'});
+    pendingFollowIds.push(userId);
+    btn.textContent='Requested';
+    btn.className=isPill?'follow-pill requested':'follow-btn requested';
+    await sb.from('notifications').insert({user_id:userId,actor_id:currentUser.id,type:'follow_request'});
+    showToast('Follow request sent!');
   }
 }
 
@@ -5894,7 +5791,7 @@ async function loadProfile(userId){
   var profile=profileRes.data||{};
   var isFollowing=!isOwn&&followingIds.indexOf(userId)!==-1;
   var isFollowPending=!isOwn&&pendingFollowIds.indexOf(userId)!==-1;
-  var canViewContent=isOwn||isFollowing||(profile&&profile.is_public);
+  var canViewContent=isOwn||isFollowing;
   var allFlights=allFlightsRes.data||[];
   var recentFlights=publicFlightsRes.data||[];
   // Determine if viewed user follows current user back (for "Follow Back" button)
@@ -6817,7 +6714,7 @@ async function loadProfileGrid(userId,isOwn){
   container.innerHTML='';
   if(loader) loader.style.display='block';
   var query=sb.from('flights')
-    .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,comment,share_note,visibility,image_url,thumb_url,has_image,user_id')
+    .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,share_note,visibility,image_url,thumb_url,has_image,user_id')
     .eq('user_id',userId)
     .order('n',{ascending:false});
   if(!isOwn) query=query.eq('visibility','public');
@@ -7009,11 +6906,11 @@ async function openFeedFlightStory(flightId,openMode){
   var flight=(flightData||[]).find(function(f){return String(f.id)===String(flightId);});
   if(!flight){
     var r=await sb.from('flights')
-      .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,comment,share_note,visibility,image_url,thumb_url,has_image,user_id')
+      .select('id,n,dep,arr,airline,date,fn,h,km,ac,acs,mfr,share_note,visibility,image_url,thumb_url,has_image,user_id')
       .eq('id',parseInt(flightId)).single();
     flight=r.data;
   }
-  if(!flight){showToast('This post is from a private account you don\'t follow',true);return;}
+  if(!flight){showToast('Follow this person to see their flights',true);return;}
   var likeRes=await sb.from('flight_likes').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
   var commentRes=await sb.from('flight_comments').select('id',{count:'exact'}).eq('flight_id',parseInt(flightId));
   var userLikedRes=null;
@@ -7702,12 +7599,9 @@ async function openTagRequest(flightId,ownerId){
   if(!t){showToast('This tag is no longer available');loadNotifs();return;}
   var pr=await sb.from('profiles').select('id,display_name,username,avatar_color,avatar_url').eq('id',ownerId).single();
   var o=pr.data||{};
-  var shareDefault=!(typeof getDefaultPrivate==='function'&&getDefaultPrivate());
   openFdSheet('Flew together?',
     '<div class="fd-tag-who">'+renderAvatar(o,36,'flex-shrink:0')+'<div><strong>'+escHtmlFD(o.display_name||o.username||'Someone')+'</strong> says you were on this flight.</div></div>'+
     _tagFlightSummary(t,o)+
-    '<label class="fd-tag-share"><span><span class="fd-conn-name">Share to my feed</span><span class="fd-conn-user">Off keeps it private in your log</span></span>'+
-      '<span class="share-toggle-switch"><input type="checkbox" id="tagAcceptShare"'+(shareDefault?' checked':'')+'><span class="share-toggle-slider"></span></span></label>'+
     '<button class="btn btn-cyan fd-tag-accept" data-tag="'+t.tag_id+'" onclick="acceptFlightTag(this.dataset.tag,this)">Add to my log</button>'+
     '<button class="btn btn-ghost fd-tag-decline" data-tag="'+t.tag_id+'" onclick="declineFlightTag(this.dataset.tag,this)">Not me</button>'+
     '<p class="fd-sub" style="text-align:center;font-size:12px">If you already logged this flight (same date and route), they’re added to yours instead of a second copy. Blank details are filled in; nothing you entered is changed.</p>');
@@ -7736,8 +7630,7 @@ async function _copyTagPhoto(copy){
 }
 async function acceptFlightTag(tagId,btn){
   if(btn){btn.disabled=true;btn.textContent='Adding…';}
-  var share=!!(document.getElementById('tagAcceptShare')||{}).checked;
-  var r=await sb.rpc('accept_flight_tag',{p_tag_id:tagId,p_share:share});
+  var r=await sb.rpc('accept_flight_tag',{p_tag_id:tagId,p_share:true});
   if(r.error){
     if(btn){btn.disabled=false;btn.textContent='Add to my log';}
     showToast('Could not add flight: '+r.error.message,true);return;
@@ -7749,7 +7642,7 @@ async function acceptFlightTag(tagId,btn){
   var fr=await sb.from('flights').select('*').eq('id',newId).single();
   if(fr.data){
     var copy=await _copyTagPhoto(fr.data);
-    if(existed) flightData[idx]=copy; else flightData.push(copy);
+    if(existed){copy.comment=flightData[idx].comment;flightData[idx]=copy;} else flightData.push(copy);
     lastMapRenderCount=-1;renderAll();
   }
   closeFdSheet();
@@ -7827,7 +7720,7 @@ async function _tagUpdSave(old,patch){
     if(oldPaths.length) sb.storage.from('flight-images').remove(oldPaths).catch(function(){});
   }
   var idx=flightData.findIndex(function(f){return String(f.id)===String(copy.id);});
-  if(idx>=0) flightData[idx]=copy; else flightData.push(copy);
+  if(idx>=0){copy.comment=flightData[idx].comment;flightData[idx]=copy;} else flightData.push(copy);
   lastMapRenderCount=-1;renderAll();
   return copy;
 }
@@ -8800,17 +8693,6 @@ async function showEditProfile(){
   document.getElementById('setupScreen').style.display='flex';
 }
 
-// ── SHARE TOGGLE WIRING ───────────────────────────────────────────────
-document.getElementById('f-share').addEventListener('change',function(){
-  document.getElementById('f-share-note-wrap').style.display=this.checked?'block':'none';
-});
-document.getElementById('sf-share').addEventListener('change',function(){
-  document.getElementById('sf-share-note-wrap').style.display=this.checked?'block':'none';
-});
-document.getElementById('af-share').addEventListener('change',function(){
-  document.getElementById('af-share-note-wrap').style.display=this.checked?'block':'none';
-});
-
 // ── AUTH HANDLER ──────────────────────────────────────────────────────
 async function handleAuth(){
   var input=document.getElementById('authEmail').value.trim();
@@ -9071,7 +8953,6 @@ async function loadAdminOverview(){
     +statCard('Total Users',d.total_users)
     +statCard('New This Week',d.new_users_7d)
     +statCard('New This Month',d.new_users_30d)
-    +statCard('Public Accounts',d.public_accounts)
     +'</div>'
     +'<div class="admin-section-title">Content</div>'
     +'<div class="admin-stat-grid">'
@@ -9368,8 +9249,6 @@ function openFlightDetail(id){
   if(f.h) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Duration</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+Math.floor(f.h)+'h '+Math.round((f.h-Math.floor(f.h))*60)+'m</span></div>');
   if(f.km) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Distance</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+Math.round(f.km*0.621371).toLocaleString()+' mi</span></div>');
   if(f.comment) fields.push('<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Notes</span><span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-mid);line-height:1.5">'+escHtmlFD(f.comment)+'</span></div>');
-  var visLabel=f.visibility==='public'?'Public':f.visibility==='followers'?'Followers Only':'Private';
-  fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Visibility</span><span style="font-family:var(--font-display);font-size:0.9rem;font-weight:600;color:var(--ink-mid)">'+visLabel+'</span></div>');
 
   card.innerHTML=
     '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0"></div>'+
@@ -9941,29 +9820,6 @@ function checkAccountSuspension(profile){
 
 </script>
 
-<!-- PUBLIC ACCOUNT WARNING POPUP -->
-<div id="publicAccountOverlay" onclick="if(event.target===this)cancelPublicAccount()"
-  style="display:none;position:fixed;inset:0;z-index:9100;background:rgba(30,15,40,0.6);
-  backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:24px">
-  <div id="publicAccountModal" style="width:100%;max-width:400px;background:rgba(255,255,255,0.95);
-    backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);overflow:hidden;
-    transform:scale(0.95);opacity:0;transition:transform 0.3s,opacity 0.3s;box-shadow:0 8px 40px rgba(0,0,0,0.18)">
-    <div style="height:4px;background:linear-gradient(90deg,var(--coral),var(--violet))"></div>
-    <div style="padding:24px">
-      <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:12px">Warning: Make Account Public?</div>
-      <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-mid);line-height:1.7;margin-bottom:20px">
-        Your profile, flights, and photos will be visible to anyone who follows you.<br><br>
-        Anyone will be able to follow you instantly without a request.<br><br>
-        You can switch back to private at any time in Settings.
-      </div>
-      <div style="display:flex;gap:10px">
-        <button class="btn btn-ghost" onclick="cancelPublicAccount()" style="flex:1;justify-content:center">Cancel</button>
-        <button class="btn" onclick="confirmPublicAccount()" style="flex:1;justify-content:center;background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;border:none">Yes, Make Public</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- FOLLOW REQUESTS MODAL -->
 <div id="followReqOverlay" onclick="if(event.target===this)closeFollowRequests()" style="display:none;position:fixed;inset:0;z-index:7500;background:rgba(30,15,40,0.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;padding:20px">
   <div id="followReqModal" style="width:100%;max-width:480px;max-height:70vh;background:rgba(255,255,255,0.95);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:var(--r-xl);position:relative;display:flex;flex-direction:column;overflow:hidden;transform:scale(0.95);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);box-shadow:0 24px 64px var(--accent-glow)">
@@ -10013,8 +9869,7 @@ function checkAccountSuspension(profile){
     </div>
     <div class="fd-set-h">Privacy</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Private or public account</div><div class="fd-set-s fd-help-b">Accounts are private by default, so people need your approval to follow you. Turn on <b>Public account</b> in Settings to let anyone follow you.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Per-flight sharing</div><div class="fd-set-s fd-help-b">Use <b>Share to Feed</b> on each flight to choose whether followers see it. Turn on <b>Private by default</b> in Settings to keep new flights to yourself.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who sees your flights</div><div class="fd-set-s fd-help-b">People need your approval to follow you. Once you accept, they see every flight you add, along with its photo and caption. Your notes are only shown to you.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Export your flights</div><div class="fd-set-s fd-help-b">Go to Settings and tap <b>Export flights to Excel</b> under Your data. You get one .xlsx file with a row for every flight and a column for every detail, ready for your own analysis.</div></div>
     </div>
     <div class="fd-set-h">Make it yours</div>
@@ -10086,7 +9941,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Who has access</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><ul class="fd-doc-list">
           <li>You — full access to your own data</li>
-          <li>Your approved followers — can see flights and photos you mark public</li>
+          <li>Your approved followers — can see your flights and photos</li>
           <li>FlightDeck — for app functionality only, never for advertising</li>
           <li>Supabase — our database provider</li>
           <li>No one else</li>
@@ -10094,7 +9949,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Your rights</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>You can delete your account and all associated data at any time from Settings. Photos can be removed individually from each flight.</p></div></div></div>
     <div class="fd-set-h">Photos</div>
-    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Photos you upload are stored on Supabase Storage. Public flight photos are visible to your approved followers. Private flight photos are visible to you only.</p></div></div></div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Photos you upload are stored on Supabase Storage. Flight photos are visible to your approved followers.</p></div></div></div>
     <div class="fd-set-h">Content policy</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p></div></div></div>
     <div class="fd-set-h">Open source attribution</div>
@@ -10120,7 +9975,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Who can see your data</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><ul class="fd-doc-list">
           <li>You — full access to all your own data at all times</li>
-          <li>Your approved followers — can see flights and photos you mark as public</li>
+          <li>Your approved followers — can see your flights and photos</li>
           <li>Supabase — our database and storage provider (data is stored on their servers)</li>
           <li>No advertisers, data brokers, or other third parties</li>
         </ul></div></div></div>
