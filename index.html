@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Security: only load code, images and data from FlightDeck's own services (limits what injected content could do). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sqggnktltpodmytlvray.supabase.co https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://sqggnktltpodmytlvray.supabase.co wss://sqggnktltpodmytlvray.supabase.co https://bold-brook-0abc.jacob-c-edwin.workers.dev https://unpkg.com; worker-src 'self' blob:; manifest-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sqggnktltpodmytlvray.supabase.co https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://api.adsbdb.com https://sqggnktltpodmytlvray.supabase.co wss://sqggnktltpodmytlvray.supabase.co https://bold-brook-0abc.jacob-c-edwin.workers.dev https://unpkg.com; worker-src 'self' blob:; manifest-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#fff9f6">
@@ -1340,6 +1340,9 @@ body.fd .af-fn-row{display:flex;align-items:center;gap:10px}
 body.fd .af-fn-row input{text-transform:uppercase;flex:1}
 body.fd .af-airline{font-size:13px;font-weight:600;color:var(--fd-accent-text);white-space:nowrap}
 body.fd .af-opt{font-weight:400}
+body.fd .af-look{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px;font-size:13px;line-height:1.35;color:var(--fd-dim)}
+body.fd .af-look:empty{display:none}
+body.fd .af-look button{min-height:32px;padding:0 12px;border-radius:16px;border:0.5px solid var(--fd-line);background:var(--fd-fill);color:var(--fd-accent-text);font:600 13px Inter,sans-serif;cursor:pointer}
 body.fd .af-error{min-height:20px;margin:10px 4px 0;font-size:14px;color:#c2272d}
 body.fd.dark-mode .af-error{color:#ff8a8a}
 body.fd .af-primary{width:100%;height:52px;margin-top:18px;border:none!important;border-radius:16px!important;background:var(--fd-grad)!important;color:#fff!important;font-size:17px!important;box-shadow:0 8px 20px color-mix(in srgb,var(--violet) 25%,transparent)}
@@ -2253,20 +2256,21 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
           <div id="af-arr-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:0 0 var(--r-md) var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,0.1);max-height:220px;overflow-y:auto"></div>
         </div>
       </div>
-      <div class="af-route-info" id="afRouteInfo" aria-live="polite">Enter both airports to fill in distance and time</div>
+      <div class="af-route-info" id="afRouteInfo" aria-live="polite">Enter airports, or the date and flight number</div>
     </div>
 
     <div class="af-section-label">When</div>
     <div class="af-when">
       <button type="button" class="af-chip" data-days="0" onclick="afPickDay(0)">Today</button>
       <button type="button" class="af-chip" data-days="1" onclick="afPickDay(1)">Yesterday</button>
-      <label class="af-date-wrap"><span class="fd-sr">Flight date</span><input type="date" id="af-date-lookup" onchange="afSyncDayChips()"></label>
+      <label class="af-date-wrap"><span class="fd-sr">Flight date</span><input type="date" id="af-date-lookup" onchange="afSyncDayChips();fdLookSoon()"></label>
     </div>
 
     <div class="af-group">
       <div class="af-field">
         <label for="af-fn-lookup">Flight number</label>
         <div class="af-fn-row"><input type="text" id="af-fn-lookup" placeholder="BA 268" autocomplete="off" autocapitalize="characters" oninput="afFnUpdate()"><span class="af-airline" id="afAirlineHint"></span></div>
+        <div class="af-look" id="afLookStatus" aria-live="polite"></div>
       </div>
     </div>
 
@@ -2359,7 +2363,8 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
 
       <div class="field">
         <label>Registration</label>
-        <input type="text" id="af-reg" placeholder="e.g. N814NN" style="font-size:16px;text-transform:uppercase">
+        <input type="text" id="af-reg" placeholder="e.g. N814NN" style="font-size:16px;text-transform:uppercase" autocomplete="off" autocapitalize="characters">
+        <div class="af-look" id="af-reg-hint" aria-live="polite"></div>
       </div>
 
       <div class="field full">
@@ -2721,7 +2726,7 @@ body.fd .filter-clear-btn,body.fd.dark-mode .filter-clear-btn{font:600 13px 'Int
         <div class="af-field"><label for="sf-mfr">Manufacturer</label>
           <select id="sf-mfr"><option value="">Select&#x2026;</option><option>Boeing</option><option>Airbus</option><option>Embraer</option><option>Bombardier</option><option>ATR</option><option value="__other">Other&#x2026;</option></select>
         </div>
-        <div class="af-field"><label for="sf-reg">Registration</label><input type="text" id="sf-reg" placeholder="N814NN" autocapitalize="characters" style="text-transform:uppercase"></div>
+        <div class="af-field"><label for="sf-reg">Registration</label><input type="text" id="sf-reg" placeholder="N814NN" autocapitalize="characters" style="text-transform:uppercase"><div class="af-look" id="sf-reg-hint" aria-live="polite"></div></div>
       </div>
       <div class="ef-row" id="sMfrOtherWrap" style="display:none">
         <div class="af-field"><label for="sf-mfr-other">Manufacturer name</label><input type="text" id="sf-mfr-other" placeholder="Cessna"></div>
@@ -3488,7 +3493,7 @@ document.getElementById('f-arr').addEventListener('blur',function(){
 document.getElementById('f-fn-lookup').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('modalLookupBtn').click();});
 // ── ADD FLIGHT SCREEN WIRING ──────────────────────────────────────────
 document.getElementById('afLookupBtn').addEventListener('click',function(){
-  lookupFlightSimple('af-fn-lookup','af-date-lookup','af-','afLookupError','afSuccessBanner',showAddFlightStep2);
+  fdContinueAddFlight();
 });
 document.getElementById('af-fn-lookup').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('afLookupBtn').click();});
 document.getElementById('afBackToLookup').addEventListener('click',showAddFlightStep1);
@@ -3684,7 +3689,7 @@ function showAddFlightStep2(){
   var _kmEl=document.getElementById('af-km'),_rk=dep+'-'+arr;
   if(_kmEl.dataset.route&&_kmEl.dataset.route!==_rk){
     _kmEl.value='';
-    ['af-h-hrs','af-h-min'].forEach(function(id){var e=document.getElementById(id);if(e.dataset.est==='1')e.value='';});
+    ['af-h-hrs','af-h-min'].forEach(function(id){var e=document.getElementById(id);if(e.dataset.est==='1'||e.dataset.est==='api')e.value='';});
   }
   _kmEl.dataset.route=_rk;
   if(dep.length===3&&arr.length===3&&!document.getElementById('af-km').value){
@@ -3746,8 +3751,10 @@ async function lookupFlightSimple(fnInputId,dateInputId,prefix,errorId,successBa
     document.getElementById(prefix+'date').value=formatDateForDisplay(date);
     if(fn||prefix==='af-') document.getElementById(prefix+'fn').value=fn;
     if(airlineName) document.getElementById(prefix+'airline').value=airlineName;
+    if(prefix==='af-') fdLookApplyDetails();
     var _sb=document.getElementById(successBannerId);if(_sb&&fn)_sb.style.display='block';
     onSuccess();
+    if(prefix==='af-') fdLookApplyDetails();
   }catch(err){
     document.getElementById(errorId).textContent='Lookup failed — check connection';
   }finally{
@@ -4048,6 +4055,7 @@ function openSheetEdit(id){
   }
 
   document.getElementById('sf-share-note').value=f.share_note||'';
+  fdTailReset('sf');
 
   _efOrigRoute=(f.dep||'').toUpperCase()+'-'+(f.arr||'').toUpperCase();
   document.getElementById('sf-date-field').classList.remove('af-invalid');
@@ -6059,7 +6067,7 @@ function afRouteUpdate(){
   if(dn==='…')dn='x';if(an==='…')an='x';
   dc.classList.toggle('af-unknown',dep.length>=3&&!dn);ac.classList.toggle('af-unknown',arr.length>=3&&!an);
   info.classList.remove('af-ok');
-  if(dep.length<3||arr.length<3){info.textContent='Enter both airports to fill in distance and time';return;}
+  if(dep.length<3||arr.length<3){info.textContent='Enter airports, or the date and flight number';return;}
   if(dep===arr){info.textContent='From and To are the same airport';return;}
   var mi=calcDistanceFromAirports(dep,arr);
   if(!mi){info.textContent='We\u2019ll fill in the distance on the next step if we can';return;}
@@ -6081,7 +6089,7 @@ function afSwapRoute(){
   var d=document.getElementById('af-dep-search'),a=document.getElementById('af-arr-search');var t=d.value;d.value=a.value;a.value=t;afRouteUpdate();
 }
 function afIsoDaysAgo(n){var d=new Date();d.setDate(d.getDate()-n);var p=function(x){return String(x).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-function afPickDay(n){afClearErr();var el=document.getElementById('af-date-lookup');el.value=afIsoDaysAgo(n);afSyncDayChips();}
+function afPickDay(n){afClearErr();var el=document.getElementById('af-date-lookup');el.value=afIsoDaysAgo(n);afSyncDayChips();fdLookSoon();}
 function afSyncDayChips(){
   var v=(document.getElementById('af-date-lookup')||{}).value;
   document.querySelectorAll('#addFlightStep1 .af-chip').forEach(function(c){var on=v&&v===afIsoDaysAgo(+c.dataset.days);c.classList.toggle('active',!!on);c.setAttribute('aria-pressed',on?'true':'false');});
@@ -6090,6 +6098,7 @@ var _afAirlineCache={};
 function afSetAirlineHint(el,name){el.innerHTML=name?'<span class="fd-al-n">'+fdAirLogo(name,22)+'<span>'+escHtmlFD(name)+'</span></span>':'';}
 function afFnUpdate(){
   afClearErr();
+  fdLookOffer();
   var el=document.getElementById('af-fn-lookup'),hint=document.getElementById('afAirlineHint');if(!el||!hint)return;
   var code=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);
   if(code.length<2){afSetAirlineHint(hint,'');return;}
@@ -6098,11 +6107,263 @@ function afFnUpdate(){
 }
 function afResetRouteFirst(){
   ['af-dep-city','af-arr-city'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='\u00a0';});
-  var info=document.getElementById('afRouteInfo');if(info){info.classList.remove('af-ok');info.textContent='Enter both airports to fill in distance and time';}
+  var info=document.getElementById('afRouteInfo');if(info){info.classList.remove('af-ok');info.textContent='Enter airports, or the date and flight number';}
   var h=document.getElementById('afAirlineHint');if(h)h.textContent='';
   var err=document.getElementById('afLookupError');if(err)err.textContent='';
   afSyncDayChips();
+  fdLookReset();
 }
+
+// ── AUTOFILL FROM FLIGHT NUMBER AND TAIL NUMBER ───────────────────────
+// Flight number: a friend's flight with the same number and date first (free), then AeroDataBox through
+// the flight-lookup edge function (it holds the key and the monthly limit), then adsbdb's usual route.
+// Tail number: adsbdb. Only blank fields, or ones filled in here and not changed since, are written.
+var FD_ADSBDB='https://api.adsbdb.com/v0/';
+var _look=null,_lookTimer=null,_lookSeq=0,_lookCache={},_tailCache={};
+function fdFnNorm(v){return String(v||'').toUpperCase().replace(/[\s-]/g,'').replace(/^([A-Z]{3}|[A-Z][A-Z0-9]|[0-9][A-Z])0+(?=\d)/,'$1');}
+function fdFnValid(fn){return /^([A-Z]{3}|[A-Z][A-Z0-9]|[0-9][A-Z])\d{1,4}[A-Z]?$/.test(fn);}
+function fdSetAuto(id,v){
+  var el=document.getElementById(id);v=v==null?'':String(v);
+  if(!el||!v||(el.value&&el.value!==el.dataset.auto))return false;
+  el.value=v;el.dataset.auto=v;return true;
+}
+function fdClearAuto(id){var el=document.getElementById(id);if(el&&el.value&&el.value===el.dataset.auto)el.value='';if(el)el.dataset.auto='';}
+async function fdAdsb(path){
+  var r=await fetch(FD_ADSBDB+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
+  if(r.status===404||r.status===400)return null;
+  if(!r.ok)throw new Error('adsbdb '+r.status);
+  var j=await r.json();return j&&j.response&&typeof j.response==='object'?j.response:null;
+}
+async function fdUsualRoute(fn){
+  var res=await fdAdsb('callsign/'+encodeURIComponent(fn));
+  // Very short numbers (DL1) only work with the airline's three-letter code (DAL1)
+  if(!res&&/^[A-Z0-9]{2}\d$/.test(fn)){
+    var al=await fdAdsb('airline/'+fn.slice(0,2));
+    if(Array.isArray(al)&&al.length===1&&al[0].icao)res=await fdAdsb('callsign/'+encodeURIComponent(al[0].icao+fn.slice(2)));
+  }
+  var fr=res&&res.flightroute;if(!fr)return [];
+  var stops=[fr.origin,fr.midpoint,fr.destination].map(function(a){return a&&a.iata_code;}).filter(function(c){return /^[A-Z]{3}$/.test(c||'');});
+  var legs=[];
+  for(var i=1;i<stops.length;i++)if(stops[i]!==stops[i-1])legs.push({dep:stops[i-1],arr:stops[i],airline:fr.airline&&fr.airline.name});
+  return legs;
+}
+async function fdFindFlight(fn,date){
+  if(date){
+    var fr=await sb.from('flights').select('dep,arr,airline,fn,reg,ac,acs,mfr,h').in('date',[formatDateForDisplay(date),date]).neq('user_id',currentUser.id).limit(500);
+    var seen={},legs=((fr&&fr.data)||[]).filter(function(f){
+      if(fdFnNorm(f.fn)!==fn||!f.dep||!f.arr||seen[f.dep+f.arr])return false;seen[f.dep+f.arr]=1;return true;
+    }).map(function(f){return {dep:f.dep,arr:f.arr,airline:f.airline==='Unknown'?null:f.airline,reg:f.reg,ac:f.ac,acs:f.acs,mfr:f.mfr,min:f.h?Math.round(f.h*60):null};});
+    if(legs.length)return {src:'friend',legs:legs};
+    try{
+      var r=await sb.functions.invoke('flight-lookup',{body:{fn:fn,date:date}});
+      if(r&&r.data&&r.data.status==='ok')return {src:'exact',legs:r.data.legs};
+    }catch(e){}
+  }
+  var failed=false,usual=[];
+  try{usual=await fdUsualRoute(fn);}catch(e){failed=true;}
+  if(usual.length)return {src:'usual',legs:usual};
+  var mine=fdSortByDate(flightData.filter(function(f){return fdFnNorm(f.fn)===fn&&f.dep&&f.arr;}))[0];
+  if(mine)return {src:'usual',legs:[{dep:mine.dep,arr:mine.arr,airline:mine.airline==='Unknown'?null:mine.airline}]};
+  return {src:failed?'error':'none',legs:[]};
+}
+function fdLookKey(){
+  var fn=fdFnNorm(document.getElementById('af-fn-lookup').value),date=document.getElementById('af-date-lookup').value;
+  if(!fdFnValid(fn))return null;
+  if(date&&!/^(19|20)\d\d-/.test(date))date='';
+  return {fn:fn,date:date,key:fn+'|'+date};
+}
+function fdLookStatus(html){var e=document.getElementById('afLookStatus');if(e)e.innerHTML=html;}
+// While typing: forget the last answer and offer a button. The lookup itself runs on that button, on leaving the field, or on Continue.
+function fdLookOffer(){
+  var k=fdLookKey();
+  if(_look&&k&&_look.key===k.key)return;
+  _lookSeq++;_look=null;clearTimeout(_lookTimer);
+  fdClearAuto('af-dep-search');fdClearAuto('af-arr-search');afRouteUpdate();
+  fdLookStatus(k?'<button type="button" onclick="fdLookRun()">Find '+escHtmlFD(k.fn)+'</button>':'');
+}
+function fdLookSoon(){clearTimeout(_lookTimer);_lookTimer=setTimeout(fdLookRun,500);}
+function fdLookReset(){
+  _lookSeq++;_look=null;clearTimeout(_lookTimer);fdLookStatus('');
+  ['af-dep-search','af-arr-search','af-airline'].forEach(function(id){document.getElementById(id).dataset.auto='';});
+  fdTailReset('af');
+}
+function fdLookRun(){
+  clearTimeout(_lookTimer);
+  var k=fdLookKey();if(!k||currentScreen!=='addFlight')return Promise.resolve();
+  if(_look&&_look.key===k.key)return _look.job;
+  var me=++_lookSeq,look=_look={key:k.key,fn:k.fn,legs:[],src:'',leg:null};
+  fdLookStatus('Looking up '+escHtmlFD(k.fn)+'…');
+  var job=_lookCache[k.key]||fdFindFlight(k.fn,k.date);
+  look.job=job.then(function(res){
+    if(res.src==='exact'||res.src==='friend'||(res.src==='usual'&&!k.date))_lookCache[k.key]=job;
+    if(me!==_lookSeq)return;
+    look.legs=res.legs;look.src=res.src;fdLookShow();
+  }).catch(function(){if(me===_lookSeq){look.src='error';fdLookShow();}});
+  return look.job;
+}
+function fdLookShow(){
+  var L=_look;if(!L)return;
+  if(L.src==='none'){fdLookStatus('Couldn’t find '+escHtmlFD(L.fn)+'. Enter the airports yourself.');return;}
+  if(L.src==='error'){fdLookStatus('Couldn’t look that up right now.');_look=null;return;}
+  // What the person typed wins: only consider legs that agree with it
+  var typed=function(id){var el=document.getElementById(id);return el.value&&el.value!==el.dataset.auto?el.value.trim().toUpperCase():'';};
+  var d=typed('af-dep-search'),a=typed('af-arr-search');
+  var fit=L.legs.filter(function(l){return (!d||l.dep===d)&&(!a||l.arr===a);});
+  if(fit.length===1){fdLookPick(L.legs.indexOf(fit[0]));return;}
+  fdClearAuto('af-dep-search');fdClearAuto('af-arr-search');afRouteUpdate();
+  fdLookStatus('<span>'+(fit.length?'Which part did you fly?':escHtmlFD(L.fn)+(L.src==='usual'?' usually flies:':' flew:'))+'</span>'+L.legs.map(function(l,i){
+    return '<button type="button" onclick="fdLookPick('+i+',true)">'+escHtmlFD(l.dep)+' to '+escHtmlFD(l.arr)+'</button>';}).join(''));
+}
+function fdLookPick(i,force){
+  var L=_look,leg=L&&L.legs[i];if(!leg)return;
+  L.leg=leg;
+  [['af-dep-search',leg.dep],['af-arr-search',leg.arr]].forEach(function(p){
+    if(force)document.getElementById(p[0]).value='';
+    fdSetAuto(p[0],p[1]);
+    var s=document.getElementById(p[0].replace('-search','-suggestions'));if(s)s.style.display='none';
+    document.getElementById(p[0]).closest('.af-ap').classList.remove('af-invalid');
+  });
+  afRouteUpdate();
+  // Show the real flight time instead of the estimate when we have it
+  var mi=leg.min&&calcDistanceFromAirports(leg.dep,leg.arr);
+  if(mi)document.querySelector('#afRouteInfo span:last-child').innerHTML='<b>'+Number(mi).toLocaleString()+' mi</b> · '+Math.floor(leg.min/60)+'h '+String(leg.min%60).padStart(2,'0')+'m';
+  if(L.src==='usual'){fdLookStatus('This is the usual route. Check it’s the one you flew.');return;}
+  var ac=leg.ac||leg.acs||leg.model;
+  fdLookStatus((L.src==='friend'?'Filled in from a friend’s flight':'Found your flight')+(ac?' · '+escHtmlFD(ac):'')+(leg.reg?' · '+escHtmlFD(leg.reg):''));
+}
+async function fdContinueAddFlight(){
+  var blank=function(){return !document.getElementById('af-dep-search').value.trim()||!document.getElementById('af-arr-search').value.trim();};
+  if(fdLookKey()){
+    var wasBlank=blank(),btn=document.getElementById('afLookupBtn');btn.textContent='One moment…';btn.disabled=true;
+    // With the route already typed, the lookup only adds the time and aircraft, so don't wait long for it
+    try{await (wasBlank?fdLookRun():Promise.race([fdLookRun(),new Promise(function(r){setTimeout(r,4000);})]));}
+    finally{btn.textContent='Continue';btn.disabled=false;}
+    // Stay here so the route that was just filled in, or the choice of legs, gets seen
+    if(wasBlank&&(!blank()||(_look&&_look.legs.length)))return;
+  }
+  return lookupFlightSimple('af-fn-lookup','af-date-lookup','af-','afLookupError','afSuccessBanner',showAddFlightStep2);
+}
+// Step 2: runs before and after the step opens, so distance estimates made in between don't win
+function fdLookApplyDetails(){
+  var leg=_look&&_look.leg,k=fdLookKey();
+  var ok=leg&&k&&_look.key===k.key&&leg.dep===document.getElementById('af-dep-search').value.trim().toUpperCase()&&leg.arr===document.getElementById('af-arr-search').value.trim().toUpperCase();
+  var hEl=document.getElementById('af-h-hrs'),mEl=document.getElementById('af-h-min');
+  if(!ok){
+    ['af-reg','af-ac','af-acs','af-mfr'].forEach(fdClearAuto);fdLookStatusHint('af','');
+    if(hEl.dataset.est==='api'){hEl.value='';mEl.value='';hEl.dataset.est='';mEl.dataset.est='';}
+    return;
+  }
+  if(leg.airline)document.getElementById('af-airline').value=leg.airline;
+  if(leg.min&&((!hEl.value&&!mEl.value)||hEl.dataset.est==='1'||hEl.dataset.est==='api')){
+    hEl.value=Math.floor(leg.min/60);mEl.value=leg.min%60;hEl.dataset.est='api';mEl.dataset.est='api';
+  }
+  if(!leg.reg)fdClearAuto('af-reg');
+  var regSet=leg.reg&&fdSetAuto('af-reg',String(leg.reg).toUpperCase());
+  if(leg.reg&&!regSet)return; // they typed a different tail number
+  var a=leg.ac||leg.acs?{ac:leg.ac,acs:leg.acs,mfr:leg.mfr}:fdModelParts(leg.model);
+  if(a){fdFillAircraft('af',a);document.getElementById('af-reg').dataset.filled=fdTailNorm(leg.reg);}
+  if(leg.reg)fdTailRun('af');
+}
+
+// ── Tail number to aircraft ──
+var FD_AC_FAMILY={A20N:'A320',A21N:'A321',A19N:'A319',A318:'A318',A319:'A319',A320:'A320',A321:'A321',BCS1:'A220',BCS3:'A220',CRJ2:'CRJ-200',CRJ7:'CRJ-700',CRJ9:'CRJ-900',CRJX:'CRJ-1000',E135:'E135',E145:'E145',E45X:'E145',E170:'E170',E75L:'E175',E75S:'E175',E190:'E190',E195:'E195',E290:'E190',E295:'E195',DH8A:'Dash-8',DH8B:'Dash-8',DH8C:'Dash-8',DH8D:'Dash-8 Q400',AT43:'ATR 42',AT45:'ATR 42',AT46:'ATR 42',AT72:'ATR 72',AT75:'ATR 72',AT76:'ATR 72',MD80:'MD-80',MD81:'MD-80',MD82:'MD-80',MD83:'MD-80',MD87:'MD-80',MD88:'MD-80',MD90:'MD-90',MD11:'MD-11',B37M:'737',B38M:'737',B39M:'737',B3XM:'737',B78X:'787'};
+var FD_AC_MAX={B37M:'737 MAX 7',B38M:'737 MAX 8',B39M:'737 MAX 9',B3XM:'737 MAX 10'};
+function fdMfrName(m){
+  m=String(m||'').trim();
+  if(/^airbus/i.test(m))return 'Airbus';
+  if(/^boeing/i.test(m))return 'Boeing';
+  if(/^embraer/i.test(m))return 'Embraer';
+  if(/^(bombardier|canadair)/i.test(m))return 'Bombardier';
+  if(/^(atr\b|avions de transport)/i.test(m))return 'ATR';
+  return m;
+}
+// adsbdb writes models like "737NG 824/W" or "A321 253NXSL"; FlightDeck uses 737-824 and A321-253NX
+function fdModelName(type,icao){
+  var t=String(type||'').trim(),m;
+  if(FD_AC_MAX[icao])return FD_AC_MAX[icao];
+  t=t.replace(/\/W$/,'').replace(/^737NG /,'737-');
+  if((m=t.match(/^(7\d7) (\S+)$/)))return m[1]+'-'+m[2];
+  if((m=t.match(/^(A[23]\d\d)[ -](\S+)$/)))return m[1]+'-'+m[2].replace(/SL$/,'');
+  if((m=t.match(/^CRJ (\d+)(?: (\d*ER|\d*LR|\d+))?(?: NG)?$/)))return 'CRJ-'+(m[2]&&/^\d/.test(m[2])?m[2]:m[1]+(m[2]||''));
+  if((m=t.match(/^EMB-(1[79]\d) ?(\S*)$/)))return 'E'+m[1]+m[2];
+  if((m=t.match(/^ERJ-(1[34]\d) ?(\S*)$/)))return 'ERJ-'+m[1]+m[2];
+  if(/^DHC-8 4/.test(t))return 'Dash-8 Q400';
+  if((m=t.match(/^DC-9 (8\d)$/)))return 'MD-'+m[1];
+  if((m=t.match(/^(ATR \d\d) (\d+)$/)))return m[1]+'-'+m[2];
+  return t;
+}
+function fdFamily(model,icao){
+  if(FD_AC_FAMILY[icao])return FD_AC_FAMILY[icao];
+  var m=String(model||'').match(/^(7\d7|A[23]\d\d|E1\d\d|CRJ-\d+|MD-\d+|ATR \d\d|Dash-8)/);
+  return m?m[1]:String(model||'');
+}
+function fdModelParts(s){
+  var m=String(s||'').trim().replace(/\s+(Passenger|Pax)$/i,'').match(/^(Airbus|Boeing|Embraer|Bombardier|ATR)\s+(.+)$/i);
+  if(!m)return null;
+  var mfr=fdMfrName(m[1]),ac=mfr==='ATR'?'ATR '+m[2]:m[2];
+  if(mfr==='Embraer')ac=ac.replace(/^(?:EMB|ERJ|E)?[ -]?(1[79]\d)/,'E$1');
+  if(mfr==='Bombardier')ac=ac.replace(/^CRJ[ -]?(?=\d)/,'CRJ-');
+  return {ac:ac,acs:fdFamily(ac),mfr:mfr};
+}
+function fdTailNorm(v){return String(v||'').toUpperCase().replace(/\s/g,'');}
+// adsbdb needs the dash that most countries use (G-XLEA). Add it when it was left out.
+function fdTailDashed(r){
+  if(r.indexOf('-')>0||/^(N\d|JA\d|HL\d)/.test(r))return null;
+  return /^[BCDFGIMP][A-Z0-9]{4}$/.test(r)?r[0]+'-'+r.slice(1):/^[A-Z0-9]{5,6}$/.test(r)?r.slice(0,2)+'-'+r.slice(2):null;
+}
+function fdTailFind(reg){
+  if(_tailCache[reg])return _tailCache[reg];
+  var p=(async function(){
+    var res=await fdAdsb('aircraft/'+encodeURIComponent(reg)),alt=!res&&fdTailDashed(reg);
+    if(alt)res=await fdAdsb('aircraft/'+encodeURIComponent(alt));
+    var a=res&&res.aircraft;if(!a)return null;
+    var ac=fdModelName(a.type,a.icao_type);
+    return {reg:a.registration||reg,ac:ac,acs:fdFamily(ac,a.icao_type),mfr:fdMfrName(a.manufacturer),owner:a.registered_owner||''};
+  })();
+  _tailCache[reg]=p;p.catch(function(){delete _tailCache[reg];});
+  return p;
+}
+function fdLookStatusHint(prefix,html){var e=document.getElementById(prefix+'-reg-hint');if(e)e.innerHTML=html;}
+function fdTailReset(prefix){
+  fdLookStatusHint(prefix,'');
+  ['reg','ac','acs','mfr'].forEach(function(k){var e=document.getElementById(prefix+'-'+k);if(e){e.dataset.auto='';e.dataset.tail='';e.dataset.filled='';}});
+}
+function fdMfrValue(prefix){var s=document.getElementById(prefix+'-mfr').value;return s==='__other'?document.getElementById(prefix+'-mfr-other').value:s;}
+function fdFillAircraft(prefix,a,force){
+  if(force)['ac','acs'].forEach(function(k){document.getElementById(prefix+'-'+k).value='';});
+  fdSetAuto(prefix+'-ac',a.ac);fdSetAuto(prefix+'-acs',a.acs);
+  var sel=document.getElementById(prefix+'-mfr');
+  if(sel.tagName!=='SELECT'){if(force)sel.value='';fdSetAuto(prefix+'-mfr',a.mfr);return;}
+  if(!a.mfr||(!force&&sel.value&&sel.value!==sel.dataset.auto))return;
+  var known=Array.from(sel.options).some(function(o){return o.value===a.mfr;});
+  sel.value=known?a.mfr:'__other';sel.dataset.auto=sel.value;
+  document.getElementById('sMfrOtherWrap').style.display=known?'none':'flex';
+  if(!known)document.getElementById(prefix+'-mfr-other').value=a.mfr;
+}
+async function fdTailRun(prefix,force){
+  var el=document.getElementById(prefix+'-reg'),reg=fdTailNorm(el.value);
+  if(!/^[A-Z0-9][A-Z0-9-]{3,8}$/.test(reg)){el.dataset.tail='';fdLookStatusHint(prefix,'');return;}
+  if(!force&&el.dataset.tail===reg)return;
+  el.dataset.tail=reg;
+  fdLookStatusHint(prefix,'Looking up '+escHtmlFD(reg)+'…');
+  var a;
+  try{a=await fdTailFind(reg);}
+  catch(e){if(el.dataset.tail===reg){el.dataset.tail='';fdLookStatusHint(prefix,'Couldn’t look that up right now.');}return;}
+  if(el.dataset.tail!==reg||fdTailNorm(el.value)!==reg)return;
+  // Aircraft details filled in for a different tail number don't belong to this one
+  if(!a&&el.dataset.filled&&el.dataset.filled!==reg)['ac','acs','mfr'].forEach(function(k){fdClearAuto(prefix+'-'+k);});
+  if(!a){fdLookStatusHint(prefix,'Not found. Enter the aircraft yourself.');return;}
+  if(a.reg!==reg&&a.reg.replace('-','')===reg)el.value=el.dataset.tail=reg=a.reg; // dash was left out
+  fdFillAircraft(prefix,a,force);el.dataset.filled=reg;
+  var same=document.getElementById(prefix+'-ac').value===a.ac&&document.getElementById(prefix+'-acs').value===a.acs&&fdMfrValue(prefix)===a.mfr;
+  fdLookStatusHint(prefix,'<span>'+escHtmlFD(a.mfr+' '+a.ac)+(a.owner?' · '+escHtmlFD(a.owner):'')+'</span>'+(same?'':'<button type="button" onclick="fdTailRun(\''+prefix+'\',true)">Use this</button>'));
+}
+document.getElementById('af-fn-lookup').addEventListener('change',fdLookSoon);
+['af','sf'].forEach(function(p){
+  var el=document.getElementById(p+'-reg');
+  el.addEventListener('change',function(){fdTailRun(p);});
+  el.addEventListener('input',function(){if(el.dataset.tail&&el.dataset.tail!==fdTailNorm(el.value)){el.dataset.tail='';fdLookStatusHint(p,'');}});
+});
 
 // ── 3D GLOBE ──────────────────────────────────────────────────────────
 // Lazy-loads d3-geo + world land shapes the first time it opens.
@@ -9905,8 +10166,8 @@ function checkAccountSuspension(profile){
     <p class="fd-help-intro">Everything you can do in FlightDeck, your personal flight log.</p>
     <div class="fd-set-h">Logging flights</div>
     <div class="fd-set-group">
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Enter where you flew from and to and the date. FlightDeck fills in the distance and flight time, and the airline if you add a flight number. Tap <b>Continue</b> to check the details and add anything else. If something required is missing, it turns red.</div></div>
-      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Add the aircraft type, tail number (registration), seat notes and a photo. You can find aircraft details by searching your flight on FlightRadar24.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Add a flight</div><div class="fd-set-s fd-help-b">Tap <b>+ Add</b> on the Feed or My Log. Pick the date and type your flight number, and FlightDeck looks up the route, flight time and aircraft for you. If it can’t find the flight, or only knows the usual route, check From and To or type them in yourself. Tap <b>Continue</b> to check the details and add anything else. If something required is missing, it turns red.</div></div>
+      <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Extra details</div><div class="fd-set-s fd-help-b">Type a tail number (registration) and FlightDeck fills in the manufacturer, type and model. You can change anything it fills in. Add seat notes and a photo too.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Who flew with you?</div><div class="fd-set-s fd-help-b">On Add or Edit Flight, pick followers who were on the flight with you. They get a notification and can tap <b>Review</b> to add the same flight to their own log. If they already logged it (same date and route), you’re added to their flight instead of a second copy, and only its blank details are filled in from yours. If you change the flight later, for example its flight time after you land, they get a notification saying what changed. Tapping it fills in their blank details and asks before replacing anything they entered themselves.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Photos</div><div class="fd-set-s fd-help-b">Tap <b>Add a photo</b>, then drag and pinch to frame it and tap <b>Use photo</b>. The photo uploads when you save the flight.</div></div>
       <div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-l fd-help-t">Edit or delete</div><div class="fd-set-s fd-help-b">Tap any flight in My Log, or a flight card on your profile, then tap <b>Edit flight</b>. Editing opens its own page where you can change any detail, the photo and who flew with you, or delete the flight.</div></div>
@@ -10002,6 +10263,7 @@ function checkAccountSuspension(profile){
           <li>Your approved followers — can see your flights and photos</li>
           <li>FlightDeck — for app functionality only, never for advertising</li>
           <li>Supabase — our database provider</li>
+          <li>AeroDataBox and adsbdb — only the flight number, date or tail number you look up, never your name or account</li>
           <li>No one else</li>
         </ul></div></div></div>
     <div class="fd-set-h">Your rights</div>
@@ -10011,7 +10273,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Content policy</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p></div></div></div>
     <div class="fd-set-h">Open source attribution</div>
-    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Airline names and logos are trademarks of their owners and are shown only to identify the airline you flew. FlightDeck is not affiliated with or endorsed by any airline.</p><p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p></div></div></div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Airline names and logos are trademarks of their owners and are shown only to identify the airline you flew. FlightDeck is not affiliated with or endorsed by any airline.</p><p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights<br>Flight lookups by AeroDataBox<br>Usual routes and tail numbers by adsbdb</p></div></div></div>
   </div>
 </div>
 
