@@ -1871,6 +1871,17 @@ body.fd .fd-ex-rt-f input::placeholder{text-transform:none}
 .fd-ycols.fd-ex-ycols{height:104px}
 .fd-ex-tip.leaflet-tooltip{background:var(--fd-card);color:var(--fd-ink);border:0.5px solid var(--fd-line);border-radius:6px;padding:1px 5px;font:600 11px 'Inter',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,0.12)}
 .fd-ex-tip.leaflet-tooltip-top:before{display:none}
+/* airline logos: always on a white tile, because the marks are drawn for light backgrounds */
+.fd-al{--al:20px;display:inline-grid;place-items:center;flex:none;width:var(--al);height:var(--al);box-sizing:border-box;padding:calc(var(--al)*.09);border-radius:calc(var(--al)*.26);background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.16);vertical-align:middle;overflow:hidden}
+.fd-al img{display:block;width:100%;height:100%;object-fit:contain}
+.fd-al i{display:none}
+.fd-al-t{--al:36px}
+.fd-al-none{padding:0;background:var(--fd-fill-2);box-shadow:none;color:var(--fd-dim)}
+.fd-al-none i{display:grid;place-items:center;font:600 12px 'Inter',sans-serif;letter-spacing:.02em}
+.fd-al-n{display:flex;align-items:center;gap:7px;min-width:0}
+.fd-al-n>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fd-fl.fd-fl-al{display:flex;align-items:center;gap:12px}
+.fd-fl-b{flex:1;min-width:0;display:block}
 /* ══ END FROSTED UI ══ */
 /* ══ v2.1: richer trends widgets ══ */
 .fd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -5409,7 +5420,7 @@ async function loadFeed(){
                '<span>'+p+'</span>';
       }).join('');
       aircraftRow='<div class="feed-aircraft-row">'+
-        (f.airline?'<div class="feed-airline-name">'+escHtmlFD(f.airline)+'</div>':'')+
+        (f.airline?'<div class="feed-airline-name">'+'<span class="fd-al-n">'+fdAirLogo(f.airline,22)+'<span>'+escHtmlFD(f.airline)+'</span></span>'+'</div>':'')+
         (detailHtml?'<div class="feed-flight-details">'+detailHtml+'</div>':'')+
       '</div>';
     }
@@ -5454,7 +5465,7 @@ async function loadFeed(){
       if(durStr) detailParts2.push(durStr);
       if(distStr) detailParts2.push(distStr);
       compactAircraftRow='<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-light);margin-top:6px">'+
-        (f.airline?'<div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--coral);margin-bottom:2px">'+escHtmlFD(f.airline)+'</div>':'')+
+        (f.airline?'<div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--coral);margin-bottom:4px">'+'<span class="fd-al-n">'+fdAirLogo(f.airline,22)+'<span>'+escHtmlFD(f.airline)+'</span></span>'+'</div>':'')+
         detailParts2.join(' · ')+
       '</div>';
       cardInner=
@@ -5822,7 +5833,7 @@ async function loadProfile(userId){
     aviationFields='<div class="profile-chips">'+
       (profile.home_airport?'<span class="profile-chip">Home '+escHtmlFD(profile.home_airport)+'</span>':'')+
       (profile.fav_plane?'<span class="profile-chip">Loves the '+escHtmlFD(profile.fav_plane)+'</span>':'')+
-      (profile.fav_airline?'<span class="profile-chip">'+escHtmlFD(profile.fav_airline)+'</span>':'')+
+      (profile.fav_airline?'<span class="profile-chip">'+fdAirLogo(profile.fav_airline,16)+(fdAirSlug(profile.fav_airline)?' ':'')+escHtmlFD(profile.fav_airline)+'</span>':'')+
     '</div>';
   }
 
@@ -5970,7 +5981,7 @@ function fdBars(map,fmt){
 function fdRows(title,rows){
   if(!rows.length)return '';
   return '<div class="fd-card-label fd-rows-title">'+escHtmlFD(title)+'</div><div class="fd-card fd-list">'+rows.map(function(r){
-    var inner='<span class="fd-row-l">'+escHtmlFD(r[0])+'</span><span class="fd-row-r">'+escHtmlFD(r[1])+'</span>';
+    var inner=(r[3]||'')+'<span class="fd-row-l">'+escHtmlFD(r[0])+'</span><span class="fd-row-r">'+escHtmlFD(r[1])+'</span>';
     return r[2]!=null?'<button type="button" class="fd-row" onclick="closeFdSheet();setTimeout(function(){openFlightDetail(\''+r[2]+'\')},250)">'+inner+'<svg width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>':'<div class="fd-row">'+inner+'</div>';
   }).join('')+'</div>';
 }
@@ -5990,7 +6001,7 @@ function openStatDetail(kind){
     title='Flights';big=data.length.toLocaleString();sub=ty+' this year';
     body=fdBars(byYear(function(){return 1;}),function(v){return v;})+
       fdRows('Most flown routes',fdTop(data,route).map(function(e){return [e[0],e[1]+'×'];}))+
-      fdRows('Top airlines',fdTop(data,function(f){return f.airline&&f.airline!=='Unknown'?f.airline:null;}).map(function(e){return [e[0],e[1]+' flights'];}));
+      fdRows('Top airlines',fdTop(data,function(f){return f.airline&&f.airline!=='Unknown'?f.airline:null;}).map(function(e){return [e[0],e[1]+' flights',null,fdAirTile(e[0])];}));
   } else if(kind==='distance'){
     title='Miles flown';big=fdMi(totalKm).toLocaleString();sub=(totalKm/40075).toFixed(1)+'× around the Earth · '+fdMi(totalKm/data.length).toLocaleString()+' mi per flight';
     body=fdBars(byYear(function(f){return fdMi(f.km);}),function(v){return v>=1000?(v/1000).toFixed(1)+'k':v;})+
@@ -6076,13 +6087,14 @@ function afSyncDayChips(){
   document.querySelectorAll('#addFlightStep1 .af-chip').forEach(function(c){var on=v&&v===afIsoDaysAgo(+c.dataset.days);c.classList.toggle('active',!!on);c.setAttribute('aria-pressed',on?'true':'false');});
 }
 var _afAirlineCache={};
+function afSetAirlineHint(el,name){el.innerHTML=name?'<span class="fd-al-n">'+fdAirLogo(name,22)+'<span>'+escHtmlFD(name)+'</span></span>':'';}
 function afFnUpdate(){
   afClearErr();
   var el=document.getElementById('af-fn-lookup'),hint=document.getElementById('afAirlineHint');if(!el||!hint)return;
   var code=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);
-  if(code.length<2){hint.textContent='';return;}
-  if(_afAirlineCache[code]!==undefined){hint.textContent=_afAirlineCache[code];return;}
-  sb.from('airlines_db').select('name').eq('iata',code).maybeSingle().then(function(r){_afAirlineCache[code]=r&&r.data?r.data.name:'';var now=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);if(now===code)hint.textContent=_afAirlineCache[code];}).catch(function(){});
+  if(code.length<2){afSetAirlineHint(hint,'');return;}
+  if(_afAirlineCache[code]!==undefined){afSetAirlineHint(hint,_afAirlineCache[code]);return;}
+  sb.from('airlines_db').select('name').eq('iata',code).maybeSingle().then(function(r){_afAirlineCache[code]=r&&r.data?r.data.name:'';var now=(el.value||'').toUpperCase().replace(/\s/g,'').slice(0,2);if(now===code)afSetAirlineHint(hint,_afAirlineCache[code]);}).catch(function(){});
 }
 function afResetRouteFirst(){
   ['af-dep-city','af-arr-city'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='\u00a0';});
@@ -6460,7 +6472,7 @@ function fdRenderDash(data){
   var alMax=alS.length?alS[0][1].length:1;
   var airlines=alS.length?'<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>Top airlines</h3><span>'+als.size+' total</span></div>'+alS.map(function(e,i){
     var key='da'+i;_fdListSets[key]={t:e[0],f:e[1]};
-    return '<button type="button" class="fd-hbar" onclick="fdOpenSet(\''+key+'\')"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+e[1].length+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/alMax*100).toFixed(1)+'%"></span></span></button>';
+    return '<button type="button" class="fd-hbar fd-hbar-b" onclick="fdOpenSet(\''+key+'\')">'+fdAirTile(e[0])+'<span class="fd-hbar-body"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+e[1].length+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/alMax*100).toFixed(1)+'%"></span></span></span></button>';
   }).join('')+'</div>':'';
   var longest=data.reduce(function(a,f){return (f.km||0)>(a.km||0)?f:a;},data[0]);
   var shortest=data.filter(function(f){return f.km>0;}).reduce(function(a,f){return f.km<a.km?f:a;},longest);
@@ -6528,7 +6540,7 @@ function fdRenderFlightList(data){
     if(byYear&&y!==lastY){if(lastY!==null)html+='</div>';html+='<div class="fd-flist-y">'+y+'</div><div class="fd-card fd-flist-g">';lastY=y;}
     else if(!byYear&&lastY===null){html+='<div class="fd-card fd-flist-g">';lastY='x';}
     var sub=[fdDateStr(f),[f.airline&&f.airline!=='Unknown'?f.airline:'',f.fn||''].filter(Boolean).join(' '),f.ac||''].filter(Boolean).join(' · ');
-    html+='<button type="button" class="fd-fl" onclick="openFlightDetail(\''+f.id+'\')"><span class="fd-fl-top"><span class="fd-fl-r">'+escHtmlFD(f.dep)+'<svg class="fd-fl-a" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M1 5h13M10 1l4 4-4 4"/></svg>'+escHtmlFD(f.arr)+'</span><span class="fd-fl-d">'+(f.km?fdMi(f.km).toLocaleString()+' mi':'')+'</span></span><span class="fd-fl-s">'+escHtmlFD(sub)+'</span>'+fdChev()+'</button>';
+    html+='<button type="button" class="fd-fl fd-fl-al" onclick="openFlightDetail(\''+f.id+'\')">'+fdAirTile(f.airline)+'<span class="fd-fl-b"><span class="fd-fl-top"><span class="fd-fl-r">'+escHtmlFD(f.dep)+'<svg class="fd-fl-a" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M1 5h13M10 1l4 4-4 4"/></svg>'+escHtmlFD(f.arr)+'</span><span class="fd-fl-d">'+(f.km?fdMi(f.km).toLocaleString()+' mi':'')+'</span></span><span class="fd-fl-s">'+escHtmlFD(sub)+'</span></span>'+fdChev()+'</button>';
   });
   html+='</div>';
   wrap.innerHTML=html;
@@ -6539,12 +6551,58 @@ var _fdTrendYear='all';
 function fdTrendYear(y){_fdTrendYear=y;renderTrends(flightData);}
 function fdAgg(d){var mi=0,h=0,ap=new Set();d.forEach(function(f){mi+=fdMi(f.km);h+=(f.h||0);if(f.dep)ap.add(f.dep);if(f.arr)ap.add(f.arr);});return {n:d.length,mi:mi,h:h,ap:ap.size};}
 function fdDelta(cur,prev,unit){if(prev==null)return '';var d=cur-prev;if(!d)return '<span class="fd-delta">no change</span>';return '<span class="fd-delta '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d)).toLocaleString()+(unit||'')+'</span>';}
-function fdBadge(name,i){var pal=['var(--coral)','var(--violet)','#10b981','#f59e0b','#3b82f6','#ec4899'];var ini=String(name||'?').split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();return '<span class="fd-badge" style="background:'+pal[i%pal.length]+'">'+escHtmlFD(ini)+'</span>';}
+// ── AIRLINE LOGOS ─────────────────────────────────────────────────────
+// Files in airline-logos/<slug>.svg (from the soaring-symbols collection; marks belong to the airlines).
+// A slug is the airline's name in lower case with dashes. Other spellings go in FD_AL_ALIAS ('' = never show a logo).
+var FD_AL_SLUGS='aegean-airlines aer-lingus aerolineas-argentinas aeromexico afriqiyah-airways air-albania air-algerie air-arabia air-arabia-abu-dhabi air-arabia-egypt air-arabia-maroc air-astana air-berlin air-botswana air-burkina air-busan air-canada air-china air-dolomiti air-europa air-france air-greenland air-hong-kong air-india air-india-cargo air-macau air-madagascar air-malta air-mauritius air-mozambique air-new-zealand air-niugini air-seoul air-serbia air-tahiti-nui air-tanzania air-transat airasia airasia-cambodia airbaltic ajet akasa-air alaska-airlines alitalia all-nippon-airways allegiant-air american-airlines ariana-afghan-airlines asiana-airlines atlantic-airways atlas-air aurigny-air-services austrian-airlines avelo-airlines avianca avianca-costa-rica avianca-ecuador avianca-el-salvador azerbaijan-airlines azul-brazilian-airlines bahamasair bamboo-airways bangkok-airways belavia bermudair biman-bangladesh-airlines binter-canarias boliviana-de-aviacion breeze-airways british-airways brussels-airlines bulgaria-air cabo-verde-airlines cargolux cargolux-italia cathay-cargo cathay-pacific cebu-pacific ceiba-intercontinental china-airlines china-eastern-airlines china-express-airlines china-southern-airlines condor copa-airlines cubana-de-aviacion cyprus-airways delta-air-lines eastar-jet easyjet egyptair el-al emirates ethiopian-airlines etihad-airways etihad-cargo eurowings eva-air ewa-air fiji-airways finnair firefly flybe flydubai flynas frontier-airlines garuda-indonesia georgian-airways gol-linhas-aereas gulf-air hainan-airlines hawaiian-airlines hk-express iberia icelandair indigo indonesia-airasia ita-airways japan-airlines jazeera-airways jeju-air jet2com jetblue-airways jetstar jetstar-japan jetstar-pacific jin-air juneyao-air k-mile-air kenya-airways kenya-airways-cargo klm km-malta-airlines korean-air kuwait-airways latam-airlines-argentina latam-airlines-brasil latam-airlines-chile latam-airlines-colombia latam-airlines-ecuador latam-airlines-paraguay latam-airlines-peru latam-cargo-brasil latam-cargo-chile latam-cargo-colombia level lion-air lot-polish-airlines lufthansa lufthansa-cargo luxair malaysia-airlines middle-east-airlines myanmar-national-airlines nordwind-airlines norwegian-air-shuttle norwegian-air-sweden olympic-air oman-air pacific-airlines pakistan-international-airlines paranair parata-air peach-aviation pegasus-airlines philippine-airlines philippines-airasia qantas qatar-airways qatar-airways-cargo riyadh-air royal-air-maroc royal-brunei-airlines rwandair ryanair s7-airlines sas-connect saudia scandinavian-airlines scoot shandong-airlines shenzhen-airlines sichuan-airlines silver-airways singapore-airlines solomon-airlines somon-air southwest-airlines southwest-cargo spicejet spirit-airlines srilankan-airlines starlux-airlines sun-phuquoc-airways surinam-airways swiss-international-air-lines syrian-airlines taag-angola-airlines tap-air-portugal tarom thai-airasia thai-airways-international thai-lion-air transavia trinity-airways tui-airways tui-fly-belgium tui-fly-deutschland tui-fly-netherlands tui-fly-nordic tunisair turkish-airlines turkish-cargo turkmenistan-airlines united-airlines ups-airlines uzbekistan-airways vanilla-air vietjet-air vietnam-airlines vietravel-airlines virgin-atlantic virgin-atlantic-cargo virgin-australia viva volaris volaris-costa-rica volaris-el-salvador volotea vueling westjet winair wizz-air wizz-air-abu-dhabi wizz-air-uk xiamenair'.split(' ');
+var FD_AL_ALIAS={
+  'american':'american-airlines','indigo airlines':'indigo','condor flugdienst':'condor','klm royal dutch airlines':'klm','azul':'azul-brazilian-airlines','air india limited':'air-india',
+  'avianca aerovias nacionales de colombia':'avianca','belavia belarusian airlines':'belavia','air baltic':'airbaltic','thomsonfly':'tui-airways','air pacific':'fiji-airways',
+  'fly dubai':'flydubai','gol':'gol-linhas-aereas','gulf air bahrain':'gulf-air','transavia holland':'transavia','tam brazilian airlines':'latam-airlines-brasil','lan airlines':'latam-airlines-chile',
+  'latam':'latam-airlines-chile','latam airlines':'latam-airlines-chile','lan argentina':'latam-airlines-argentina','lan peru':'latam-airlines-peru','aires':'latam-airlines-colombia','tam mercosur':'latam-airlines-paraguay',
+  'lacsa':'avianca-costa-rica','aerolineas galapagos aerogal':'avianca-ecuador','lion mentari airlines':'lion-air','el al israel airlines':'el-al','xiamen airlines':'xiamenair',
+  'arkefly':'tui-fly-netherlands','tuifly':'tui-fly-deutschland','tui fly':'tui-fly-deutschland','tuifly nordic':'tui-fly-nordic','silver airways 3m':'silver-airways','syrian arab airlines':'syrian-airlines','syrian air':'syrian-airlines',
+  'scandinavian airlines system':'scandinavian-airlines','sas':'scandinavian-airlines','sas scandinavian airlines':'scandinavian-airlines','saudi arabian airlines':'saudia','tap portugal':'tap-air-portugal','tap':'tap-air-portugal',
+  'tway airlines':'trinity-airways','t way air':'trinity-airways','tway air':'trinity-airways','myanma airways':'myanmar-national-airlines','hong kong express airways':'hk-express','tacv':'cabo-verde-airlines','rwandair express':'rwandair',
+  'windward islands airways':'winair','nas air':'flynas','swiss':'swiss-international-air-lines','swiss air':'swiss-international-air-lines','thai':'thai-airways-international','thai airways':'thai-airways-international',
+  'ana':'all-nippon-airways','ana all nippon airways':'all-nippon-airways','jal':'japan-airlines','jal japan airlines':'japan-airlines','ba':'british-airways','pia':'pakistan-international-airlines','mea':'middle-east-airlines',
+  'korean air lines':'korean-air','norwegian':'norwegian-air-shuttle','norwegian air':'norwegian-air-shuttle','lot':'lot-polish-airlines','turkish':'turkish-airlines','ita':'ita-airways','aurigny':'aurigny-air-services','biman':'biman-bangladesh-airlines',
+  'cubana':'cubana-de-aviacion','boa':'boliviana-de-aviacion','china express':'china-express-airlines','anadolujet':'ajet','taca international airlines':'avianca-el-salvador','jet2':'jet2com','jet2 com':'jet2com','vietjet':'vietjet-air',
+  'volaris airlines':'volaris','viva aerobus':'viva','vivaaerobus':'viva','united airways':'','atlantic airlines':''
+};
+var _fdAlIdx=null,_fdAlSeen=Object.create(null);
+function fdAlKey(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function fdAlStrip(k){return k.replace(/( (airlines?|airways|air lines|air))+$/,'');}
+function fdAirSlug(name){
+  if(!name||name==='Unknown')return '';
+  if(_fdAlSeen[name]!==undefined)return _fdAlSeen[name];
+  if(!_fdAlIdx){
+    _fdAlIdx=Object.create(null);
+    FD_AL_SLUGS.forEach(function(g){_fdAlIdx[fdAlStrip(g.replace(/-/g,' '))]=g;});
+    FD_AL_SLUGS.forEach(function(g){_fdAlIdx[g.replace(/-/g,' ')]=g;});
+    Object.keys(FD_AL_ALIAS).forEach(function(k){_fdAlIdx[k]=FD_AL_ALIAS[k];});
+  }
+  var k=fdAlKey(name),g=_fdAlIdx[k];
+  if(g===undefined)g=_fdAlIdx[fdAlStrip(k)];
+  return _fdAlSeen[name]=g||'';
+}
+// Small logo to sit beside an airline's name; nothing at all when we have no logo
+function fdAirLogo(name,size){
+  var g=fdAirSlug(name);
+  return g?'<span class="fd-al" style="--al:'+(size||20)+'px" aria-hidden="true"><img src="airline-logos/'+g+'.svg" alt="" decoding="async" onerror="this.parentNode.remove()"></span>':'';
+}
+// Tile for lists where every row needs one: logo, else the airline's initials, else a plane
+function fdAirTile(name){
+  var known=name&&name!=='Unknown',g=fdAirSlug(name);
+  var ini=known?String(name).split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase():'';
+  var alt=ini?escHtmlFD(ini):'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+  return '<span class="fd-al fd-al-t'+(g?'':' fd-al-none')+'" aria-hidden="true">'+(g?'<img src="airline-logos/'+g+'.svg" alt="" decoding="async" onerror="this.parentNode.classList.add(\'fd-al-none\');this.remove()">':'')+'<i>'+alt+'</i></span>';
+}
 function fdBarList(title,meta,entries,total,keyPrefix,withBadge,fmtN){
   if(!entries.length)return '';var mx=entries[0][1].length;
   return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>'+title+'</h3><span>'+meta+'</span></div>'+entries.map(function(e,i){
     var key=keyPrefix+i;_fdListSets[key]={t:e[0],f:e[1]};
-    return '<button type="button" class="fd-hbar'+(withBadge?' fd-hbar-b':'')+'" onclick="fdOpenSet(\''+key+'\')">'+(withBadge?fdBadge(e[0],i):'')+'<span class="fd-hbar-body"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+(fmtN?fmtN(e[1].length):e[1].length)+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/mx*100).toFixed(1)+'%"></span></span></span></button>';
+    return '<button type="button" class="fd-hbar'+(withBadge?' fd-hbar-b':'')+'" onclick="fdOpenSet(\''+key+'\')">'+(withBadge?fdAirTile(e[0]):'')+'<span class="fd-hbar-body"><span class="fd-hbar-top"><span>'+escHtmlFD(e[0])+'</span><span class="fd-hbar-n">'+(fmtN?fmtN(e[1].length):e[1].length)+'</span></span><span class="fd-hbar-t"><span style="width:'+(e[1].length/mx*100).toFixed(1)+'%"></span></span></span></button>';
   }).join('')+'</div>';
 }
 function fdGroup(data,keyFn){var g={};data.forEach(function(f){var k=keyFn(f);if(k)(g[k]=g[k]||[]).push(f);});return Object.entries(g).sort(function(a,b){return b[1].length-a[1].length;});}
@@ -6832,8 +6890,8 @@ function _buildStoryCardHTML(flight,likeCount,commentCount,userLiked){
     '</div>'+
     '<div class="story-panel" style="background:'+panelBg+';padding:8px 20px 4px;flex-shrink:0">'+
     (flight.airline&&flight.airline!=='Unknown'?
-    '<div style="font-family:var(--font-display);font-size:0.88rem;font-weight:700;color:var(--coral);margin-bottom:4px">'+
-    flight.airline+'</div>':'')+
+    '<div style="font-family:var(--font-display);font-size:0.88rem;font-weight:700;color:var(--coral);margin-bottom:4px"><span class="fd-al-n">'+fdAirLogo(flight.airline,22)+'<span>'+
+    flight.airline+'</span></span></div>':'')+
     (detailLine?
     '<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-light);margin-bottom:4px">'+
     detailLine+'</div>':'')+
@@ -8431,7 +8489,7 @@ function fdExOpenPicker(dim){
     var i=_fdExOpts.push([dim,e[0]])-1,on=_fdEx[dim]===e[0],sub=fdExSub(dim,e[0]);
     var ends='';if(dim==='route'){var pr=e[0].split('-');ends=' data-a="'+escHtmlFD((pr[0]+' '+fdExSub('ap',pr[0])).toLowerCase())+'" data-b="'+escHtmlFD((pr[1]+' '+fdExSub('ap',pr[1])).toLowerCase())+'"';}
     return '<button type="button" class="fd-row fd-ex-opt'+(on?' on':'')+'" data-q="'+escHtmlFD((e[0]+' '+sub).toLowerCase())+'"'+ends+' onclick="fdExPickIdx('+i+')">'+
-      '<span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(fdExLabel(dim,e[0]))+'</span>'+(sub?'<span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span>':'')+'</span>'+
+      (dim==='airline'?fdAirTile(e[0]):'')+'<span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(fdExLabel(dim,e[0]))+'</span>'+(sub?'<span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span>':'')+'</span>'+
       '<span class="fd-row-r">'+e[1]+'</span>'+(on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'')+'</button>';
   }).join('');
   var search=opts.length>8?'<label class="fd-search-field fd-ex-find"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4-4"/></svg><input type="search" placeholder="Find '+title.toLowerCase()+'" aria-label="Find '+title.toLowerCase()+'" autocomplete="off" oninput="fdExFind(this.value)"></label>':'';
@@ -8475,7 +8533,7 @@ function fdExBreak(dim,title,data,n){
   var mx=e[0][1];
   return '<div class="fd-card fd-ins"><div class="fd-ins-h"><h3>'+title+'</h3><span>'+e.length+'</span></div>'+e.slice(0,n).map(function(x){
     var i=_fdExOpts.push([dim,x[0]])-1,sub=dim==='ap'?fdExSub('ap',x[0]):'';
-    return '<button type="button" class="fd-hbar" onclick="fdExPickIdx('+i+')"><span class="fd-hbar-top"><span>'+(sub?'<b>'+escHtmlFD(x[0])+'</b> <span class="fd-hbar-dim">'+escHtmlFD(sub)+'</span>':escHtmlFD(fdExLabel(dim,x[0])))+'</span><span class="fd-hbar-n">'+x[1]+'</span></span><span class="fd-hbar-t"><span style="width:'+(x[1]/mx*100).toFixed(1)+'%"></span></span></button>';
+    return '<button type="button" class="fd-hbar'+(dim==='airline'?' fd-hbar-b':'')+'" onclick="fdExPickIdx('+i+')">'+(dim==='airline'?fdAirTile(x[0]):'')+'<span class="fd-hbar-body"><span class="fd-hbar-top"><span>'+(sub?'<b>'+escHtmlFD(x[0])+'</b> <span class="fd-hbar-dim">'+escHtmlFD(sub)+'</span>':escHtmlFD(fdExLabel(dim,x[0])))+'</span><span class="fd-hbar-n">'+x[1]+'</span></span><span class="fd-hbar-t"><span style="width:'+(x[1]/mx*100).toFixed(1)+'%"></span></span></span></button>';
   }).join('')+'</div>';
 }
 function fdExSummary(data){
@@ -8513,7 +8571,7 @@ function fdExFlights(data){
   _fdListSets.exall={t:'Flights',f:fl};
   return '<div class="fd-card fd-list fd-ex-fl"><div class="fd-ins-h fd-ex-fl-h"><h3>Flights</h3><span>'+fl.length+'</span></div>'+show.map(function(f){
     var sub=[fdDateStr(f),[f.airline&&f.airline!=='Unknown'?f.airline:'',f.fn||''].filter(Boolean).join(' '),fdAcType(f)||''].filter(Boolean).join(' · ');
-    return '<button type="button" class="fd-row" onclick="openFlightDetail(\''+fdEscJs(String(f.id))+'\')"><span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(f.dep)+' → '+escHtmlFD(f.arr)+'</span><span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span></span>'+fdChev()+'</button>';
+    return '<button type="button" class="fd-row" onclick="openFlightDetail(\''+fdEscJs(String(f.id))+'\')">'+fdAirTile(f.airline)+'<span class="fd-row-l"><span class="fd-ex-opt-t">'+escHtmlFD(f.dep)+' → '+escHtmlFD(f.arr)+'</span><span class="fd-ex-opt-s">'+escHtmlFD(sub)+'</span></span>'+fdChev()+'</button>';
   }).join('')+(fl.length>show.length?'<button type="button" class="fd-row fd-ex-more" onclick="fdOpenSet(\'exall\')"><span class="fd-row-l">See all '+fl.length+' flights</span>'+fdChev()+'</button>':'')+'</div>';
 }
 function fdExDrawMap(data){
@@ -8750,7 +8808,7 @@ async function airlineTypeahead(input, listId) {
       var data = res.data;
       if (!data || !data.length) { list.style.display = 'none'; return; }
       list.innerHTML = data.map(function(a) {
-        return '<div onclick="selectAirline(\'' + a.name.replace(/'/g,"\\'") + '\',\'' + listId + '\')" style="padding:10px 14px;cursor:pointer;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink);border-bottom:1px solid var(--accent-tint);transition:background 0.1s" onmouseover="this.style.background=\'var(--accent-tint)\'" onmouseout="this.style.background=\'\'">' + a.name + ' <span style="color:var(--coral);font-size:0.7rem">' + (a.iata||'') + '</span></div>';
+        return '<div onclick="selectAirline(\'' + a.name.replace(/'/g,"\\'") + '\',\'' + listId + '\')" style="padding:10px 14px;cursor:pointer;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink);border-bottom:1px solid var(--accent-tint);transition:background 0.1s" onmouseover="this.style.background=\'var(--accent-tint)\'" onmouseout="this.style.background=\'\'">' + (fdAirLogo(a.name,24) || '<span class="fd-al" style="--al:24px;visibility:hidden"></span>') + ' &nbsp;' + a.name + ' <span style="color:var(--coral);font-size:0.7rem">' + (a.iata||'') + '</span></div>';
       }).join('');
       list.style.display = 'block';
     } catch(e) { list.style.display = 'none'; }
@@ -9242,7 +9300,7 @@ function openFlightDetail(id){
   var fields=[];
   if(f.date) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Date</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+f.date+'</span></div>');
   if(f.fn) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Flight</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.fn)+'</span></div>');
-  if(f.airline) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Airline</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.airline)+'</span></div>');
+  if(f.airline) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Airline</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+'<span class="fd-al-n">'+fdAirLogo(f.airline,22)+'<span>'+escHtmlFD(f.airline)+'</span></span>'+'</span></div>');
   if(f.ac) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Aircraft</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.ac)+(f.acs?' \u2014 '+f.acs:'')+'</span></div>');
   if(f.mfr) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Manufacturer</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.mfr)+'</span></div>');
   if(f.reg) fields.push('<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-light)">Registration</span><span style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink)">'+escHtmlFD(f.reg)+'</span></div>');
@@ -9953,7 +10011,7 @@ function checkAccountSuspension(profile){
     <div class="fd-set-h">Content policy</div>
     <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>FlightDeck prohibits inappropriate content. Violations result in content removal and account strikes. Three strikes results in permanent suspension.</p></div></div></div>
     <div class="fd-set-h">Open source attribution</div>
-    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p></div></div></div>
+    <div class="fd-set-group"><div class="fd-set-row fd-set-col fd-help-item"><div class="fd-set-s fd-help-b fd-doc"><p>Airline names and logos are trademarks of their owners and are shown only to identify the airline you flew. FlightDeck is not affiliated with or endorsed by any airline.</p><p>Map rendering © Leaflet (leaflet.js)<br>Map data © OpenStreetMap contributors<br>Airport data © OurAirports<br>Route data © OpenFlights</p></div></div></div>
   </div>
 </div>
 
